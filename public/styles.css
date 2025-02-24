@@ -1,0 +1,90 @@
+/*CSS reset*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+/*Applied to all elements*/
+:root {
+
+}
+
+/*Element changes*/
+html{
+	background-color: #E0DDCF;
+}
+
+body {
+	margin: 0 auto;
+	max-width: 1400px;
+	background-color: white;
+}
+
+nav {
+	background-color: #4C2C69;
+	
+	ul {
+		list-style: none;
+		display: flex;
+	}
+	
+	ul li {
+		color: white;
+		font-size: 35px;
+		margin: 0 auto;
+	}
+	
+	/*Remove changes for already clicked navigation links*/
+	a:link {
+		color: white;
+		text-decoration: none;
+	}
+	
+	a:visited {
+		color: white;
+		text-decoration: none;
+	}
+}
+
+main {
+	h1 {
+		color: #5899E2;
+	}
+}
+
+/*Classes*/
+.pageheader {
+	font-size: 3rem;
+  color: #4A5043;
+}
+
+/*Id's*/
+
+/* Media changes for a bigger screen */
+@media screen and (min-width: 700px) {
+  /*Element changes*/
+	main {
+		margin: 0 auto;
+		width: 80%;
+	}
+
+  /*Classes*/
+
+  /*Id's*/
+}
