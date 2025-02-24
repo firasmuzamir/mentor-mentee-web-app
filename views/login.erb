@@ -9,8 +9,18 @@
 </head>
 
 <body>
-  <main>
+  <main class="container">
     <h1 class="pageheader">Login</h1>
+
+    <% erb :error %>
+
+    <form method="post" action="/login">
+      <p>Username: <br/><input type="text" name="username" value="<%= h @username %>"/></p>
+
+      <p>Password: <br/><input type="password" name="password" /></p>
+
+      <p><input type="submit" value="Submit"></p>
+    </form>
   </main>
 </body>
 

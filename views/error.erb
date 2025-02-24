@@ -4,13 +4,14 @@
 <head>
   <meta charset="utf-8">
   <title>Login</title>
-  <meta name="author" content="Ben">
+  <meta name="author" content="Team 09">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <h1>ERROR!</h1>
-  <h2><%= @err %></h2>
+  <% unless @err.nil? %>
+  <h1><%= @err %></h1>
+  <% end %>
 </body>
 
 </html>

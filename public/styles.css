@@ -12,7 +12,7 @@ article, aside, canvas, details, embed,
 figure, figcaption, footer, header, hgroup, 
 menu, nav, output, ruby, section, summary,
 time, mark, audio, video {
-  margin: 0;
+	margin: 0;
 	padding: 0;
 	border: 0;
 	font-size: 100%;
@@ -20,24 +20,29 @@ time, mark, audio, video {
 	vertical-align: baseline;
 }
 
-/*Applied to all elements*/
+/* Universal styles */
 :root {
-
+	--purple: #4C2C69;
+	--white: #D7D9B1;
+	--black: #12100E;
+	--grey: #6E8387;
+	--blue: #BFD7EA;
+	transition: all cubic-bezier(.49,.04,.49,.96);
 }
 
 /*Element changes*/
 html{
-	background-color: #E0DDCF;
+	background-color: var(--white);
 }
 
 body {
 	margin: 0 auto;
 	max-width: 1400px;
-	background-color: white;
+	background-color: var(--white);
 }
 
 nav {
-	background-color: #4C2C69;
+	background-color: var(--purple);
 	
 	ul {
 		list-style: none;
@@ -45,33 +50,45 @@ nav {
 	}
 	
 	ul li {
-		color: white;
-		font-size: 35px;
+		color: var(--white);
+		font-size: 2.2rem;
 		margin: 0 auto;
 	}
 	
 	/*Remove changes for already clicked navigation links*/
-	a:link {
-		color: white;
-		text-decoration: none;
-	}
-	
-	a:visited {
-		color: white;
+	a {
+		color: var(--white);
 		text-decoration: none;
 	}
 }
 
 main {
 	h1 {
-		color: #5899E2;
+		color: var(--blue);
 	}
 }
 
 /*Classes*/
 .pageheader {
 	font-size: 3rem;
-  color: #4A5043;
+  	color: var(--grey);
+}
+
+/* Utility Classes */
+.container {
+	display: flex;
+	flex-direction: column;
+	gap: 1%;
+	align-items: center;
+	justify-content: center;
+}
+
+.horizontal {
+	flex-direction: row;
+}
+
+.full-width {
+	width: 100%;
 }
 
 /*Id's*/

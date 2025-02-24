@@ -1,9 +1,14 @@
-<nav>
-  <ul>
+<link rel="stylesheet" href="styles.css">
+<nav class="full-width">
+  <ul class="container horizontal">
     <li>App name</li>
     <li><a href="/matching">Matching</a></li>
     <li><a href="/profile">Profile</a></li>
     <li><a href="/notifications">Notifications</a></li>
-    <li><a href="/login">Logout</a></li>
+    <li>
+      <form action="/logout" method="post">
+        <button type="submit">Logout</button>
+      </form>
+    </li>
   </ul>
 </nav>
