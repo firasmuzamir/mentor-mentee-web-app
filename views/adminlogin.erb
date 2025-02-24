@@ -3,10 +3,20 @@
   <head>
     <meta charset="utf-8">
     <title>Admin Login</title>
-    <meta name="author" content="">
-    <!--link rel="stylesheet" href="first.css"-->
   </head>
   <body>
     <h1>Admin Login</h1>
+    
+    <form action="login.php" method="POST">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required><br><br>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required><br><br>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <a href="https://www.example.com">Forgot password</a>
   </body>
 </html>
