@@ -14,7 +14,7 @@ post "/login" do
     @error = "Username/Password combination incorrect"
   end
 
-  erb :admin_dashboard
+  # erb :admin_dashboard
 end
 
 get "/logout" do
