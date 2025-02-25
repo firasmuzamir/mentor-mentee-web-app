@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-container">
+        <h1>Admin Personal Profile</h1>
+        <div class="admin-profile">
+            <img src="@image" alt="Admin Profile Picture">
+        </div>
+        <div class="admin-details">
+            <p>Name: @fullname</p>
+            <p>Age: @age</p>
+            <p>Course: @course</p>
+        </div>
+
+        <br>
+        
+        <div class="contact-info">
+            <h2>Contact Info:</h2>
+            <p>Email: @email</p>
+            <p>Mobile Phone: @number</p>
+        </div>
+
+        <br>
+        
+        <form>
+            <label for="publish">Announcement:</label>
+            <input type="text" id="publish" name="publish">
+            <button type="submit">Submit</button>
+        </form>
+        
+        <br>
+
+        <label for="report">Student Reports</label>
+    </div>
+</body>
+
+</html>
