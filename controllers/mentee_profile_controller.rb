@@ -1,3 +1,3 @@
 get "/mentee-profile" do
-  erb :mentee_profile
+  erb :menteeprofile
 end
