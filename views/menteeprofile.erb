@@ -9,21 +9,15 @@
 </head>
 
 <body class="container">
-  <%= erb :navbar %>
+  <% @subtitle = "Add Bio" %>
 
-  <h1>Mentee profile</h1>
-  <h2>Hello, <%= @user_type %></h2>
+  <% unless @player.errors.size.zero? %>
+    <p><strong class="error">Please correct the errors below:</strong></p>
+  <% end %>
 
-  <img src="images/"mentee profile image.wtvr"></img>
-  <input type="Edit" id="button" name="change-img"/>
-  
-
-  <h2>Enter Your Bio</h2>
-    <form>
-        <label for = "bio" >Add bio:</label>
-        <textarea id = "bio" name = "bio" >Enter bio...</textarea>
-        <button type = "submit">Submit</button>
-    </form>
+  <form method="post">
+    <%= erb :"common/enter_bio" %>
+  </form>
 	
 	</body>
 

@@ -1,0 +1,7 @@
+<p class="label">Enter Bio</p>
+<p class="field"><input type="text" name="bio" value="<%= h @user.bio %>" /></p>
+<% if @user.errors.include?("bio") %>
+  <% @user.errors["bio"].each do |error| %>
+    <p class="error"><strong>Bio <%= error %></strong></p>
+  <% end %>
+<% end %>
