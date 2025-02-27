@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign up</title>
+  <meta name="author" content="Team 09">
+  <link rel="stylesheet" href="styles.css">
+</head>
+  <body>
+    <main class="container">
+      <h1 class="pageheader">Sign up</h1>
+
+      <% erb :error %>
+
+      <form method="post" action="/login">
+        <p>Email: <br/><input type="text" name="email" /></p>
+        <p>Preferred username: <br/><input type="text" name="username" /></p>
+        <p>Password: <br/><input type="password" name="password" /></p>
+        <p>Confirm password: <br/><input type="password" name="confirm_password" /></p>
+        <p><input type="submit" value="Submit"></p>
+      </form>
+      
+    </main>
+  </body>
+</html>
