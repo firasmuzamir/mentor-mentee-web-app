@@ -1,13 +1,17 @@
-CREATE TABLE users (
+CREATE TABLE user_login (
   id INTEGER PRIMARY KEY,
   username TEXT,
-  surname TEXT,
   password TEXT,
-  gender TEXT,
   date_of_birth TEXT,
-  country TEXT,
   course TEXT,
   user_type TEXT,
+);
+
+CREATE TABLE mentee_profile (
+  id INTEGER PRIMARY KEY,
+  username TEXT,
   year TEXT,
-  bio TEXT
+  bio TEXT,
+  course TEXT,
+  user_type TEXT,
 );

@@ -11,11 +11,11 @@
 <body class="container">
   <% @subtitle = "Add Bio" %>
 
-  <% unless @player.errors.size.zero? %>
+  <% unless @mentee_profile.errors.size.zero? %>
     <p><strong class="error">Please correct the errors below:</strong></p>
   <% end %>
 
-  <form method="post">
+  <form method="post"> 
     <%= erb :"common/enter_bio" %>
   </form>
 	
