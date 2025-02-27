@@ -1,17 +1,15 @@
-CREATE TABLE user_login (
-  id INTEGER PRIMARY KEY,
-  username TEXT,
+CREATE TABLE IF NOT EXISTS users (
+  email TEXT PRIMARY KEY,
+  display_name TEXT,
   password TEXT,
-  date_of_birth TEXT,
-  course TEXT,
-  user_type TEXT,
+  dob TEXT,
+  profile_image BLOB,
+  user_type TEXT CHECK(user_type IN('mentee', 'mentor')),
+  bio TEXT
 );
 
-CREATE TABLE mentee_profile (
-  id INTEGER PRIMARY KEY,
-  username TEXT,
-  year TEXT,
-  bio TEXT,
-  course TEXT,
-  user_type TEXT,
+CREATE TABLE IF NOT EXISTS admins (
+  email TEXT PRIMARY KEY,
+  display_name TEXT,g
+  password TEXT
 );
