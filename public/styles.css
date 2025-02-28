@@ -23,10 +23,9 @@ time, mark, audio, video {
 /* Universal styles */
 :root {
 	--purple: #4C2C69;
-	--white: #D7D9B1;
-	--black: #12100E;
-	--grey: #6E8387;
-	--blue: #BFD7EA;
+	--white: #E0DDCF;
+	--grey: #4A5043;
+	--blue: #5899E2;
 	transition: all cubic-bezier(.49,.04,.49,.96);
 }
 
@@ -38,7 +37,7 @@ html{
 body {
 	margin: 0 auto;
 	max-width: 1400px;
-	background-color: var(--white);
+	background-color: white;
 }
 
 nav {
@@ -92,11 +91,23 @@ main {
 }
 
 /*Id's*/
+#loginPage {
+	background-color: var(--white);
+
+	main {
+		margin-top: 150px;
+		background-color: white;
+		width: 25%;
+		border: 5px solid black;
+	}
+}
+
 #matchingPreview {
 	display: flex;
 	justify-content: center;
 
 	button {
+		margin-top: 150px;
 		background-color: black;
   		border: none;
   		width: 120px;
