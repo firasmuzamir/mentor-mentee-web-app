@@ -27,3 +27,4 @@ post "/logout" do
   session.clear
   redirect "/"
 end
+
