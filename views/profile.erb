@@ -13,6 +13,13 @@
 
   <h1 class="pageheader">Profile</h1>
   <h2>You are logged in as a <%= @user_type %></h2>
+
+  <% if @user_type == :Mentee %>
+  <a href="/menteeprofile">Edit Mentee Profile</a>
+<% elsif @user_type == :Mentor %>
+  <a href="/mentorprofile">Edit Mentor Profile</a>
+<% end %>
+
 </body>
 
 </html>

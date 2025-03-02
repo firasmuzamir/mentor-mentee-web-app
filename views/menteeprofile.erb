@@ -11,13 +11,24 @@
 <body class="container">
   <% @subtitle = "Add Bio" %>
 
-  <% unless @mentee_profile.errors.size.zero? %>
-    <p><strong class="error">Please correct the errors below:</strong></p>
-  <% end %>
+<% unless @mentee_profile[:errors].empty? %>
+  <p><strong class="error">Please correct the errors below:</strong></p>
+<% end %>
 
-  <form method="post"> 
-    <%= erb :"common/enter_bio" %>
-  </form>
+  <%= erb :navbar %>
+  <div class="profile-container">
+    <h1 class="profile-title">Mentee Profile</h1>
+    
+    <div class="profile-picture-container">
+      <p>Profile Picture</p>
+      <img src="images/blank_pfp.png" alt="Mentee Profile Picture" class="profile-picture">
+      <br>
+      <input type="file" accept="image/*" class="upload-btn">
+    </div>
+  </div>
+  <form method="post" action="/menteeprofile">
+  <%= erb :"common/enter_bio", locals: { profile: @mentee_profile } %>
+</form>
 	
 	</body>
 

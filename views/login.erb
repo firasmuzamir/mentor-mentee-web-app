@@ -12,7 +12,7 @@
   <main class="container">
     <h1 class="pageheader">Login</h1>
 
-    <% erb :error %>
+  <%= erb :error %>
 
     <form method="post" action="/login">
       <p>Username: <br><input type="text" name="username" value="<%= h @username %>"></p>

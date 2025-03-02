@@ -9,21 +9,19 @@
 </head>
 
 <body class="admin-body">
+
+  <%= erb :adminnavbar %>
+  
     <div class="admin-container">
-        <h1>Admin Personal Profile</h1>
-        <div class="admin-profile">
-            <img src="@image" alt="Admin Profile Picture">
-        </div>
         <div class="admin-details">
             <p>Name: @fullname</p>
-            <p>Age: @age</p>
             <p>Course: @course</p>
         </div>
 
         <br>
         
         <div class="contact-info">
-            <h2>Contact Info:</h2>
+            <h1>Contact Info:</h1>
             <p>Email: @email</p>
             <p>Mobile Phone: @number</p>
         </div>

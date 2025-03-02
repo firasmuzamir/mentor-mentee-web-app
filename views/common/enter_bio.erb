@@ -1,7 +1,8 @@
 <p class="label">Enter Bio</p>
-<p class="field"><input type="text" name="bio" value="<%= h @mentee_profile.bio %>" /></p>
-<% if @mentee_profile.errors.include?("bio") %>
-  <% @mentee_profile.errors["bio"].each do |error| %>
+<p class="field"><input type="text" name="bio" value="<%= h profile[:bio] %>" /></p>
+
+<% if profile[:errors].include?("bio") %>
+  <% profile[:errors]["bio"].each do |error| %>
     <p class="error"><strong>Bio <%= error %></strong></p>
   <% end %>
 <% end %>
