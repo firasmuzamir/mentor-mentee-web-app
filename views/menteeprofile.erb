@@ -14,29 +14,25 @@
 <% unless @mentee_profile[:errors].empty? %>
   <p><strong class="error">Please correct the errors below:</strong></p>
 <% end %>
+<% unless @mentee_profile[:errors].empty? %>
+  <p><strong class="error">Please correct the errors below:</strong></p>
+<% end %>
 
   <%= erb :navbar %>
-  
-    <h1 class="profile-title">Mentor Profile</h1>
-
   <div class="profile-container">
+    <h1 class="profile-title">Mentee Profile</h1>
+    
     <div class="profile-picture-container">
-      <h2 class="section-title">Profile Picture</h2>
-      <hr>
-      <img src="images/blank_pfp.png" alt="Profile Picture" class="profile-picture">
+      <p>Profile Picture</p>
+      <img src="images/blank_pfp.png" alt="Mentee Profile Picture" class="profile-picture">
       <br>
       <input type="file" accept="image/*" class="upload-btn">
     </div>
-
-    <div class="description-container">
-      <h2 class="section-title">Description</h2>
-      <hr>
-      <form method="post" action="/mentorprofile">
-        <textarea placeholder="Click to add text..." name="bio"></textarea>
-        <button type="submit">Save</button>
-      </form>
-    </div>
   </div>
-</body>
+  <form method="post" action="/menteeprofile">
+  <%= erb :"common/enter_bio", locals: { profile: @mentee_profile } %>
+</form>
+	
+	</body>
 
 </html>
