@@ -218,6 +218,25 @@ main {
   cursor: pointer;
 }
 
+/*Notifications Page*/
+#notifyBody {
+    justify-content: center;
+    background-color: var(--white);
+}
+
+#matchNotif, #signupNotif {
+    text-align: left;
+    font-size: 2em;
+    background-color: white;
+    margin: 10px 5px 10px 5px;
+}
+
+#blankPFP, #matchHeart {
+    width: 100px;
+    height: auto;
+    float: left;
+}
+
 /* Media changes for a bigger screen */
 @media screen and (min-width: 700px) {
   /*Element changes*/
