@@ -22,5 +22,6 @@ post '/signup' do
     user.user_type = "mentee"  # Default to mentee or add radio buttons in form
     
     user.save_changes
+    redirect '/'
   end
 end
