@@ -19,7 +19,7 @@ post '/signup' do
     user.email = params['email']
     user.display_name = params['username']
     user.password = params['password']  # Should be hashed in production
-    user.user_type = "mentee"  # Default to mentee or add radio buttons in form
+    user.user_type = params["mentor"] ? "mentor" : "mentee"  # Checkbox in form
     
     user.save_changes
     redirect '/'

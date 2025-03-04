@@ -1,15 +1,5 @@
 class User < Sequel::Model
     # User model
-    def user_type 
-        if user_type == "mentee" then
-            :Mentee
-        elsif user_type == "mentor" then
-            :Mentor
-        else
-            raise "ERROR! Corrupted record in user table is neither mentor or mentee"
-        end
-    end
-
     def self.mock
         user = User.new
         user.email = "test@sheffield.ac.uk"
@@ -20,5 +10,16 @@ class User < Sequel::Model
         user.bio = ""
 
         user
+    end
+
+    # Throws an error if not authorised, and this is caught in the login_controller
+    def self.authenticate(email, password)
+        user = where(email: email).first
+        puts user.inspect # Debug user
+        if password == user.password then
+            return user
+        else
+            raise CredentialError, "Incorrect Password, Inauthenticated"
+        end
     end
 end

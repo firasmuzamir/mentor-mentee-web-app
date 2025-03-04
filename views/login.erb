@@ -14,15 +14,8 @@
 
   <%= erb :error %>
 
-    <% my_user = User.mock %>
-    <% my_user.save_changes %>
-
-    # Show user is available as a ruby object
-    <%= User.all %>
-
-
     <form method="post" action="/login">
-      <p>Username: <br><input type="text" name="username" value="<%= h @username %>"></p>
+      <p>Email: <br><input type="text" name="email" value="<%= h @email %>"></p>
 
       <p>Password: <br><input type="password" name="password"></p>
 

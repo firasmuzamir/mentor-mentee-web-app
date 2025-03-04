@@ -3,20 +3,15 @@ get "/login" do
 end
 
 post "/login" do
-  @username = params.fetch("username", "")
+  @email = params.fetch("email", "")
   @password = params.fetch("password", "")
   @err = nil
 
-  if @username == "mentee1" && @password == "Sinatra"
-    session["user_login"] = :Mentee
+  begin 
+    session["user"] = User.authenticate(@email, @password)
+    puts "Authenticated!!"
     redirect "/"
-  elsif @username == "mentor1" && @password == "Sinatra"
-    session["user_login"] = :Mentor
-    redirect "/"
-  elsif @username == "admin1" && @password == "Sinatra"
-    session["user_login"] = :Admin
-    redirect "/"
-  else
+  rescue CredentialError
     @err = "Username/Password combination incorrect"
   end
 
