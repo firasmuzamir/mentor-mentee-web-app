@@ -48,16 +48,29 @@ nav {
 		display: flex;
 	}
 	
-	ul li {
-		color: var(--white);
+	ul li, button {
+		color: white;
 		font-size: 2.2rem;
 		margin: 0 auto;
 	}
 	
 	/*Remove changes for already clicked navigation links*/
 	a {
-		color: var(--white);
+		color: white;
 		text-decoration: none;
+	}
+
+	img {
+		width: 25px;
+		height: 25px;
+		margin-right: 5px;	
+	}
+
+	button {
+		background: none;
+		border: none;
+		font-family: inherit;
+		cursor: pointer;
 	}
 }
 
