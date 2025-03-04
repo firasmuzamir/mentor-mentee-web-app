@@ -7,7 +7,7 @@ post "/login" do
   @password = params.fetch("password", "")
   @err = nil
 
-  begin 
+  begin
     session["user"] = User.authenticate(@email, @password)
     puts "Authenticated!!"
     redirect "/"
@@ -22,4 +22,3 @@ post "/logout" do
   session.clear
   redirect "/"
 end
-
