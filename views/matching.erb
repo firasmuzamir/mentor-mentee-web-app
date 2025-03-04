@@ -15,22 +15,26 @@
     <h1 class="pageheader">Matching</h1>
     
     <div id="matchingPreview">
-      <button>Prev</button>
+      <form action="/matching-next" method="GET">
+        <button type="submit" id="leftScrollButton"></button>
+      </form>
       <figure>
         <img src="images/blank_pfp.png">
-        <figcaption>Joe Bloggs</figcaption>
+        <figcaption><%= @name %></figcaption>
       </figure>
-      <button>Next</button>
+      <form action="/matching-next" method="GET">
+        <button type="submit" id="rightScrollButton"></button>
+      </form>
     </div>
     <div class="container">
       <button id="matchButton">Match</button>
     </div>
     
     <br>
-    <h1>About Joe Bloggs<h1>
-    <p>
-      Info goes here.
-    </p>
+    <h1>About <%= @name %></h1>
+    <p><strong>Email:</strong> <%= @email %></p>
+    <p><strong>Age:</strong> <%= @age %></p>
+    <p><strong>Bio:</strong> <%= @bio %></p>
 
   </main>
 </body>

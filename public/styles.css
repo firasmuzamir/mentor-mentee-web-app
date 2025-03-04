@@ -64,6 +64,7 @@ nav {
 main {
 	h1 {
 		color: var(--blue);
+		font-size: 2.2rem;
 	}
 }
 
@@ -114,20 +115,6 @@ main {
   		height: 100px;
 	}
 
-	button:first-of-type {
-		margin-right: 15px;
-
-		/*Make it triangle shaped facing left*/
-		clip-path: polygon(100% 100%, 0% 50%, 100% 0%);
-	}
-
-	button:last-of-type {
-		margin-left: 15px;
-
-		/*Make it triangle shaped facing right*/
-		clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-	}
-
 	figure {
 		figcaption {
 			text-align: center;
@@ -141,6 +128,20 @@ main {
 			width: 250px;
 		}
 	}
+}
+
+#leftScrollButton {
+	margin-right: 15px;
+
+	/*Make it triangle shaped facing left*/
+	clip-path: polygon(100% 100%, 0% 50%, 100% 0%);
+}
+
+#rightScrollButton {
+	margin-left: 15px;
+
+	/*Make it triangle shaped facing right*/
+	clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
 }
 
 #matchButton {
