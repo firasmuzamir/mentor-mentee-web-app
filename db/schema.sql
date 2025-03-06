@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS users (
-  email TEXT PRIMARY KEY,
+  id INTEGER PRIMARY KEY,
+  email TEXT,
   display_name TEXT,
   password TEXT,
   dob TEXT,
@@ -8,8 +9,12 @@ CREATE TABLE IF NOT EXISTS users (
   bio TEXT
 );
 
+CREATE UNIQUE INDEX user_emails 
+ON users (email);
+
 CREATE TABLE IF NOT EXISTS admins (
-  email TEXT PRIMARY KEY,
-  display_name TEXT,g
+  id INTEGER PRIMARY KEY,
+  email TEXT,
+  display_name TEXT,
   password TEXT
 );

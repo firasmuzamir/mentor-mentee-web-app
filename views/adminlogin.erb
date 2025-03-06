@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <title>Admin Login</title>
@@ -8,19 +7,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
   <body>
-    <h1 class="pageheader">Admin Login</h1>
-    
-    <form action="login.php" method="POST">
-      <label for="username">Username:</label>
-      <input type="text" id="username" name="username" required><br><br>
+    <main class="container">
+      <h1 class="pageheader">Admin Login</h1>
 
-      <label for="password">Password:</label>
-      <input type="password" id="password" name="password" required><br><br>
+      <% erb :error %>
 
-      <button type="submit">Login</button>
-    </form>
+      <form method="post" action="/login">
+        <p>Username: <br/><input type="text" name="username" value="<%= h @username %>"/></p>
 
-    <a href="https://www.example.com">Forgot password</a>
+        <p>Password: <br/><input type="password" name="password" /></p>
+
+        <p><input type="submit" value="Submit"></p>
+      </form>
+            <a href="https://www.example.com">Forgot password</a>
+            <a href=/signup>Sign up</a>
+    </main>
   </body>
 </html>
 
