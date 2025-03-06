@@ -233,22 +233,25 @@ main {
 }
 
 /*Notifications Page*/
+
 #notifyBody {
-    justify-content: center;
-    background-color: var(--white);
+  justify-content: center;
+  background-color: var(--white);
+  text-align: left;
 }
 
-#matchNotif, #signupNotif {
-    text-align: left;
-    font-size: 2em;
-    background-color: white;
-    margin: 10px 5px 10px 5px;
+#matchNotif, #signupNotif, #profileNotif, #flagNotif, #withdrawalNotif {
+  background-color: white;
+  margin: 10px 5px 10px 5px;
+  text-align: left;
+  font-size: 2em;
 }
 
-#blankPFP, #matchHeart {
-    width: 100px;
-    height: auto;
-    float: left;
+#blankPFP, #bioPIC, #matchHeart, #flag, #withdraw {
+  width: 100px;
+  height: auto;
+  float: left;
+  padding-right: 35px;
 }
 
 /* Media changes for a bigger screen */
