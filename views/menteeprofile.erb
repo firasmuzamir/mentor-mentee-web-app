@@ -28,10 +28,19 @@
       <br>
       <input type="file" accept="image/*" class="upload-btn">
     </div>
-  </div>
-  <form method="post" action="/menteeprofile">
-  <%= erb :"common/enter_bio", locals: { profile: @mentee_profile } %>
-</form>
+
+    <div class="description-container">
+      <h2 class="section-title">Description</h2>
+      <hr>
+      <form method="post" action="/menteeprofile">
+        <textarea placeholder="Click to add text..." name="bio"><%= h @mentee_profile[:bio] %></textarea>
+        <button type="submit">Save</button>
+      </form>
+    </div>
+
+    <% unless @mentee_profile[:errors].empty? %>
+      <p><strong>Please correct the errors below:</strong></p>
+    <% end %>
 	
 	</body>
 
