@@ -20,7 +20,7 @@
       </form>
       <figure>
         <img src="images/blank_pfp.png">
-        <figcaption><%= @name %></figcaption>
+        <figcaption><%= @user.display_name %></figcaption>
       </figure>
       <form action="/matching-next" method="GET">
         <button type="submit" id="rightScrollButton"></button>
@@ -31,10 +31,10 @@
     </div>
     
     <br>
-    <h1>About <%= @name %></h1>
-    <p><strong>Email:</strong> <%= @email %></p>
-    <p><strong>Age:</strong> <%= @age %></p>
-    <p><strong>Bio:</strong> <%= @bio %></p>
+    <h1>About <%= @user.display_name %></h1>
+    <p><strong>Email:</strong> <%= @user.email %></p>
+    <p><strong>Age:</strong> To add<% # = @user.age %></p>
+    <p><strong>Bio:</strong> <%= @user.bio %></p>
 
   </main>
 </body>

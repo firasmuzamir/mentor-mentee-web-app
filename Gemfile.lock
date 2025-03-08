@@ -1,0 +1,27 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    activesupport (5.2.8.1)
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+      i18n (>= 0.7, < 2)
+      minitest (~> 5.1)
+      tzinfo (~> 1.1)
+    concurrent-ruby (1.3.5)
+    i18n (1.14.7)
+      concurrent-ruby (~> 1.0)
+    minitest (5.25.4)
+    thread_safe (0.3.6)
+    time_difference (0.7.0)
+      activesupport (~> 5.1)
+    tzinfo (1.2.11)
+      thread_safe (~> 0.1)
+
+PLATFORMS
+  ruby
+  x86_64-linux
+
+DEPENDENCIES
+  time_difference
+
+BUNDLED WITH
+   2.6.3
