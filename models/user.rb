@@ -1,6 +1,9 @@
 require "time_difference"
 
 class User < Sequel::Model
+  include Validation
+  extend Validation
+  
   # User model
   def self.mock
     user = User.new
@@ -12,6 +15,24 @@ class User < Sequel::Model
     user.bio = "bio goes here"
 
     user
+  end
+
+  def self.email_exists?(email)
+    return false if email.nil?
+    return false if User[email].nil?
+
+    true # all checks are ok - the email exists
+  end
+
+  def load(params)
+    ##self.email = params.fetch("email", "").strip
+    self.display_name = params.fetch("display_name", "").strip
+    self.password = params.fetch("password", "").strip
+    self.date_of_birth = params.fetch("date_of_birth", "").strip
+    self.profile_image = params.fetch("profile_image", "").strip
+    self.profile_image = "public/images/blank_pfp.png" if self.profile_image.empty?
+    self.user_type = params.fetch("user_type", "").strip
+    self.bio = params.fetch("bio", "").strip
   end
 
   # Throws an error if not authorised, and this is caught in the login_controller
