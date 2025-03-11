@@ -11,8 +11,10 @@ post "/store-bio" do
 
   # Writing to database
   begin valid_bio?(bio)
+    logger.info "Updating a users bio"
     session["user"].update(bio: bio)
   rescue BioError => e
+    logger.warn "Invalid Bio entered"
     flash[:error] = "Invalid Bio: #{e}"
   end
   redirect "/profile"

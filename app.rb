@@ -21,7 +21,8 @@ require_if_exist "db/db"
 require_if_exist "models"
 
 # Sessions
-enable :sessions
 configure do
   register Sinatra::Flash
+  enable :sessions
+  enable :logging
 end
