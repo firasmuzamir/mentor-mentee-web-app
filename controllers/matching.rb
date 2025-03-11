@@ -5,7 +5,7 @@ get "/matching" do
     redirect "/matching?id=#{id}"
   end
   
-  @user = User.self_mock
+  @user = User.mock
   erb :matching
 
   # id = params.fetch("id")
