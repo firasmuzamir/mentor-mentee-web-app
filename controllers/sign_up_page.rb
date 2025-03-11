@@ -22,6 +22,7 @@ post '/signup' do
     redirect '/'
   else
     @error = "Passwords do not match."
+    logger.warn @error
     return erb :sign_up_page
   end
 end

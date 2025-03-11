@@ -46,7 +46,6 @@ class User < Sequel::Model
   # Throws an error if not authorised, and this is caught in the login_controller
   def self.authenticate(email, password)
     user = where(email: email).first
-    puts user.inspect # Debug user
 
     if user.nil?
       raise CredentialError, "Incorrect Email, User not found" 
