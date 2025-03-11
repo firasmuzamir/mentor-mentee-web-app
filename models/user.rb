@@ -1,5 +1,7 @@
 require "time_difference"
 
+class CredentialError < StandardError; end
+
 class User < Sequel::Model
   include Validation
   extend Validation
@@ -24,6 +26,14 @@ class User < Sequel::Model
     true # all checks are ok - the email exists
   end
 
+  def is_mentee?
+    user_type == "mentee"
+  end
+
+  def is_mentor?
+    user_type == "mentor"
+  end
+
   def load(params)
     ##self.email = params.fetch("email", "").strip
     self.display_name = params.fetch("display_name", "").strip
@@ -39,9 +49,13 @@ class User < Sequel::Model
   def self.authenticate(email, password)
     user = where(email: email).first
     puts user.inspect # Debug user
-    return user if password == user.password
 
-    raise CredentialError, "Incorrect Password, Inauthenticated"
+    if user.nil?
+      raise CredentialError, "Incorrect Email, User not found" 
+    elsif password != user.password
+      raise CredentialError, "Incorrect Password, Inauthenticated"
+    end
+    return user
   end
 
   def age

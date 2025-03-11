@@ -1,15 +1,9 @@
-<% if session["user_login"] == :Mentee || session["user_login"] == :Mentor %>
+<% if session["user"].is_mentor? || session["user"].is_mentee? %>
   <nav class="full-width">
     <ul class="container horizontal">
       <li><img src="images/navbaricon_profile.png" alt="" aria-hidden="true">App name</li>
       <li><a href="/matching"><img src="images/navbaricon_matching.png" alt="" aria-hidden="true">Matching</a></li>
-      <li>
-        <% if session["user_login"] == :Mentee %>
-          <a href="/menteeprofile"><img src="images/navbaricon_profile.png" alt="" aria-hidden="true">Profile</a>
-        <% elsif session["user_login"] == :Mentor %>
-          <a href="/mentorprofile"><img src="images/navbaricon_profile.png" alt="" aria-hidden="true">Profile</a>
-        <% end %>
-      </li>
+      <li><a href="/profile"><img src="images/navbaricon_profile.png" alt="" aria-hidden="true">Profile</a></li>
       <li><a href="/notifications"><img src="images/navbaricon_notifcations.png" alt="" aria-hidden="true">Notifications</a></li>
       <li>
         <form action="/logout" method="post">
