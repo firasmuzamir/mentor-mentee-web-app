@@ -9,8 +9,8 @@
 </head>
 
 <body>
-  <% unless @err.nil? %>
-    <p class="error"><%= @err %></p>
+  <% if flash[:error] %>
+    <p class="error"><%= flash[:error] %></p>
   <% end %>
 </body>
 

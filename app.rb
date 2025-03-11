@@ -1,6 +1,7 @@
 # Gems
 require "require_all"
 require "sinatra"
+require "sinatra/flash"
 
 # Bootstrapping method to only require files/whole directories if they exist
 def require_if_exist(file_path)
@@ -21,3 +22,6 @@ require_if_exist "models"
 
 # Sessions
 enable :sessions
+configure do
+  register Sinatra::Flash
+end

@@ -5,17 +5,16 @@ end
 post "/login" do
   @email = params.fetch("email", "")
   @password = params.fetch("password", "")
-  @err = nil
 
-  begin
-    session["user"] = User.authenticate(@email, @password)
-    puts "Authenticated!!"
-    redirect "/"
-  rescue CredentialError
-    @err = "Username/Password combination incorrect"
+  begin 
+    user = User.authenticate(@email, @password)
+    flash[:success] = "Logged in!"
+    session["user"] = user
+    redirect '/'
+  rescue CredentialError => e
+    flash[:error] = "Login error: #{e}"
+    erb :login
   end
-
-  erb :login
 end
 
 post "/logout" do

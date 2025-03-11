@@ -1,4 +1,5 @@
 # Provide various functions for validating data
+class BioError < StandardError; end
 module Validation
   def str_email_address?(str)
     return false if str.nil?
@@ -45,5 +46,13 @@ module Validation
     return Date.valid_date?(y.to_i, m.to_i, d.to_i) if str_length?(y, 4)
 
     false
+  end
+
+  def valid_bio?(bio)
+    if bio.empty?
+      raise BioError, "cannot be empty."
+    elsif bio.length < 10
+      raise BioError, "must be at least 10 characters long."
+    end
   end
 end

@@ -3,23 +3,36 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Login</title>
+  <title>Mentee profile</title>
   <meta name="author" content="Team 09">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="container">
+  <% @subtitle = "Add Bio" %>
+
   <%= erb :navbar %>
+  <div class="profile-container">
+    <h1 class="profile-title"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
+    
+    <div class="profile-picture-container">
+      <p>Profile Picture</p>
+      <img src="images/blank_pfp.png" alt="Profile Picture" class="profile-picture">
+      <br>
+      <input type="file" accept="image/*" class="upload-btn">
+    </div>
 
-  <h1 class="pageheader">Profile</h1>
-  <h2>You are logged in as a <%= @user.user_type %></h2>
+    <div class="description-container">
+      <h2 class="section-title">Description</h2>
+      <%= erb :error %>
 
-  <% if @user.user_type == 'mentee' %>
-  <a href="/menteeprofile">Edit Mentee Profile</a>
-<% elsif @user.user_type == 'mentor' %>
-  <a href="/mentorprofile">Edit Mentor Profile</a>
-<% end %>
-
-</body>
+      <hr>
+      <form method="post" action="/store-bio">
+        <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
+        <button type="submit">Save</button>
+      </form>
+    </div>
+	
+	</body>
 
 </html>
