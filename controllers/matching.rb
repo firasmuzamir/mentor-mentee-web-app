@@ -6,6 +6,8 @@ get "/matching" do
   end
   
   @user = User.mock
+
+  @title = "Matching"
   erb :matching
 
   # id = params.fetch("id")

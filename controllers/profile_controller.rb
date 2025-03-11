@@ -1,6 +1,8 @@
 get "/profile" do
   redirect "/login" if session["user"].nil?
   @user = session["user"]
+
+  @title = "Profile"
   erb :profile
 end
 

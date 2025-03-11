@@ -1,5 +1,6 @@
 # This is a route for rendering the sign-up page
 get '/signup' do
+  @title = "Signup"
   erb :sign_up_page
 end
 
@@ -22,6 +23,8 @@ post '/signup' do
     redirect '/'
   else
     @error = "Passwords do not match."
+
+    @title = "Signup"
     return erb :sign_up_page
   end
 end

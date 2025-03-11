@@ -13,6 +13,7 @@ post "/login" do
     redirect '/'
   rescue CredentialError => e
     flash[:error] = "Login error: #{e}"
+    @title = "Login"
     erb :login
   end
 end

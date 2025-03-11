@@ -16,5 +16,6 @@ get "/admin-dashboard" do
 
   # end
 
+  @title = "Admin Dashboard"
   erb :admin_dashboard
 end
