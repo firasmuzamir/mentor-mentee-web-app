@@ -7,14 +7,15 @@
     <h1 class="pageheader">Matching</h1>
     
     <div id="matchingPreview">
-      <form action="/matching-next" method="GET">
+      <% string_id = "/matching-prev?id=#{@id}" %>
+      <form action="<%= string_id %>" method="GET">
         <button type="submit" id="leftScrollButton"></button>
       </form>
       <figure>
         <img src="images/blank_pfp.png">
         <figcaption><%= @user_displaying.display_name %></figcaption>
       </figure>
-      <form action="/matching-next" method="GET">
+      <form action="/matching-next?id=<%= @id %>" method="GET">
         <button type="submit" id="rightScrollButton"></button>
       </form>
     </div>

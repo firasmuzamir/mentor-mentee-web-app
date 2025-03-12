@@ -3,22 +3,22 @@ get "/matching" do
 
   if params.empty?
 
-    users = @user_using.is_mentee? ? User.where(user_type: 'mentor') : User.where(user_type: 'mentee')
+    users = @user_using.is_mentee? ? User.where(user_type: 'mentor').all : User.where(user_type: 'mentee').all
 
-    num = users.count > 0 ? rand(1..users.count) : nil
+    num = users.count != 0 ? rand(0..users.count - 1) : nil
 
     if !num.nil? && users[num]
       id = users[num].id
       redirect "/matching?id=#{id}"
     else
       # error
-      @err = "user doesn't exist"
+      puts "user doesn't exist"
     end
   end
 
-  id = params.fetch("id")
+  @id = params.fetch("id")
   
-  @user_displaying = User.first(id: id)
+  @user_displaying = User.first(id: @id)
   
   if @user_displaying.nil?
     @err = "No person with this id"
