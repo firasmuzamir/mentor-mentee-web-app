@@ -48,6 +48,20 @@ module Validation
     false
   end
 
+  def valid_name?(display_name)
+    if display_name.empty?
+      raise BioError, "cannot be empty."
+    elsif !display_name.match?(/\A[a-zA-Z\s]+\z/)
+      raise BioError, "cannot enter numbers or symbols."
+    end
+  end
+
+  def valid_image?(profile_image)
+    if profile_image.nil? || profile_image[:tempfile].nil?
+      raise BioError, "no image uploaded."
+    end
+  end
+
   def valid_bio?(bio)
     if bio.empty?
       raise BioError, "cannot be empty."

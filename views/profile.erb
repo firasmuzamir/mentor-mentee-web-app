@@ -10,8 +10,8 @@
     <div class="name-container">
       <h2 class="section-title">Display name</h2>
       <hr>
-      <form method="post" action="store-username">
-        <textarea name="display_name"><%= h @user.display_name %></textarea>
+      <form method="post" action="/store-username">
+        <textarea name="username"><%= h @user.display_name %></textarea>
         <button type="submit">Save</button>
       </form>
     </div>
@@ -19,9 +19,10 @@
     <div class="profile-picture-container">
       <p>Profile Picture</p>
       <hr>
-      <form method="post" action="store-image">
-        <img src="images/<%= h @user.profile_image %>" alt="Profile Picture" class="profile-picture">
-        <input type="file" accept="image/*" class="upload-btn">
+      <form method="post" action="/store-image" enctype="multipart/form-data">
+        <img src="<%= h(@user.profile_image.presence || "/images/blank_pfp.png") %>" alt="Profile Picture" class="profile-picture">
+        <input type="file" name="image" accept="image/*" class="upload-btn">
+        <button type="submit">Save</button>
       </form>
     </div>
 

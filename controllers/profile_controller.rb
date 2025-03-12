@@ -10,22 +10,34 @@ post "/store-username" do
   display_name = params["username"]
 
   # Writing to database
-  begin valid_display_name?(display_name)
-    session["user"].update(display_name: username)
+  begin valid_name?(display_name)
+    logger.info "Updating a username"
+    session["user"].update(display_name: display_name)
   rescue BioError => e
     flash[:error] = "Invalid Username: #{e}"
   end
   redirect "/profile"
 end
 
-post "/store-picture" do
+post "/store-image" do
   profile_image = params["image"]
+  save_img = "./public/images/user_pfp"
 
-  # Writing to database
-  begin valid_profile_image?(profile_image)
-    session["user"].update(profile_image: image) #save into public image file and remove the one previous?
-  rescue BioError => e
-    flash[:error] = "Invalid image: #{e}"
+  begin 
+    valid_image?(profile_image)
+    filename = profile_image[:filename]
+    save_path = File.join(save_img, filename)
+
+    File.open(save_path, "wb") do |f|
+      f.write(profile_image[:tempfile].read)
+    end
+
+    logger.info "Updating a users pfp"
+    image = "/images/user_pfp/#{filename}"
+    session["user"].update(profile_image: image)
+
+ rescue BioError => e
+    flash[:error] = "Invalid image: #{e}" 
   end
   redirect "/profile"
 end
