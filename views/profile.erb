@@ -6,12 +6,23 @@
   <%= erb :navbar %>
   <div class="profile-container">
     <h1 class="profile-title"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
+
+    <div class="name-container">
+      <h2 class="section-title">Display name</h2>
+      <hr>
+      <form method="post" action="store-username">
+        <textarea name="display_name"><%= h @user.display_name %></textarea>
+        <button type="submit">Save</button>
+      </form>
+    </div>
     
     <div class="profile-picture-container">
       <p>Profile Picture</p>
-      <img src="images/blank_pfp.png" alt="Profile Picture" class="profile-picture">
-      <br>
-      <input type="file" accept="image/*" class="upload-btn">
+      <hr>
+      <form method="post" action="store-image">
+        <img src="images/<%= h @user.profile_image %>" alt="Profile Picture" class="profile-picture">
+        <input type="file" accept="image/*" class="upload-btn">
+      </form>
     </div>
 
     <div class="description-container">

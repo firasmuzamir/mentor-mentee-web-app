@@ -6,6 +6,30 @@ get "/profile" do
   erb :profile
 end
 
+post "/store-username" do
+  display_name = params["username"]
+
+  # Writing to database
+  begin valid_display_name?(display_name)
+    session["user"].update(display_name: username)
+  rescue BioError => e
+    flash[:error] = "Invalid Username: #{e}"
+  end
+  redirect "/profile"
+end
+
+post "/store-picture" do
+  profile_image = params["image"]
+
+  # Writing to database
+  begin valid_profile_image?(profile_image)
+    session["user"].update(profile_image: image) #save into public image file and remove the one previous?
+  rescue BioError => e
+    flash[:error] = "Invalid image: #{e}"
+  end
+  redirect "/profile"
+end
+
 post "/store-bio" do
   bio = params["bio"]
 
@@ -19,3 +43,4 @@ post "/store-bio" do
   end
   redirect "/profile"
 end
+
