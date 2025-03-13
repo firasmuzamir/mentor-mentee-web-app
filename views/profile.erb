@@ -26,17 +26,21 @@
       </form>
     </div>
 
-    <div class="description-container">
-      <h2 class="section-title">Description</h2>
-      <%= erb :error %>
+      <div class="description-container">
+        <h2 class="section-title">Description</h2>
+        <%= erb :error %>
 
-      <hr>
-      <form method="post" action="/store-bio">
-        <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
-        <button type="submit">Save</button>
-      </form>
+        <hr>
+        <form method="post" action="/store-bio">
+          <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
+          <button type="submit">Save</button>
+        </form>
+      </div>
     </div>
-	
-	</body>
+    <br>
+  </main>
+
+  <%= erb :"common/footer" %>
+</body>
 
 </html>

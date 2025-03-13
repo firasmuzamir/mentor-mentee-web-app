@@ -81,6 +81,21 @@ main {
 	}
 }
 
+footer {
+  border: 2px solid black;
+	
+	ul {
+		list-style: none;
+		display: flex;
+    align-items: center;
+	}
+	
+	ul li {
+    width: 50%;
+    text-align: center;
+	}
+}
+
 /*Classes*/
 .pageheader {
 	font-size: 3rem;
