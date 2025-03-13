@@ -9,10 +9,12 @@ class User < Sequel::Model
   # User model
   def self.mock
     user = User.new
+    user.id = 1
     user.email = "test@sheffield.ac.uk"
     user.display_name = "Test"
     user.password = "Sinatra"
-    user.dob = "01/01/2000"
+    user.dob = "01-01-2000"
+    user.profile_image = nil
     user.user_type = "mentee"
     user.bio = "bio goes here"
 
