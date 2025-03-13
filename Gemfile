@@ -1,3 +1,14 @@
 source "https://rubygems.org"
-gem "time_difference"
 gem "sinatra-flash"
+gem "time_difference"
+
+# Required for bundle install in CI to run tests
+group :test do
+  gem 'capybara'
+  gem 'require_all'
+  gem "rspec"
+  gem 'rubocop', '~> 1.74', require: false
+  gem 'sequel'
+  gem 'simplecov'
+  gem 'sqlite3'
+end

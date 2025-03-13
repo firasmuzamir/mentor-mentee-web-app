@@ -11,8 +11,8 @@ post "/store-username" do
 
   # Writing to database
   begin valid_name?(display_name)
-    logger.info "Updating a username"
-    session["user"].update(display_name: display_name)
+        logger.info "Updating a username"
+        session["user"].update(display_name: display_name)
   rescue NameError => e
     flash[:error] = "Invalid Username: #{e}"
   end
@@ -23,21 +23,18 @@ post "/store-image" do
   profile_image = params["image"]
   save_img = "./public/images/user_pfp"
 
-  begin 
+  begin
     valid_image?(profile_image)
     filename = profile_image[:filename]
     save_path = File.join(save_img, filename)
 
-    File.open(save_path, "wb") do |f|
-      f.write(profile_image[:tempfile].read)
-    end
+    File.binwrite(save_path, profile_image[:tempfile].read)
 
     logger.info "Updating a users pfp"
     image = "/images/user_pfp/#{filename}"
     session["user"].update(profile_image: image)
-
- rescue ImageError => e
-    flash[:error] = "Invalid image: #{e}" 
+  rescue ImageError => e
+    flash[:error] = "Invalid image: #{e}"
   end
   redirect "/profile"
 end
@@ -47,12 +44,11 @@ post "/store-bio" do
 
   # Writing to database
   begin valid_bio?(bio)
-    logger.info "Updating a users bio"
-    session["user"].update(bio: bio)
+        logger.info "Updating a users bio"
+        session["user"].update(bio: bio)
   rescue BioError => e
     logger.warn "Invalid Bio entered"
     flash[:error] = "Invalid Bio: #{e}"
   end
   redirect "/profile"
 end
-

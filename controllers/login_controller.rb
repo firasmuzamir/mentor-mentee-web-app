@@ -6,7 +6,7 @@ post "/login" do
   @email = params.fetch("email", "")
   @password = params.fetch("password", "")
 
-  begin 
+  begin
     user = User.authenticate(@email, @password)
     flash[:success] = "Logged in!"
     logger.info "Successfuly logged in user: #{user.inspect}"

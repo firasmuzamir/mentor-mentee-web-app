@@ -1,3 +1,3 @@
 def check_login
-    redirect "/" if session["user"].nil?
+  redirect "/" if session["user"].nil?
 end
