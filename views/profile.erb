@@ -4,27 +4,33 @@
   <% @subtitle = "Add Bio" %>
 
   <%= erb :navbar %>
-  <div class="profile-container">
-    <h1 class="profile-title"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
+
+  <main>
+    <div class="profile-container">
+      <h1 class="profile-title"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
     
-    <div class="profile-picture-container">
-      <p>Profile Picture</p>
-      <img src="images/blank_pfp.png" alt="Profile Picture" class="profile-picture">
-      <br>
-      <input type="file" accept="image/*" class="upload-btn">
-    </div>
+      <div class="profile-picture-container">
+        <p>Profile Picture</p>
+        <img src="images/blank_pfp.png" alt="Profile Picture" class="profile-picture">
+        <br>
+        <input type="file" accept="image/*" class="upload-btn">
+      </div>
 
-    <div class="description-container">
-      <h2 class="section-title">Description</h2>
-      <%= erb :error %>
+      <div class="description-container">
+        <h2 class="section-title">Description</h2>
+        <%= erb :error %>
 
-      <hr>
-      <form method="post" action="/store-bio">
-        <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
-        <button type="submit">Save</button>
-      </form>
+        <hr>
+        <form method="post" action="/store-bio">
+          <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
+          <button type="submit">Save</button>
+        </form>
+      </div>
     </div>
-	
-	</body>
+    <br>
+  </main>
+
+  <%= erb :"common/footer" %>
+</body>
 
 </html>
