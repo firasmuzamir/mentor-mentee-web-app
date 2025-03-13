@@ -21,7 +21,7 @@
       <hr>
       <form method="post" action="/store-image" enctype="multipart/form-data">
         <img src="<%= h(@user.profile_image.presence || "/images/blank_pfp.png") %>" alt="Profile Picture" class="profile-picture">
-        <input type="file" name="image" accept="image/*" class="upload-btn">
+        <input type="file" name="image" accept="image/png, image/jpeg" class="upload-btn">
         <button type="submit">Save</button>
       </form>
     </div>

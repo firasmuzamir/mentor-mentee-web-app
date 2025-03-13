@@ -13,7 +13,7 @@ post "/store-username" do
   begin valid_name?(display_name)
     logger.info "Updating a username"
     session["user"].update(display_name: display_name)
-  rescue BioError => e
+  rescue NameError => e
     flash[:error] = "Invalid Username: #{e}"
   end
   redirect "/profile"
@@ -36,7 +36,7 @@ post "/store-image" do
     image = "/images/user_pfp/#{filename}"
     session["user"].update(profile_image: image)
 
- rescue BioError => e
+ rescue ImageError => e
     flash[:error] = "Invalid image: #{e}" 
   end
   redirect "/profile"

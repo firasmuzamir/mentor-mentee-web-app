@@ -1,4 +1,6 @@
 # Provide various functions for validating data
+class NameError < StandardError; end
+class ImageError < StandardError; end
 class BioError < StandardError; end
 module Validation
   def str_email_address?(str)
@@ -50,15 +52,17 @@ module Validation
 
   def valid_name?(display_name)
     if display_name.empty?
-      raise BioError, "cannot be empty."
+      raise NameError, "cannot be empty."
     elsif !display_name.match?(/\A[a-zA-Z\s]+\z/)
-      raise BioError, "cannot enter numbers or symbols."
+      raise NameError, "cannot enter numbers or symbols."
     end
   end
 
   def valid_image?(profile_image)
     if profile_image.nil? || profile_image[:tempfile].nil?
-      raise BioError, "no image uploaded."
+      raise ImageError, "no image uploaded."   
+    elsif profile_image.size > 5.megabytes
+      raise ImageError, "file size too large."
     end
   end
 
