@@ -7,20 +7,19 @@
     <h1 class="pageheader">Matching</h1>
     
     <div id="matchingPreview">
-      <% string_id = "/matching-prev?id=#{@id}" %>
-      <form action="<%= string_id %>" method="GET">
+      <form action="/matching-prev?id=<%= @id %>" method="GET">
         <button type="submit" id="leftScrollButton"></button>
       </form>
       <figure>
         <img src="images/blank_pfp.png">
-        <figcaption><%= @user_displaying.display_name %></figcaption>
+        <figcaption>User<%= @user_displaying.id %></figcaption>
       </figure>
       <form action="/matching-next?id=<%= @id %>" method="GET">
         <button type="submit" id="rightScrollButton"></button>
       </form>
     </div>
     <div class="container">
-      <button id="matchButton">Match</button>
+      <button id="matchButton"><%= @user_displaying.is_mentee? ? "Match" : "Accept" %></button>
     </div>
     
     <br>

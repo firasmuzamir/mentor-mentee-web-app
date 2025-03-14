@@ -1,68 +1,82 @@
 get "/matching" do
   @user_using = session["user"]
 
-  if params.empty?
+  if @user_using.is_mentee?
+    # if this user is then found on the matched list,
+      # get their associated mentor then load that one
+      # by redirecting to load_mentor
+    #else
+    
+    @id = params.fetch("id", nil)
 
-    users = @user_using.is_mentee? ? User.where(user_type: 'mentor').all : User.where(user_type: 'mentee').all
+    if @id.nil?
+      users = User.where(user_type: 'mentor').all
+      num = users.count != 0 ? rand(0..users.count - 1) : nil
 
-    num = users.count != 0 ? rand(0..users.count - 1) : nil
+      if !num.nil? && users[num]
+        id = users[num].id
+        redirect "/matching?id=#{id}"
+      else
+        # error
+        puts "user doesn't exist"
+      end
+    else # an id has been supplied
+      @user_displaying = User.first(id: @id)
 
-    if !num.nil? && users[num]
-      id = users[num].id
-      redirect "/matching?id=#{id}"
-    else
-      # error
-      puts "user doesn't exist"
+      #check is valid mentor / person?
+        #throw error
+      #else
+      @title = "Matching"
+      erb :"matching_page/mentee_match_mentor"
     end
-  end
 
-  @id = params.fetch("id")
-  
-  @user_displaying = User.first(id: @id)
-  
-  if @user_displaying.nil?
-    @err = "No person with this id"
-    # Send this error message somewhere?
+  elsif @user_using.is_mentor?
+    # if this user has the maximum mentees,
+      # get their first associated mentee then load that one
+      # by redirecting to load_mentees
+    #else
+
+    @id = params.fetch("id", nil)
+
+    if @id.nil?
+      users = User.where(user_type: 'mentee').all #should fetch from waiting list instead
+      num = users.count != 0 ? rand(0..users.count - 1) : nil
+
+      if !num.nil? && users[num]
+        id = users[num].id
+        redirect "/matching?id=#{id}"
+      else
+        # error
+        puts "user doesn't exist"
+      end
+    else
+      @user_displaying = User.first(id: @id)
+
+      #check is valid mentee / person?
+        #throw error
+      #else
+      @title = "Matching"
+      erb :"matching_page/mentor_match_mentee"
+    end
+
   else
-    @title = "Matching"
-    erb :matching
+    #error
+    puts "not a valid user"
   end
 end
 
-get "/matching-prev" do
-  redirect "/matching" if params.empty?
+post "/matching/load_mentor" do
 
-  type = "mentor" if session["user"].is_mentee?
-  type = "mentee" if session["user"].is_mentor?
-
-  id_supplied = params.fetch("id")
-
-  prev_user = User.where(Sequel[:id] < id_supplied, user_type: type).order(Sequel[:id].asc).first
-
-  if prev_user.nil? # If the current user is the first user in the list of that type
-    prev_user = User.where(user_type: type).order(Sequel[:id].desc).first # Gets the last user of this type
-    
-    # Check for errors here
-  end
-
-  redirect "/matching?id=#{prev_user.id}"
 end
 
-get "/matching-next" do
-  redirect "/matching" if params.empty?
+post "/matching/load_mentees" do
 
-  type = "mentor" if session["user"].is_mentee?
-  type = "mentee" if session["user"].is_mentor?
+end
 
-  id_supplied = params.fetch("id")
+post "/matching/next" do
 
-  next_user = User.where(Sequel[:id] > id_supplied, user_type: type).order(Sequel[:id].asc).first
+end
 
-  if next_user.nil? # If the current user is the last user in the list of that type
-    next_user = User.where(user_type: type).order(Sequel[:id].asc).first # Gets the first user of this type
-    
-    # Check for errors here
-  end
+post "/matching/prev" do
 
-  redirect "/matching?id=#{next_user.id}"
 end

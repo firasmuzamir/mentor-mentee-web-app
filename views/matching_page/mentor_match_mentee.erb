@@ -1,0 +1,47 @@
+<%= erb :"common/html_header" %>
+
+<body>
+  <%= erb :navbar %>
+
+  <main>
+    <h1 class="pageheader">Matching</h1>
+
+    <div id="matchingPreview">
+      <form action="/matching/prev?id=<%= @user_displaying.id %>" method="POST">
+        <button type="submit" id="leftScrollButton"></button>
+      </form>
+
+      <div>
+        <h1>User <%= @user_displaying.id %></h1>
+        <p>
+          Application message: ~ ~ ~ ~ ~ ~ ~ ~~ ~  ~ ~ ~~~ ~ ~~ ~ ~~ ~~ ~~ ~~  ~~~ ~~ ~~ ~ ~ ~ ~~  ~~ ~~ ~ ~~ ~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~ ~~ ~~ ~~ ~~
+           ~ ~~ ~ ~ ~~ ~  ~~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~ ~~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~ ~  
+           ~ ~ ~ ~ ~ ~
+        </p>
+        <p>
+          Background: ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+        </p>
+        <p>
+          Goals: Graduate with a Bsc in CompSci
+        </p>
+      </div>
+
+      <form action="/matching/next?id=<%= @user_displaying.id %>" method="POST">
+        <button type="submit" id="rightScrollButton"></button>
+      </form>
+    </div>
+    <br>
+
+    <div id="matchButtons">
+      <button>Accept</button>
+      <button>Reject</button>
+      <button>Report</button>
+    </div>
+  </main>
+
+  <%= erb :"matching_page/mentor_navbar" %>
+
+  <%= erb :"common/footer" %>
+</body>
+
+</html>

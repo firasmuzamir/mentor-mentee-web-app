@@ -134,9 +134,10 @@ footer {
 #matchingPreview {
 	display: flex;
 	justify-content: center;
+	text-align: center;
 
 	button {
-		margin-top: 150px;
+		margin-top: 50px;
 		background-color: black;
   		border: none;
   		width: 120px;
@@ -172,11 +173,25 @@ footer {
 	clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
 }
 
-#matchButton {
+#matchButtons {
 	justify-content: center;
-	font-size: 3rem;
-	border-radius: 10px;
-	background-color: var(--blue);
+  	display: flex;
+
+  	button {
+    	border-radius: 10px;
+		font-size: 3rem;
+		background-color: var(--blue);
+  	}
+}
+
+#mentorNavbar {
+	display: flex;
+
+	button {
+		background-color: var(--grey);
+		width: 50%;
+		font-size: 1.5rem;
+	}
 }
 
 /* Profile Page Layout */
