@@ -2,6 +2,7 @@
 class NameError < StandardError; end
 class ImageError < StandardError; end
 class BioError < StandardError; end
+
 module Validation
   def str_email_address?(str)
     return false if str.nil?
@@ -60,7 +61,7 @@ module Validation
 
   def valid_image?(profile_image)
     if profile_image.nil? || profile_image[:tempfile].nil?
-      raise ImageError, "no image uploaded."   
+      raise ImageError, "no image uploaded."
     elsif profile_image.size > 5.megabytes
       raise ImageError, "file size too large."
     end

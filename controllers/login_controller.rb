@@ -6,7 +6,7 @@ post "/login" do
   @email = params.fetch("email", "")
   @password = params.fetch("password", "")
 
-  begin 
+  begin
     user = User.authenticate(@email, @password)
     flash[:success] = "Logged in!"
     logger.info "Successfuly logged in user: #{user.inspect}"
@@ -15,8 +15,9 @@ post "/login" do
   rescue CredentialError => e
     logger.warn "Invalid Credentials entered"
     flash[:error] = "Login error: #{e}"
-    @title = "Login"
-    erb :login
+    # using erb causes problems with the flash storage
+    # TODO! can this be fixed still using erb? As it preserves data entered
+    redirect "/login"
   end
 end
 

@@ -1,0 +1,19 @@
+image: ruby:3.2.2
+
+before_script:
+  - bundle install
+
+rubocop-check:
+  script:
+    - bundle exec rubocop --display-only-safe-correctable
+  allow_failure: false
+
+rspec-unit-and-integration-tests:
+  script:
+    - bundle exec rspec --exclude-pattern "spec/acceptance/*"
+  allow_failure: false
+
+rspec-acceptance-tests:
+  script:
+    - bundle exec rspec "spec/acceptance"
+  allow_failure: false

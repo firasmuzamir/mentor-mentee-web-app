@@ -5,14 +5,16 @@ class CredentialError < StandardError; end
 class User < Sequel::Model
   include Validation
   extend Validation
-  
+
   # User model
   def self.mock
     user = User.new
+    user.id = 1
     user.email = "test@sheffield.ac.uk"
     user.display_name = "Test"
     user.password = "Sinatra"
-    user.dob = "01/01/2000"
+    user.dob = "01-01-2000"
+    user.profile_image = nil
     user.user_type = "mentee"
     user.bio = "bio goes here"
 
@@ -35,12 +37,12 @@ class User < Sequel::Model
   end
 
   def load(params)
-    ##self.email = params.fetch("email", "").strip
+    # #self.email = params.fetch("email", "").strip
     self.display_name = params.fetch("display_name", "").strip
     self.password = params.fetch("password", "").strip
     self.date_of_birth = params.fetch("date_of_birth", "").strip
     self.profile_image = params.fetch("profile_image", "").strip
-    self.profile_image = "public/images/blank_pfp.png" if self.profile_image.empty?
+    self.profile_image = "public/images/blank_pfp.png" if profile_image.empty?
     self.user_type = params.fetch("user_type", "").strip
     self.bio = params.fetch("bio", "").strip
   end
@@ -50,11 +52,12 @@ class User < Sequel::Model
     user = where(email: email).first
 
     if user.nil?
-      raise CredentialError, "Incorrect Email, User not found" 
+      raise CredentialError, "Incorrect Email, User not found"
     elsif password != user.password
       raise CredentialError, "Incorrect Password, Inauthenticated"
     end
-    return user
+
+    user
   end
 
   def age

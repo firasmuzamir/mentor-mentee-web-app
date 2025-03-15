@@ -25,7 +25,7 @@ post '/signup' do
     @error = "Passwords do not match."
 
     @title = "Signup"
-    
+
     logger.warn @error
     return erb :sign_up_page
   end

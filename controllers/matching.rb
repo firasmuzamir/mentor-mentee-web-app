@@ -3,15 +3,15 @@ get "/matching" do
 
   if @user_using.is_mentee?
     # if this user is then found on the matched list,
-      # get their associated mentor then load that one
-      # by redirecting to load_mentor
-    #else
-    
+    # get their associated mentor then load that one
+    # by redirecting to load_mentor
+    # else
+
     @id = params.fetch("id", nil)
 
     if @id.nil?
       users = User.where(user_type: 'mentor').all
-      num = users.count != 0 ? rand(0..users.count - 1) : nil
+      num = users.count == 0 ? nil : rand(0..users.count - 1)
 
       if !num.nil? && users[num]
         id = users[num].id
@@ -23,24 +23,24 @@ get "/matching" do
     else # an id has been supplied
       @user_displaying = User.first(id: @id)
 
-      #check is valid mentor / person?
-        #throw error
-      #else
+      # check is valid mentor / person?
+      # throw error
+      # else
       @title = "Matching"
-      erb :"matching_page/mentee_match_mentor"
+      erb :'matching_page/mentee_match_mentor'
     end
 
   elsif @user_using.is_mentor?
     # if this user has the maximum mentees,
-      # get their first associated mentee then load that one
-      # by redirecting to load_mentees
-    #else
+    # get their first associated mentee then load that one
+    # by redirecting to load_mentees
+    # else
 
     @id = params.fetch("id", nil)
 
     if @id.nil?
-      users = User.where(user_type: 'mentee').all #should fetch from waiting list instead
-      num = users.count != 0 ? rand(0..users.count - 1) : nil
+      users = User.where(user_type: 'mentee').all # should fetch from waiting list instead
+      num = users.count == 0 ? nil : rand(0..users.count - 1)
 
       if !num.nil? && users[num]
         id = users[num].id
@@ -52,31 +52,27 @@ get "/matching" do
     else
       @user_displaying = User.first(id: @id)
 
-      #check is valid mentee / person?
-        #throw error
-      #else
+      # check is valid mentee / person?
+      # throw error
+      # else
       @title = "Matching"
-      erb :"matching_page/mentor_match_mentee"
+      erb :'matching_page/mentor_match_mentee'
     end
 
   else
-    #error
+    # error
     puts "not a valid user"
   end
 end
 
 post "/matching/load_mentor" do
-
 end
 
 post "/matching/load_mentees" do
-
 end
 
 post "/matching/next" do
-
 end
 
 post "/matching/prev" do
-
 end

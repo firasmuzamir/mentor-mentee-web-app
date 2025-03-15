@@ -33,8 +33,4 @@ RSpec.configure do |config|
   end
 end
 
-# This is to be overridden if needed in spec/spec_functions,
-# providing a blank default implementation to prevent a runtime error.
-def spec_before; end
-
 require_if_exist("spec/spec_functions")
