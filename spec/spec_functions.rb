@@ -9,6 +9,12 @@ def assert_redirect(route)
   expect(last_response.ok?).to be true
 end
 
+# Since capybara doesn't use the Rack::MockResponse, no "requests" have been sent
+# This works even when using capybara `visit` and will follow all redirects
+def assert_capybara_redirect(route)
+  expect(page).to have_current_path(route)
+end
+
 enable :sessions
 
 # DB mocking

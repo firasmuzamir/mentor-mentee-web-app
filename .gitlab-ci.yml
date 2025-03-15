@@ -8,7 +8,12 @@ rubocop-check:
     - bundle exec rubocop --display-only-safe-correctable
   allow_failure: false
 
-rspec-tests:
+rspec-unit-and-integration-tests:
   script:
-    - bundle exec rspec
+    - bundle exec rspec --exclude-pattern "spec/acceptance/*"
+  allow_failure: false
+
+rspec-acceptance-tests:
+  script:
+    - bundle exec rspec "spec/acceptance"
   allow_failure: false

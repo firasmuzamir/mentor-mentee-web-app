@@ -15,8 +15,9 @@ post "/login" do
   rescue CredentialError => e
     logger.warn "Invalid Credentials entered"
     flash[:error] = "Login error: #{e}"
-    @title = "Login"
-    erb :login
+    # using erb causes problems with the flash storage
+    # TODO! can this be fixed still using erb? As it preserves data entered
+    redirect "/login"
   end
 end
 
