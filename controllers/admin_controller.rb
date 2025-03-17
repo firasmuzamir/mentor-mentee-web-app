@@ -102,9 +102,9 @@ get "/admin_dashboard" do
   @total_users = defined?(User) ? User.count : "N/A"
 
   @total_mentors = defined?(Mentor) ? Mentor.count : "N/A"
-  
+
   @total_mentees = defined?(Mentee) ? Mentee.count : "N/A"
-  
+
   setting = defined?(Setting) ? Setting.find_by(name: "mentee_limit") : nil
   @current_mentee_limit = setting&.value.to_i > 0 ? setting.value.to_i : 5
 

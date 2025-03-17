@@ -16,7 +16,7 @@ post '/signup' do
     user = User.new
     user.email = params['email']
     user.display_name = params['username']
-    user.password = params['password'] # Should be hashed in production
+    user.password = hash_password(params['password'])
     user.user_type = params["mentor"] ? "mentor" : "mentee" # Checkbox in form
 
     user.save_changes
