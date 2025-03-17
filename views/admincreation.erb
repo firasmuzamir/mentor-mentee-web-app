@@ -1,0 +1,20 @@
+<%= erb :"common/html_header" %>
+  <body id="loginPage">
+    <main class="container">
+      <h1 class="pageheader">Sign up</h1>
+
+      <% if @error %>
+        <div class="error"><%= @error %></div>
+      <% end %>
+
+      <form method="post" action="/admincreation">
+        <p>Email: <br/><input type="text" name="email" required /></p>
+        <p>Preferred username: <br/><input type="text" name="username" required /></p>
+        <p>Password: <br/><input type="password" name="password" required /></p>
+        <p>Confirm password: <br/><input type="password" name="confirm_password" required /></p>
+        <p><input type="submit" value="Submit"></p>
+      </form>
+      
+    </main>
+  </body>
+</html>
