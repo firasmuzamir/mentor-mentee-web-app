@@ -1,6 +1,17 @@
 <br>
 <br>
 <div id="mentorNavbar">
-    <button>Match with new mentees</button>
-    <button>Current mentees</button>
+    <% if @title = "Matching" %>
+        <button>Match with new mentees</button>
+        <form action="/matching/my_mentees" method="POST">
+            <button type="submit">My Mentees</button>
+        </form>
+    <% elsif @title = "Mentees" %>
+        <form action="/matching" method="GET">
+            <button type="submit">Match with new mentees</button>
+        </form>
+        <button>My Mentees</button>
+    <% else %>
+        <p>Error</p>
+    <% end %>
 </div>

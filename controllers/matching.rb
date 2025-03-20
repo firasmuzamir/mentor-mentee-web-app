@@ -36,22 +36,32 @@ get "/matching" do
     # by redirecting to load_mentees
     # else
 
-    @id = params.fetch("id", nil)
+    @num = params.fetch("number", nil)
+    @waiting_list = params.fetch("wl", false)
 
-    if @id.nil?
+    if @num.nil?
       users = User.where(user_type: 'mentee').all # should fetch from waiting list instead
-      num = users.count == 0 ? nil : rand(0..users.count - 1)
+      rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
 
-      if !num.nil? && users[num]
-        id = users[num].id
-        redirect "/matching?id=#{id}"
+      if !rand_num.nil? && users[rand_num]
+        if params.fetch("wl", false)
+          redirect "/matching?number=#{rand_num}&wl=false"
+        else
+          redirect "/matching?number=#{rand_num}&wl=true"
+        end
       else
         # error
         puts "user doesn't exist"
       end
     else
-      @user_displaying = User.first(id: @id)
+      @num = @num.to_i
 
+      if @waiting_list
+        @users_to_display = User.where(user_type: 'mentee').all # should fetch from waiting list instead
+      else
+        @users_to_display = User.where(user_type: 'mentee').all # should fetch from waiting to match list instead
+      end
+      
       # check is valid mentee / person?
       # throw error
       # else
@@ -65,10 +75,11 @@ get "/matching" do
   end
 end
 
-post "/matching/load_mentor" do
+post "/matching/my_mentor" do
 end
 
-post "/matching/load_mentees" do
+post "/matching/my_mentees" do
+  erb :'matching_page/current_mentees'
 end
 
 post "/matching/next" do
