@@ -322,5 +322,196 @@ footer {
 
 }
 
+/* Admin Dashboard Styles */
+.admin-body {
+  margin: 0;
+  background-color: white; 
+  min-height: 100vh;
+}
+
+.dashboard-container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  background-color: white; 
+}
+
+/* Sidebar Styling */
+.admin-sidebar {
+  width: 250px;
+  height: 100vh;
+  background-color: var(--purple); 
+  color: black; 
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  text-align: center;
+  border-right: 5px solid var(--grey); 
+}
+
+.app-branding {
+  font-size: 2rem; 
+  font-weight: bold;
+  color: white; 
+  text-align: center;
+  margin-bottom: 20px;
+  text-decoration: underline;
+}
+
+.admin-profile {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.admin-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid var(--grey); 
+  background-color: var(--white);
+  display: block;
+  margin: 0 auto;
+  line-height: 100px;
+}
+
+.admin-details {
+  font-weight: bold;
+  text-align: left;
+  margin-top: 10px;
+  padding-left: 10px;
+}
+
+.admin-details p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: var(--white); 
+}
+
+.admin-menu {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column; 
+}
+
+.admin-menu li {
+  margin-bottom: 10px; 
+}
+
+.menu-item {
+  display: block;
+  padding: 10px;
+  background-color: var(--white); 
+  color: var(--grey); 
+  text-decoration: none;
+  border: 2px solid var(--grey); 
+  border-radius: 5px;
+  text-align: center;
+  font-weight: bold;
+  transition: background 0.3s, color 0.3s;
+}
+
+.menu-item:hover {
+  background-color: var(--blue); 
+  color: var(--white); 
+}
+
+/* Logout Button */
+.logout-container {
+  margin-top: auto;
+  text-align: center;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: red;
+  color: var(--white); 
+  border: 2px solid var(--grey); 
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: darkred;
+}
+
+/* Main Content */
+.admin-main {
+  margin-left: 250px; 
+  padding: 20px;
+  background-color: white; 
+  min-height: 100vh;
+}
+
+.stats-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.stat-card {
+  width: 150px;
+  height: 100px;
+  background: var(--white); 
+  padding: 15px;
+  border: 2px solid var(--grey); 
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--grey); 
+}
+
+/* Global Mentee Limit */
+.limit-setting {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.limit-setting h3 {
+  text-decoration: underline;
+  font-weight: bold;
+  color: var(--grey); 
+}
+
+.limit-setting input {
+  width: 50px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  border: 2px solid var(--grey); 
+}
+
+/* Student Report Section */
+.reports-section {
+  margin-top: 30px;
+}
+
+.reports-section h3 {
+  font-weight: bold;
+  text-decoration: underline;
+  color: var(--grey); 
+}
+
+.reports-container {
+  border: 2px solid var(--grey); 
+  padding: 10px;
+  min-height: 150px;
+}
 
 
