@@ -4,16 +4,51 @@
   <%= erb :navbar %>
 
   <main>
-    <h1 class="pageheader">My mentee</h1>
+    <h1 class="pageheader">My Mentees</h1>
 
     <div class="flexContainer">
       <div id="matchingList">
+        <% @users_to_display.each do |user| %>
+          <div class="listItem" <%= 'style="border: 2px solid black;"' if user == @users_to_display[@num] %>>
+            <p><%= user.display_name %></p>
+          </div>
+        <% end %>
       </div>
 
       <div style="margin-left: 10px">
+          <div id="matchingPreview">
+            <div>
+              <figure>
+                <img src="/images/blank_pfp.png">
+                <figcaption><%= @users_to_display[@num].display_name %></figcaption>
+              </figure>
+              <p>some info hereeeee</p>
+              <p>More info</p>
+              <p>Even more info</p>
+            </div>
+          </div>
+
+          <br>
+
+          <div id="matchButtons">
+            <form action="/matching/prev?id=<%= @users_to_display[@num].id %>" method="POST">
+              <button type="submit" id="leftScrollButton"></button>
+            </form>
+
+            <div id="matchButtons">
+              <button>Withdraw</button>
+              <button>Report</button>
+            </div>
+            
+            <form action="/matching/next?id=<%= @users_to_display[@num].id %>" method="POST">
+              <button type="submit" id="rightScrollButton"></button>
+            </form>
+          </div>
       </div>
     </div>
   </main>
+
+  <%= erb :"matching_page/mentor_navbar" %>
 
   <%= erb :"common/footer" %>
 </body>

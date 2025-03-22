@@ -142,7 +142,7 @@ footer {
 }
 
 #mentorMatchList {
-	width: 100%;
+	width: 400px;
 
 	div:last-of-type {
 		display: flex;
@@ -167,7 +167,7 @@ footer {
 }
 
 #matchingList {
-	width: 100%;
+	width: 400px;
 	height: 100%;
 	background-color: var(--white);
 	overflow: auto;
@@ -177,12 +177,14 @@ footer {
 	display: flex;
 	justify-content: center;
 	text-align: center;
+	width: 100%;
 
 	figure {
 		figcaption {
 			text-align: center;
 			font-size: 3rem;
 			font-weight: bold;
+			color: var(--blue);
 		}
 
 		img {
