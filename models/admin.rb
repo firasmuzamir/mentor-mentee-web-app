@@ -34,5 +34,4 @@ class Admin < Sequel::Model(:admins)
     return false if email.nil?
     !where(email: email).first.nil?
   end
-
 end
