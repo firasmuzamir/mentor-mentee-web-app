@@ -64,6 +64,11 @@ post '/admincreation' do
              end
 
     @admin_email_requests = AdminEmailRequest.all
+    redirect '/adminlogin'
+  else
+    flash[:error] = "Passwords do not match."
+    @title = "Admin Creation"
+    logger.warn @error
     return erb :admincreation
   end
 end
