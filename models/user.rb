@@ -5,6 +5,8 @@ class CredentialError < StandardError; end
 class User < Sequel::Model
   include Validation
   extend Validation
+  include Auth
+  extend Auth
 
   # User model
   def self.mock
@@ -12,7 +14,7 @@ class User < Sequel::Model
     user.id = 1
     user.email = "test@sheffield.ac.uk"
     user.display_name = "Test"
-    user.password = "Sinatra"
+    user.password = hash_password("Sinatra")
     user.dob = "01-01-2000"
     user.profile_image = nil
     user.user_type = "mentee"
@@ -51,9 +53,11 @@ class User < Sequel::Model
   def self.authenticate(email, password)
     user = where(email: email).first
 
+    hashed_pass = hash_password(password)
+
     if user.nil?
       raise CredentialError, "Incorrect Email, User not found"
-    elsif password != user.password
+    elsif hashed_pass != user.password
       raise CredentialError, "Incorrect Password, Inauthenticated"
     end
 
