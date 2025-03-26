@@ -308,6 +308,28 @@ footer {
   padding-right: 35px;
 }
 
+/* Popover Styling */
+#popoverbutton {
+  background: none;
+  border: none;
+  float: right;
+  color: red;
+  font-weight: bold;
+}
+
+#termsandconditions {
+    button {
+        background: none;
+        border: none;
+        float: right;
+        color: red;
+        font-weight: bold;
+    }
+
+    width: 80%;
+    height: auto;
+}
+
 /* Media changes for a bigger screen */
 @media screen and (min-width: 700px) {
   /*Element changes*/
@@ -513,5 +535,3 @@ footer {
   padding: 10px;
   min-height: 150px;
 }
-
-
