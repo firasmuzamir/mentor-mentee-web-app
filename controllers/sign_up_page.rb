@@ -30,7 +30,7 @@ post '/signup' do
     return erb :sign_up_page
   end
 
-  #error produced if terms and conditions are not agreed to
+  # error produced if terms and conditions are not agreed to
   unless params["terms"]
     @error = "You must agree to the terms and conditions"
 
@@ -39,5 +39,4 @@ post '/signup' do
     logger.warn @error
     return erb :sign_up_page
   end
-  
 end
