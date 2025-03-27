@@ -50,6 +50,13 @@ CREATE TABLE IF NOT EXISTS matched_users (
 
 --Tables managing additional information for/about users
 
+CREATE TABLE IF NOT EXISTS reported_users (
+  report_id INTEGER PRIMARY KEY,
+  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  reason TEXT,
+  date_issued TEXT
+);
+
 CREATE TABLE IF NOT EXISTS flags (
   flag_id INTEGER PRIMARY KEY,
   id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
