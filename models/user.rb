@@ -9,12 +9,12 @@ class User < Sequel::Model
   extend Auth
 
   # Associations
-  one-to-one :user_type # Each one user has one user type
-  one-to-one :admin # One user can be one admin
-  one-to-one :mentee # One user can be one mentee
-  one-to-one :mentor # One user can be one mentor
-  one-to-many :flags # One user can be flagged multiple times
-  one-to-many :reported_users # One user can be reported multiple times
+  one_to_one :user_type, key: :user_type # Each one user has one user type
+  one_to_one :admin, key: :id # One user can be one admin
+  one_to_one :mentee, key: :id # One user can be one mentee
+  one_to_one :mentor, key: :id # One user can be one mentor
+  one_to_many :flags, key: :id # One user can be flagged multiple times
+  one_to_many :reported_users, key: :id # One user can be reported multiple times
   #
 
   # User model

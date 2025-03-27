@@ -41,13 +41,15 @@ CREATE TABLE IF NOT EXISTS waiting_list (
 CREATE TABLE IF NOT EXISTS matching_requests (
   mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
   mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
-  PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
+  PRIMARY KEY (mentee_id, mentor_id), -- Allows us to make a composite primary key
+  UNIQUE (mentee_id) -- Ensure only one mentor per mentee
 );
 
 CREATE TABLE IF NOT EXISTS matched_users (
   mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
   mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
-  PRIMARY KEY (mentee_id, mentor_id)
+  PRIMARY KEY (mentee_id, mentor_id),
+  UNIQUE (mentee_id)
 );
 
 --Tables managing additional information for/about users
