@@ -1,3 +1,3 @@
 class Flag < Sequel::Model(:flags)
-  one_to_one :reported_user, key: :report_id # One flag relates to one report
+  many_to_one :user # Many flags can relate to one user
 end

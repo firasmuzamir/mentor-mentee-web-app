@@ -40,28 +40,31 @@ CREATE TABLE IF NOT EXISTS waiting_users (
 CREATE TABLE IF NOT EXISTS matching_requests (
   mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
   mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
-  PRIMARY KEY (mentee_id, mentor_id), -- Allows us to make a composite primary key
-  UNIQUE (mentee_id) -- Ensure only one mentor per mentee
+  PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
 );
 
 CREATE TABLE IF NOT EXISTS matched_users (
   mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
   mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
-  PRIMARY KEY (mentee_id, mentor_id),
-  UNIQUE (mentee_id)
+  PRIMARY KEY (mentee_id, mentor_id)
 );
 
 --Tables managing additional information for/about users
 
 CREATE TABLE IF NOT EXISTS reported_users (
-  report_id INTEGER PRIMARY KEY,
-  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  report_id INTEGER,
+  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
   reason TEXT,
-  date_issued TEXT
+  date_issued TEXT,
+  PRIMARY KEY (report_id, id)
 );
 
 CREATE TABLE IF NOT EXISTS flags (
-  report_id INTEGER PRIMARY KEY REFERENCES reported_users(report_id) --A flag simply refers to a report which has been turned into a proper flag, so the report still exists
+  report_id INTEGER,
+  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  reason TEXT,
+  date_issued TEXT,
+  PRIMARY KEY (report_id, id)
 );
 
 --To add: a notifications table
