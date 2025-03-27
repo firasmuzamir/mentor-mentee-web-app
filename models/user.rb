@@ -8,6 +8,15 @@ class User < Sequel::Model
   include Auth
   extend Auth
 
+  # Associations
+  one-to-one :user_type # Each one user has one user type
+  one-to-one :admin # One user can be one admin
+  one-to-one :mentee # One user can be one mentee
+  one-to-one :mentor # One user can be one mentor
+  one-to-many :flags # One user can be flagged multiple times
+  one-to-many :reported_users # One user can be reported multiple times
+  #
+
   # User model
   def self.mock
     user = User.new

@@ -39,29 +39,33 @@ CREATE TABLE IF NOT EXISTS waiting_list (
 );
 
 CREATE TABLE IF NOT EXISTS matching_requests (
-  mentee_id INTEGER PRIMARY KEY REFERENCES mentees(id) ON DELETE CASCADE,
-  mentor_id INTEGER PRIMARY KEY REFERENCES mentors(id) ON DELETE CASCADE
+  mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
+  mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
+  PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
 );
 
 CREATE TABLE IF NOT EXISTS matched_users (
-  mentee_id INTEGER PRIMARY KEY REFERENCES mentees(id) ON DELETE CASCADE,
-  mentor_id INTEGER PRIMARY KEY REFERENCES mentors(id) ON DELETE CASCADE
+  mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
+  mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
+  PRIMARY KEY (mentee_id, mentor_id)
 );
 
 --Tables managing additional information for/about users
 
 CREATE TABLE IF NOT EXISTS reported_users (
-  report_id INTEGER PRIMARY KEY,
-  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  report_id INTEGER,
+  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
   reason TEXT,
-  date_issued TEXT
+  date_issued TEXT,
+  PRIMARY KEY (report_id, id)
 );
 
 CREATE TABLE IF NOT EXISTS flags (
-  flag_id INTEGER PRIMARY KEY,
-  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  report_id INTEGER,
+  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
   reason TEXT,
-  date_issued TEXT
+  date_issued TEXT,
+  PRIMARY KEY (report_id, id)
 );
 
 --To add: a notifications table
