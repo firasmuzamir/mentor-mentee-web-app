@@ -309,14 +309,6 @@ footer {
 }
 
 /* Popover Styling */
-#popoverbutton {
-  background: none;
-  border: none;
-  float: right;
-  color: red;
-  font-weight: bold;
-}
-
 #termsandconditions {
     button {
         background: none;
@@ -328,6 +320,9 @@ footer {
 
     width: 80%;
     height: auto;
+    left: 10%;
+    right: 10%;
+    border: 1px solid black;
 }
 
 /* Media changes for a bigger screen */
