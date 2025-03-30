@@ -17,7 +17,7 @@ post '/signup' do
     user.email = params['email']
     user.display_name = params['username']
     user.password = hash_password(params['password'])
-    user.user_type = params["mentor"] ? "mentor" : "mentee" # Checkbox in form
+    user.user_type = params["mentor"] ? 0 : 1 # Checkbox in form corresponds with id in user_type table
 
     user.save_changes
     redirect '/'

@@ -9,13 +9,11 @@ class User < Sequel::Model
   extend Auth
 
   # Associations
-  one_to_one :user_type, key: :user_type # Each one user has one user type
   one_to_one :admin, key: :id # One user can be one admin
   one_to_one :mentee, key: :id # One user can be one mentee
   one_to_one :mentor, key: :id # One user can be one mentor
   one_to_many :flags, key: :id # One user can be flagged multiple times
   one_to_many :reported_users, key: :id # One user can be reported multiple times
-  #
 
   # User model
   def self.mock
@@ -26,7 +24,7 @@ class User < Sequel::Model
     user.password = hash_password("Sinatra")
     user.dob = "01-01-2000"
     user.profile_image = nil
-    user.user_type = "mentee"
+    user.user_type = 1
     user.bio = "bio goes here"
 
     user
@@ -39,12 +37,14 @@ class User < Sequel::Model
     true # all checks are ok - the email exists
   end
 
+  # These are hardcoded to pass tests, would need to be a foreign key lookup
+  # This makes me wonder if having a user_types table to simply store 2 strings is worth it?
   def is_mentee?
-    user_type == "mentee"
+    user_type == 1
   end
 
   def is_mentor?
-    user_type == "mentor"
+    user_type == 0
   end
 
   def load(params)

@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS users (
 
 --Tables managing the type of users
 
+-- Is this strictly necessary since a string field is much simpler?
+-- This means checking user types requires a foreign key lookup every time
 CREATE TABLE IF NOT EXISTS user_types (
   user_type INTEGER PRIMARY KEY,
   type_name TEXT UNIQUE
@@ -34,7 +36,7 @@ CREATE TABLE IF NOT EXISTS admins (
 
 --Tables managing mentor/mentee matching functionality
 
-CREATE TABLE IF NOT EXISTS waiting_list (
+CREATE TABLE IF NOT EXISTS waiting_users (
   id INTEGER PRIMARY KEY REFERENCES mentees(id) ON DELETE CASCADE
 );
 
