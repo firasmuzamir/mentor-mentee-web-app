@@ -49,6 +49,16 @@ class User < Sequel::Model
     user_type == 0
   end
 
+  # Helper method to query all mentees
+  def self.mentees
+    User.where(user_type: 1).all
+  end
+
+  # Helper method to query all mentors
+  def self.mentors
+    User.where(user_type: 0).all
+  end
+
   def load(params)
     # #self.email = params.fetch("email", "").strip
     self.display_name = params.fetch("display_name", "").strip

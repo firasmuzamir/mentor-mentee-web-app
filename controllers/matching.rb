@@ -10,7 +10,7 @@ get "/matching" do
     @num = params.fetch("number", nil)
 
     if @num.nil?
-      users = User.where(user_type: 'mentor').all
+      users = User.mentors
       rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
 
       if !rand_num.nil? && users[rand_num]
@@ -21,7 +21,7 @@ get "/matching" do
     else
       @num = @num.to_i
 
-      @users_to_display = User.where(user_type: 'mentor').all
+      @users_to_display = User.mentors
 
       @title = "Matching"
       erb :'matching_page/mentee_match_mentor'
@@ -37,7 +37,7 @@ get "/matching" do
     @waiting_list = params.fetch("wl", false)
 
     if @num.nil?
-      users = User.where(user_type: 'mentee').all # should fetch from waiting list instead
+      users = User.mentees # should fetch from waiting list instead
       rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
 
       if !rand_num.nil? && users[rand_num]
@@ -54,9 +54,9 @@ get "/matching" do
       @num = @num.to_i
 
       @users_to_display = if @waiting_list
-                            User.where(user_type: 'mentee').all # should fetch from waiting list instead
+                            User.mentees # should fetch from waiting list instead
                           else
-                            User.where(user_type: 'mentee').all # should fetch from waiting to match list instead
+                            User.mentees # should fetch from waiting to match list instead
                           end
 
       # check is valid mentee / person?
@@ -76,7 +76,7 @@ get "/matching/my_mentor" do
 end
 
 get "/matching/my_mentees" do
-  @users_to_display = User.where(user_type: 'mentee').all # should fetch from matched list instead
+  @users_to_display = User.mentees # should fetch from matched list instead
   @num = @users_to_display.count == 0 ? nil : rand(0..@users_to_display.count - 1)
 
   @title = "Mentees"
