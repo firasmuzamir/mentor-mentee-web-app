@@ -111,6 +111,10 @@ footer {
 	justify-content: center;
 }
 
+.flexContainer {
+	display: flex;
+}
+
 .horizontal {
 	flex-direction: row;
 }
@@ -131,24 +135,56 @@ footer {
 	}
 }
 
+/*Matching page*/
+.listItem {
+	background-color: white;
+	margin: 5px;
+}
+
+#mentorMatchList {
+	width: 400px;
+
+	div:last-of-type {
+		display: flex;
+
+		button {
+			background-color: var(--blue);
+			width: 50%;
+			height: 20px;
+			font-size: 1rem;
+			border: 3px solid black;
+		}
+	
+		form {
+			width: 50%;
+	
+			button {
+				width: 100%;
+				border: none;
+			}
+		}
+	}
+}
+
+#matchingList {
+	width: 400px;
+	height: 100%;
+	background-color: var(--white);
+	overflow: auto;
+}
+
 #matchingPreview {
 	display: flex;
 	justify-content: center;
 	text-align: center;
-
-	button {
-		margin-top: 50px;
-		background-color: black;
-  		border: none;
-  		width: 120px;
-  		height: 100px;
-	}
+	width: 100%;
 
 	figure {
 		figcaption {
 			text-align: center;
 			font-size: 3rem;
 			font-weight: bold;
+			color: var(--blue);
 		}
 
 		img {
@@ -159,29 +195,39 @@ footer {
 	}
 }
 
-#leftScrollButton {
-	margin-right: 15px;
-
-	/*Make it triangle shaped facing left*/
-	clip-path: polygon(100% 100%, 0% 50%, 100% 0%);
-}
-
-#rightScrollButton {
-	margin-left: 15px;
-
-	/*Make it triangle shaped facing right*/
-	clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-}
-
 #matchButtons {
 	justify-content: center;
-  	display: flex;
+  display: flex;
 
-  	button {
-    	border-radius: 10px;
-		font-size: 3rem;
+  div button {
+    border-radius: 10px;
+		font-size: 2rem;
 		background-color: var(--blue);
-  	}
+		height: 40px;
+		margin: 10px 20px;
+  }
+
+	form:first-of-type button {
+		background-color: black;
+		border: none;
+		width: 60px;
+		height: 50px;
+		margin: 15px;
+
+		/*Make it triangle shaped facing left*/
+		clip-path: polygon(100% 100%, 0% 50%, 100% 0%);
+	}
+
+	form:last-of-type button {
+		background-color: black;
+		border: none;
+		width: 60px;
+		height: 50px;
+		margin: 15px;
+	
+		/*Make it triangle shaped facing right*/
+		clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+	}
 }
 
 #mentorNavbar {
@@ -190,7 +236,19 @@ footer {
 	button {
 		background-color: var(--grey);
 		width: 50%;
+		height: 40px;
 		font-size: 1.5rem;
+		border: 4px solid black;
+	}
+
+	form {
+		width: 50%;
+
+		button {
+			height: 40px;
+			width: 100%;
+			border: none;
+		}
 	}
 }
 

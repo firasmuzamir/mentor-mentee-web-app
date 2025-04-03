@@ -1,0 +1,6 @@
+class Mentee < Sequel::Model(:mentees)
+  one_to_one :user, key: :id # Each one mentee is one user
+  one_to_many :matching_requests, key: :id # One mentee can make many matching requests
+  one_to_one :matched_user, key: :id # One mentee is matched with one mentor
+  one_to_one :waiting_user, key: :id # Each mentee is on the waiting list once
+end

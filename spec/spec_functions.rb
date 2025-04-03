@@ -17,14 +17,30 @@ end
 
 enable :sessions
 
+def add_user_types
+  mentor = UserType.new
+  mentor.user_type = 0
+  mentor.type_name = "Mentor"
+  mentor.save_changes
+
+  mentee = UserType.new
+  mentee.user_type = 1
+  mentee.type_name = "Mentee"
+  mentee.save_changes
+end
+
 # DB mocking
 def add_mock_user
+  # User types need to be added first
+  add_user_types
+
   user = User.mock
   user.save_changes
 end
 
 def clear_db
   User.dataset.delete
+  UserType.dataset.delete
 end
 
 # Runs before each test

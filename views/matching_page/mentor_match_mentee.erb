@@ -6,37 +6,71 @@
   <main>
     <h1 class="pageheader">Matching</h1>
 
-    <div id="matchingPreview">
-      <form action="/matching/prev?id=<%= @user_displaying.id %>" method="POST">
-        <button type="submit" id="leftScrollButton"></button>
-      </form>
-
-      <div>
-        <h1>User <%= @user_displaying.id %></h1>
-        <p>
-          Application message: ~ ~ ~ ~ ~ ~ ~ ~~ ~  ~ ~ ~~~ ~ ~~ ~ ~~ ~~ ~~ ~~  ~~~ ~~ ~~ ~ ~ ~ ~~  ~~ ~~ ~ ~~ ~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~ ~~ ~~ ~~ ~~
-           ~ ~~ ~ ~ ~~ ~  ~~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~ ~~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~ ~  
-           ~ ~ ~ ~ ~ ~
-        </p>
-        <p>
-          Background: ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-        </p>
-        <p>
-          Goals: Graduate with a Bsc in CompSci
-        </p>
+    <div class="flexContainer">
+      <div id="mentorMatchList">
+        <div id="matchingList">
+          <% @users_to_display.each do |user| %>
+            <div class="listItem" <%= 'style="border: 2px solid black;"' if user == @users_to_display[@num] %>>
+              <p>User <%= user.id %></p>
+            </div>
+          <% end %>
+        </div>
+        <div>
+          <% if @waiting_list %>
+            <button style="border: 2px solid black;">Requests</button>
+            <form action="/matching?wl=true" method="GET">
+              <button type="submit">Waiting</button>
+            </form>
+          <% else %>
+            <form action="/matching?wl=false" method="GET">
+              <button type="submit">Requests</button>
+            </form>
+            <button style="border: 2px solid black;">Waiting</button>
+          <% end %>
+        </div>
       </div>
+      
 
-      <form action="/matching/next?id=<%= @user_displaying.id %>" method="POST">
-        <button type="submit" id="rightScrollButton"></button>
-      </form>
-    </div>
-    <br>
+      <div style="margin-left: 10px">
+        <div id="matchingPreview">
+          <div>
+            <h1>User <%= @users_to_display[@num].id %></h1>
+            <p>
+              Application message: ~ ~ ~ ~ ~ ~ ~ ~~ ~  ~ ~ ~~~ ~ ~~ ~ ~~ ~~ ~~ ~~  ~~~ ~~ ~~ ~ ~ ~ ~~  ~~ ~~ ~ ~~ ~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~ ~~ ~~ ~~ ~~
+              ~ ~~ ~ ~ ~~ ~  ~~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~ ~~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~ ~  
+              ~ ~ ~ ~ ~ ~
+            </p>
+            <p>
+              Background: ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+            </p>
+            <p>
+              Goals: Graduate with a Bsc in CompSci
+            </p>
+          </div>
+        </div>
 
-    <div id="matchButtons">
-      <button>Accept</button>
-      <button>Reject</button>
-      <button>Report</button>
+        <br>
+
+        <div id="matchButtons">
+          <form action="/matching/prev?id=<%= @users_to_display[@num].id %>" method="POST">
+            <button type="submit" id="leftScrollButton"></button>
+          </form>
+
+          <div>
+            <button>Accept</button>
+            <button>Reject</button>
+            <button>Report</button>
+          </div>
+          
+          <form action="/matching/next?id=<%= @users_to_display[@num].id %>" method="POST">
+            <button type="submit" id="rightScrollButton"></button>
+          </form>
+        </div>
+
+        <br>
+      </div>
     </div>
+
   </main>
 
   <%= erb :"matching_page/mentor_navbar" %>

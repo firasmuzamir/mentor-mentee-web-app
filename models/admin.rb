@@ -2,9 +2,12 @@ require "time_difference"
 
 class CredentialError < StandardError; end
 
-class Admin < Sequel::Model
+class Admin < Sequel::Model(:admins)
   include Validation
   extend Validation
+
+  # Associations:
+  one_to_one :user, key: :id # Each admin is one user
 
   def self.email_exists?(email)
     return false if email.nil?
