@@ -12,8 +12,7 @@ class User < Sequel::Model
   one_to_one :admin, key: :id # One user can be one admin
   one_to_one :mentee, key: :id # One user can be one mentee
   one_to_one :mentor, key: :id # One user can be one mentor
-  one_to_many :flags, key: :id # One user can be flagged multiple times
-  one_to_many :reported_users, key: :id # One user can be reported multiple times
+  one_to_many :reported_users, key: :user_id # One user can be reported multiple times
 
   # User model
   def self.mock

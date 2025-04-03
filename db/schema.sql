@@ -11,8 +11,6 @@ CREATE TABLE IF NOT EXISTS users (
 
 --Tables managing the type of users
 
--- Is this strictly necessary since a string field is much simpler?
--- This means checking user types requires a foreign key lookup every time
 CREATE TABLE IF NOT EXISTS user_types (
   user_type INTEGER PRIMARY KEY,
   type_name TEXT UNIQUE
@@ -25,7 +23,6 @@ CREATE TABLE IF NOT EXISTS mentees (
 
 CREATE TABLE IF NOT EXISTS mentors (
   id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-  mentee_count INTEGER,
   exp_start_date TEXT,
   expertise TEXT
 );
@@ -57,19 +54,14 @@ CREATE TABLE IF NOT EXISTS matched_users (
 --Tables managing additional information for/about users
 
 CREATE TABLE IF NOT EXISTS reported_users (
-  report_id INTEGER,
-  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  report_id INTEGER PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
   reason TEXT,
-  date_issued TEXT,
-  PRIMARY KEY (report_id, id)
+  date_issued TEXT
 );
 
 CREATE TABLE IF NOT EXISTS flags (
-  report_id INTEGER,
-  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-  reason TEXT,
-  date_issued TEXT,
-  PRIMARY KEY (report_id, id)
+  report_id INTEGER PRIMARY KEY REFERENCES reported_users(report_id) --A flag simply refers to a report which has been turned into a proper flag, so the report still exists
 );
 
 --To add: a notifications table
