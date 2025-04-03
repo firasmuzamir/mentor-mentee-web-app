@@ -7,6 +7,9 @@ get "/matching" do
     # by redirecting to load_mentor
     # else
 
+    @mentee = Mentee.from_user(@user_using)
+    puts @mentee.get_mentor.inspect
+
     @num = params.fetch("number", nil)
 
     if @num.nil?
