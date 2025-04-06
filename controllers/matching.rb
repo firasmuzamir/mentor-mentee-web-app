@@ -15,7 +15,7 @@ get "/matching" do
       users = User.mentors
       rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
 
-      if !rand_num.nil? && users[rand_num]
+      if !rand_num.nil? && users[rand_num] then
         redirect "/matching?number=#{rand_num}"
       else
         # error
@@ -39,6 +39,13 @@ get "/matching" do
       else
         @request_button_text = "Request"
         @request_button_modifiers = ''
+      end
+
+      # check the number is a valid one in the array
+      if @num >= @users_to_display.count then
+        redirect "/matching?number=0"
+      elsif @num < 0
+        redirect "/matching?number=#{@users_to_display.count - 1}"
       end
 
       @title = "Matching"
