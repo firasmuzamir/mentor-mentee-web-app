@@ -80,6 +80,10 @@ main {
 		color: var(--blue);
 		font-size: 2.2rem;
 	}
+
+  b {
+    font-weight: bold;
+  }
 }
 
 footer {
@@ -140,6 +144,13 @@ footer {
 .listItem {
 	background-color: white;
 	margin: 5px;
+
+  button {
+    background: none;
+		border: none;
+		font-family: inherit;
+		cursor: pointer;
+  }
 }
 
 #mentorMatchList {

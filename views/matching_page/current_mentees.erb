@@ -22,6 +22,8 @@
                 <img src="/images/blank_pfp.png">
                 <figcaption><%= @current_mentee.display_name %></figcaption>
               </figure>
+              <p>Age: <%= @current_mentee.age %></p>
+              <p>Email: <%= @current_mentee.email %></p>
               <p><%=@current_mentee.bio%></p>
               <%# Using hash syntax, since it is a joined non-associated field %>
               <p><%=@current_mentee[:goals]%></p>

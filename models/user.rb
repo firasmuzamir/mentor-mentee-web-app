@@ -1,3 +1,4 @@
+require 'date'
 require "time_difference"
 
 class CredentialError < StandardError; end
@@ -84,6 +85,10 @@ class User < Sequel::Model
   end
 
   def age
+    if dob.nil?
+      return nil
+    end
+
     date_of_birth = Date.strptime(dob, "%d-%m-%Y")
     TimeDifference.between(date_of_birth, Date.today).in_years.floor
   end

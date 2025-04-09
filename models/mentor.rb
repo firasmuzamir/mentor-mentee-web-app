@@ -1,7 +1,7 @@
 class Mentor < Sequel::Model(:mentors)
-  one_to_one :user # Each one mentor is one user
-  many_to_one :matching_request # There can be many matching requests for one mentor
-  many_to_one :matched_user # Many mentees can be matched with one mentor
+  one_to_one :user, key: :id # Each one mentor is one user
+  one_to_many :matching_requests, key: :id # One mentor can have many matching requests
+  one_to_many :matched_users, key: :id # One mentor can match with many mentees
 
   def self.from_user(user)
     Mentor.where(id: user.id).first

@@ -4,7 +4,26 @@
   <%= erb :navbar %>
 
   <main>
-    
+    <h1 class="pageheader">My Mentor</h1>
+
+    <div id="matchingPreview">
+      <div>
+        <figure>
+          <img src="/images/blank_pfp.png">
+          <figcaption><%= @mentor.user.display_name %></figcaption>
+        </figure>
+        <p><b>NEED TO MAKE IMAGE LOAD FROM FILE AND CONSIDER WHAT IF STUFF LIKE EXPERTISE = nil?</b></p>
+        <p><b>Email:</b> <%= @mentor.user.email %></p>
+        <% if !@mentor.user.age.nil? %>
+          <p><b>Age:</b> <%= @mentor.user.age %></p>
+        <% end %>
+        <p><b>Years of experience:</b> n</p>
+        <p><b>Expertise:</b> <%= @mentor.expertise %></p>
+        <p><b>Bio:</b> <%= @mentor.user.bio %></p>
+      </div>
+    </div>
+
+    <br>
   </main>
 
   <%= erb :"common/footer" %>

@@ -2,54 +2,51 @@ get "/matching" do
   @user_using = session["user"]
 
   if @user_using.is_mentee?
-    # if this user is then found on the matched list,
-    # get their associated mentor then load that one
-    # by redirecting to load_mentor
-    # else
 
     @mentee = Mentee.from_user(@user_using)
 
-    session[:user_index] = params.fetch("number", nil)
+    mentor = @mentee.get_mentor
 
-    if session[:user_index].nil?
-      users = User.mentors
-      rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
-
-      if !rand_num.nil? && users[rand_num] then
-        redirect "/matching?number=#{rand_num}"
+    if mentor.nil? then
+      if @mentee.on_wl?
+        @title = "Waiting"
+        erb :'matching_page/on_wl'
       else
-        # error
+        session[:user_index] = session[:user_index].to_i
+
+        @users_to_display = User.mentors
+        @current_mentor_user = @users_to_display[session[:user_index]]
+        @current_mentor = Mentor.from_user(@current_mentor_user)
+
+        @can_increment = session[:user_index] < @users_to_display.count - 1
+        @can_decrement = session[:user_index] > 0
+
+        if MatchingRequest.request_exists(session[:user].id, @current_mentor.id)
+          @request_button_text = "Requested"
+          @request_button_modifiers = 'disabled class="disabled-button"'
+        elsif MatchedUser.match_exists(session[:user].id, @current_mentor.id)
+          @request_button_text = "Matched"
+          @request_button_modifiers = 'disabled class="disabled-button"'
+        else
+          @request_button_text = "Request"
+          @request_button_modifiers = ''
+        end
+
+        @title = "Matching"
+        erb :'matching_page/mentee_match_mentor'
       end
     else
-      session[:user_index] = session[:user_index].to_i
-
-      @users_to_display = User.mentors
-      @current_mentor_user = @users_to_display[session[:user_index]]
-      @current_mentor = Mentor.from_user(@current_mentor_user)
-
-      @can_increment = session[:user_index] < @users_to_display.count - 1
-      @can_decrement = session[:user_index] > 0
-
-      if MatchingRequest.request_exists(session[:user].id, @current_mentor.id)
-        @request_button_text = "Requested"
-        @request_button_modifiers = 'disabled class="disabled-button"'
-      elsif MatchedUser.match_exists(session[:user].id, @current_mentor.id)
-        @request_button_text = "Matched"
-        @request_button_modifiers = 'disabled class="disabled-button"'
-      else
-        @request_button_text = "Request"
-        @request_button_modifiers = ''
-      end
-
       # check the number is a valid one in the array
       if @num >= @users_to_display.count then
         redirect "/matching?number=0"
       elsif @num < 0
         redirect "/matching?number=#{@users_to_display.count - 1}"
       end
+      
+      @mentor = mentor
 
-      @title = "Matching"
-      erb :'matching_page/mentee_match_mentor'
+      @title = "Mentor"
+      erb :'matching_page/my_mentor'
     end
 
   elsif @user_using.is_mentor?
@@ -105,9 +102,6 @@ get "/matching" do
   end
 end
 
-get "/matching/my_mentor" do
-end
-
 get "/matching/my_mentees" do
   num_param = params.fetch("number", nil)
 
@@ -129,8 +123,32 @@ get "/matching/my_mentees" do
   @can_increment = session[:user_index] < @users_to_display.count - 1
   @can_decrement = session[:user_index] > 0
 
-  @title = "Mentees"
-  erb :'matching_page/current_mentees'
+  if !@user_using.is_mentor? then
+    #error as not a mentor
+  end
+
+  mentor = Mentor.from_user(@user_using)
+
+  @users_to_display = mentor.get_mentees
+
+  @num = params.fetch("number", nil)
+
+  if @num.nil? then
+    @num = @users_to_display.count == 0 ? nil : rand(0..@users_to_display.count - 1)
+
+    redirect "/matching/my_mentees?number=#{@num}"
+  else
+    @num = @num.to_i
+
+    if @num >= @users_to_display.count
+      redirect "/matching/my_mentees?number=0"
+    elsif @num < 0
+      redirect "/matching/my_mentees?number=#{@users_to_display.count - 1}"
+    end
+
+    @title = "Mentees"
+    erb :'matching_page/current_mentees'
+  end
 end
 
 # Post routes used so users cannot increment past the size of array and cause an out of bounds error
