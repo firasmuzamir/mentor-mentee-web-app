@@ -1,10 +1,41 @@
 INSERT INTO user_types VALUES(0, 'Mentor');
 INSERT INTO user_types VALUES(1, 'Mentee');
 
+--Mentees (6)
 INSERT INTO users VALUES(1, 'mentee@test.com', 'mentee1', 'cd7c4ea25a2e7ee7308894562a69a98fe820119d14eed380f653597a4b872598', NULL, NULL, 1, replace(replace('Hi, I''m mentee1 and this is some information about me.\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
-INSERT INTO users VALUES(2, 'mentor@test.com', 'mentor1', '7736692dd2d7e7027765056554d804308020a2189bb76938e381aab7a3ee5254', NULL, NULL, 0, replace(replace('This is a bio for mentor1, some different information.\r\nMentor1 also has this piece of information.','\r',char(13)),'\n',char(10)));
-
-INSERT INTO mentors VALUES(2, '01-01-2025', 'Expert in Networks.');
 INSERT INTO mentees VALUES(1, 'My Goals are to improve at networking');
 
-INSERT INTO matched_users VALUES(1, 2);
+INSERT INTO users VALUES(2, 'mentee2@test.com', 'mentee2', '1a7029b45ccfb67cfb1370ad1d86e27ec4856280b4fd5cb5d0e1f6a4c39aab29', NULL, NULL, 1, replace(replace('Hi, I''m mentee2 and this is a slightly different description.\r\nAnd then this is some more information about me!','\r',char(13)),'\n',char(10)));
+INSERT INTO mentees VALUES(2, 'My Goals are to pass algorithms and data structures');
+
+INSERT INTO users VALUES(3, 'mentee3@test.com', 'mentee3', '76d34f00f652bac0cba372816b1b20acccf8ca3293f1f480fdbefe5865bcae40', NULL, NULL, 1, replace(replace('Hi, I''m mentee3 and this is a short description','\r',char(13)),'\n',char(10)));
+INSERT INTO mentees VALUES(3, 'My Goals are to stop crying after the miro assignment');
+
+INSERT INTO users VALUES(4, 'mentee4@test.com', 'mentee4', 'c3891bf523d51e1bf8474170ff1107e1ad03cb5cbc2ce48e68c97ba9817a994d', NULL, NULL, 1, replace(replace('Hi, I''m mentee4 and this is some information about me.\r\nThis is some more information about me!\r\nThis is some more information about me!\r\nThis is some more information about me!\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
+INSERT INTO mentees VALUES(4, 'My Goals are to finish the java assignment');
+
+INSERT INTO users VALUES(5, 'mentee5@test.com', 'mentee5', '68ac2c14bc06fb54c0816ef490427f5c2e140fb93115f88e5d19e8b54f0e97eb', NULL, NULL, 1, replace(replace('Hi, I''m mentee5 and this is some information about me.\r\nI want to finish this assignment with a really good mark, here is me crowding out the line with my description: ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~~ ~ ~ ~  ~~ ~ ~ ~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~~ ~~ ~ ~~ ~~ ~~ ~ ~ ~~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~~ ~ ~~ ~~ ','\r',char(13)),'\n',char(10)));
+INSERT INTO mentees VALUES(5, 'My Goals are to finish this assignment with a good mark');
+
+INSERT INTO users VALUES(6, 'mentee6@test.com', 'mentee6', '66c10ac26aa433ad72fcdd780c9031d5af81e2f1acbfbd8c7c8204a87a0105cb', NULL, NULL, 1, replace(replace('Hi, I''m mentee6 and this is some information about me.\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
+INSERT INTO mentees VALUES(6, 'My Goals are to drop out of computer science');
+
+
+--Mentors (2)
+INSERT INTO users VALUES(7, 'mentor@test.com', 'mentor1', '7736692dd2d7e7027765056554d804308020a2189bb76938e381aab7a3ee5254', NULL, NULL, 0, replace(replace('This is a bio for mentor1, some different information.\r\nMentor1 also has this piece of information.','\r',char(13)),'\n',char(10)));
+INSERT INTO mentors VALUES(7, '01-01-2025', 'Expert in Networks.');
+
+INSERT INTO users VALUES(8, 'mentor2@test.com', 'mentor2', '52d71045472490b8a369811bab4d90081c4a55c0dc80cfb6c86f00a0e2333fb3', NULL, NULL, 0, replace(replace('This is a bio for mentor2, some different information.','\r',char(13)),'\n',char(10)));
+INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Structures.');
+
+--Matches/Waiting List
+
+-- mentee1 and mentee2 are matched to mentor1
+INSERT INTO matched_users VALUES(1, 7);
+INSERT INTO matched_users VALUES(2, 7);
+-- mentee3 and mentee4 are on the waiting list
+INSERT INTO waiting_users VALUES(3);
+INSERT INTO waiting_users VALUES(4);
+-- mentee5 and mentee6 have requested to match with mentor1
+INSERT INTO matching_requests VALUES(5, 7);
+INSERT INTO matching_requests VALUES(6, 7);

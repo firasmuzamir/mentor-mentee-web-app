@@ -36,6 +36,9 @@ get "/matching" do
     # by redirecting to load_mentees
     # else
 
+    @mentor = Mentor.from_user(@user_using)
+    puts @mentor.get_mentees.inspect
+    
     @num = params.fetch("number", nil)
     @waiting_list = params.fetch("wl", false)
 
@@ -84,10 +87,4 @@ get "/matching/my_mentees" do
 
   @title = "Mentees"
   erb :'matching_page/current_mentees'
-end
-
-post "/matching/next" do
-end
-
-post "/matching/prev" do
 end
