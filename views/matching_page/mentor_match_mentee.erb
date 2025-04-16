@@ -6,23 +6,23 @@
   <main>
     <h1 class="pageheader">Matching</h1>
 
-    <div class="flexContainer">
-      <div id="mentorMatchList">
-        <div id="matchingList">
+    <div class="flex-container matching-container">
+      <div id="mentor-match-list" class="container">
+        <div id="matching-list" class="glass-panel">
           <% @users_to_display.each_with_index do |user, index| %>
-            <div class="listItem" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
+            <div class="list-item" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
               <a href="/matching?number=<%= index %>">User <%= user.id %></a>
             </div>
           <% end %>
         </div>
-        <div>
+        <div id="display-buttons-container">
           <% if @waiting_list %>
             <form action="/matching/view_requests" method="POST">
               <button type="submit">Requests</button>
             </form>
-            <button style="border: 2px solid black;">Waiting</button>
+            <button class="embossed-button">Waiting</button>
           <% else %>
-            <button style="border: 2px solid black;">Requests</button>
+            <button class="embossed-button">Requests</button>
             <form action="/matching/view_waiting" method="POST">
               <button type="submit">Waiting</button>
             </form>
@@ -31,17 +31,15 @@
       </div>
       
 
-      <div style="margin-left: 10px">
-        <div id="matchingPreview">
+      <div id="matching-user-display" class="container glass-panel">
+        <div id="matching-preview">
           <div>
             <h1>User <%= @current_mentee.id %></h1>
             <p>
               Application message: [TO ADD LATER?]
-            </p>
-            <p>
+              <br>
               Background: <%= @current_mentee.bio %>
-            </p>
-            <p>
+              <br>
               <%# Using hash syntax, since it is a joined non-associated field %>
               Goals: <%= @current_mentee[:goals] %>
             </p>
@@ -50,7 +48,7 @@
 
         <br>
 
-        <div id="matchButtons">
+        <div id="matching-buttons">
           <form action="/matching/prev" method="POST">
             <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
           </form>
@@ -70,9 +68,9 @@
       </div>
     </div>
 
-  </main>
+    <%= erb :"matching_page/mentor_navbar" %>
 
-  <%= erb :"matching_page/mentor_navbar" %>
+  </main>
 
   <%= erb :"common/footer" %>
 </body>

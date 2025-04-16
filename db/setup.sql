@@ -28,6 +28,10 @@ INSERT INTO mentors VALUES(7, '01-01-2025', 'Expert in Networks.');
 INSERT INTO users VALUES(8, 'mentor2@test.com', 'mentor2', '52d71045472490b8a369811bab4d90081c4a55c0dc80cfb6c86f00a0e2333fb3', NULL, NULL, 0, replace(replace('This is a bio for mentor2, some different information.','\r',char(13)),'\n',char(10)));
 INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Structures.');
 
+--Admins (1)
+INSERT INTO users VALUES(9, 'admin@test.com', 'admin1', '25f43b1486ad95a1398e3eeb3d83bc4010015fcc9bedb35b432e00298d5021f7', NULL, NULL, 0, 'Admin bio here.');
+INSERT INTO admins VALUES(9);
+
 --Matches/Waiting List
 
 -- mentee1 and mentee2 are matched to mentor1

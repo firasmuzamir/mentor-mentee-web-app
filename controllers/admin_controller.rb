@@ -9,12 +9,17 @@ post '/admincreation' do
   # if passswords does not match produces error message
   if params['password'] == params['confirm_password']
 
-    admin = Admin.new
-    admin.email = params['email']
-    admin.display_name = params['username']
-    admin.password = params['password']
+    user = User.new
+    user.email = params['email']
+    user.display_name = params['username']
+    user.password = hash_password(params['password'])
+    user.save_changes
 
+    # TODO! make this require manual verification before user becomes an admin
+    admin = Admin.new
+    admin.id = user.id
     admin.save_changes
+
     redirect '/'
   else
     @error = "Passwords do not match."
@@ -39,7 +44,7 @@ post "/adminlogin" do
     flash[:success] = "Logged in!"
     logger.info "Successfully logged in admin: #{admin.inspect}"
     session["admin"] = admin
-    redirect '/adminchangepassword'
+    redirect '/admin_dashboard'
   rescue CredentialError => e
     logger.warn "Invalid Credentials entered"
     flash[:error] = "Login error: #{e}"
@@ -98,6 +103,9 @@ end
 get "/admin_dashboard" do
   @admin_name = "Admin User"
   @admin_email = "admin@example.com"
+
+  # @user = User.with_pk(session[:admin].id)
+  @user = User.mock
 
   @total_users = defined?(User) ? User.count : "N/A"
 

@@ -1,50 +1,44 @@
 <%= erb :"common/html_header" %>
 
-<body>
+<body class="container">
   <%= erb :navbar %>
 
-  <main>
-    <h1 class="pageheader">Home</h1>
+  <main id="home-container" class="container glass-panel">
     <img id="purplelogo" src="images/uniconnectlogo_purple.png" alt="Purple UniConnect Logo">
     <h1 class="purple-logo">Uni Connect</h1>
 
     <br>
-
-    <p>UniConnect is an app designed to allow first-year undergraduates studying Computer 
+    <p>
+    UniConnect is an app designed to allow first-year undergraduates studying Computer 
     Science at The University of Steel City (USC) to gain additional help and peer-mentorship from third 
-    and fourth year students in the same department.</p>
-    
-    <br>
+    and fourth year students in the same department.
 
-    <p>Using the app, mentees (first-years) and mentors (third and fourth-years) can create their own accounts 
+    <br>
+    Using the app, mentees (first-years) and mentors (third and fourth-years) can create their own accounts 
     including a personal profile, which will enable them to match with other users. Mentees can apply to be 
     mentored by a list of available older students, providing an explanation of why they have chosen this 
     person. The mentors will be able to select from any users who have chosen them and after matching is 
-    complete, each mentor will take responsibility of one or more mentees (up to their desired maximum).</p>
-
+    complete, each mentor will take responsibility of one or more mentees (up to their desired maximum).
+    
     <br>
-
-    <p>Once connected through the app, mentors and mentees may set up face-to-face meetings or arrange phone calls 
+    Once connected through the app, mentors and mentees may set up face-to-face meetings or arrange phone calls 
     to discuss any problems that the mentee may be facing socially or academically. This match will last for 
     the remainder of the semester, at which point the connection will be severed. Users may choose to match up again 
     the following semester, but this connection must be made manually by the mentee sending another request to the 
-    mentor to be paired up.</p>
+    mentor to be paired up.
 
     <br>
-
-    <p>Through the development of this app, we hope to produce a number of benefits for both mentees and mentors. 
+    Through the development of this app, we hope to produce a number of benefits for both mentees and mentors. 
     The project has been inspired by several similar peer-mentorship programs at other nearby universities: all of 
     which have received phemonenally positive feedback. For mentees, we aim to provide improved academic guidance, 
     increased social connections, and more personalised support in preparing for internships and placements. Mentors 
     may also strive to improve their confidence and communication skills through our project, as they meet and interact 
-    with a wider variety of students.</p>
+    with a wider variety of students.
 
     <br>
-
-    <p>If you have any further questions about our app, its purpose or how it is used, feel free to visit the 
-    'contact' page and let the team know how we can help!</p>
-
-    <br>
+    If you have any further questions about our app, its purpose or how it is used, feel free to visit the 
+    'contact' page and let the team know how we can help!
+    </p>
   </main>
 
   <%= erb :"common/footer" %>

@@ -6,38 +6,45 @@
   <main>
     <h1 class="pageheader">My Mentees</h1>
 
-    <div class="flexContainer">
-      <div id="matchingList">
-        <% @users_to_display.each_with_index do |user, index| %>
-          <div class="listItem" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
-            <a href="/matching/my_mentees?number=<%= index %>"><%= user.display_name %></a>
-          </div>
-        <% end %>
+    <div class="flex-container matching-container">
+      <div id="mentor-match-list" class="container">
+        <div id="matching-list" class="glass-panel">
+          <% @users_to_display.each_with_index do |user, index| %>
+            <div class="list-item" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
+              <a href="/matching/my_mentees?number=<%= index %>"><%= user.display_name %></a>
+            </div>
+          <% end %>
+        </div>
       </div>
 
-      <div style="margin-left: 10px">
-          <div id="matchingPreview">
+      <div id="matching-user-display" class="glass-panel">
+          <div id="matching-preview">
             <div>
               <figure>
                 <img src="/images/blank_pfp.png">
                 <figcaption><%= @current_mentee.display_name %></figcaption>
               </figure>
-              <p>Age: <%= @current_mentee.age %></p>
-              <p>Email: <%= @current_mentee.email %></p>
-              <p><%=@current_mentee.bio%></p>
-              <%# Using hash syntax, since it is a joined non-associated field %>
-              <p><%=@current_mentee[:goals]%></p>
+              <p>
+                Age: <%= @current_mentee.age %>
+                <br>
+                Email: <%= @current_mentee.email %>
+                <br>
+                Bio: <%=@current_mentee.bio%>
+                <br>
+                <%# Using hash syntax, since it is a joined non-associated field %>
+                Goals: <%=@current_mentee[:goals]%>
+              </p>
             </div>
           </div>
 
           <br>
 
-          <div id="matchButtons">
+          <div id="matching-buttons">
             <form action="/matching/prev_mentee" method="POST">
               <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
             </form>
 
-            <div id="matchButtons">
+            <div id="matching-buttons">
               <button>Withdraw</button>
               <button>Report</button>
             </div>
@@ -48,9 +55,10 @@
           </div>
       </div>
     </div>
-  </main>
 
-  <%= erb :"matching_page/mentor_navbar" %>
+    <%= erb :"matching_page/mentor_navbar" %>
+
+  </main>
 
   <%= erb :"common/footer" %>
 </body>

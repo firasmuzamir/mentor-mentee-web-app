@@ -1,21 +1,21 @@
 <%= erb :"common/html_header" %>
 
-<body id="loginPage">
-  <main class="container">
+<body id="login-page" class="container">
+  <main class="container glass-panel">
     <h1 class="pageheader">Login</h1>
 
     <%= erb :error %>
 
-    <form method="post" action="/login">
+    <form method="post" action="/login" id="login-box" class="container">
       <p>Email: <br><input type="text" name="email" value="<%= h @email %>"></p>
 
       <p>Password: <br><input type="password" name="password"></p>
 
-      <p><input type="submit" value="Submit"></p>
+      <input type="submit" value="Submit">
     </form>
 
     <br>
-      <a href=/signup>Sign up</a>
+    <a href=/signup>Sign up</a>
     <br>
   </main>
 </body>

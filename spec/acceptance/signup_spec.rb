@@ -10,7 +10,7 @@ RSpec.describe "Signup Page" do
       fill_in "confirm_password", with: "Password123"
       click_on "Submit"
 
-      assert_capybara_redirect("/login")
+      assert_capybara_redirect("/home")
       user = User.where(display_name: "new_mentee123").first
       expect(user).to be_present
       expect(user.is_mentee?).to be true
@@ -25,7 +25,7 @@ RSpec.describe "Signup Page" do
       check "mentor"
       click_on "Submit"
 
-      assert_capybara_redirect("/login")
+      assert_capybara_redirect("/home")
       user = User.where(display_name: "new_mentor123").first
       expect(user).to be_present
       expect(user.is_mentor?).to be true

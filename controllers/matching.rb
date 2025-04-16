@@ -74,15 +74,15 @@ get "/matching" do
                           @mentor.get_requested
                         end
 
-    # Adjoint Mentee-User so that the view can display bio
-    @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
+    # Ensuring that preserved index is in bounds for the array
+    # If you had 3 requests, and 2 on the waiting list, this would be out of range once you switch
+    session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
 
     @can_increment = session[:user_index] < @users_to_display.count - 1
     @can_decrement = session[:user_index] > 0
 
-    # Ensuring that preserved index is in bounds for the array
-    # If you had 3 requests, and 2 on the waiting list, this would be out of range once you switch
-    session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
+    # Adjoint Mentee-User so that the view can display bio
+    @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
 
     # check is valid mentee / person?
     # throw error

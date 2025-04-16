@@ -1,8 +1,8 @@
 <br>
 <br>
-<div id="mentorNavbar">
+<div id="mentor-navbar">
     <% if @title == "Matching" %>
-        <button>Match with new mentees</button>
+        <button class="embossed-button">Match with new mentees</button>
         <form action="/matching/my_mentees" method="GET">
             <button type="submit">My Mentees</button>
         </form>
@@ -10,7 +10,7 @@
         <form action="/matching" method="GET">
             <button type="submit">Match with new mentees</button>
         </form>
-        <button>My Mentees</button>
+        <button class="embossed-button">My Mentees</button>
     <% else %>
         <p>Error</p>
     <% end %>
