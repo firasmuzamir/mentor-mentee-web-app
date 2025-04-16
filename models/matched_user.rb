@@ -4,7 +4,8 @@ class MatchedUser < Sequel::Model(:matched_users)
 
   def self.create_match(mentee_id, mentor_id)
     match = MatchedUser.new
-    match.mentee_id = mentee_id    
+    match.mentee_id = mentee_id
     match.mentor_id = mentor_id
+    match.save_changes
   end
 end

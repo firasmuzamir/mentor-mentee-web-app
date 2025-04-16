@@ -10,6 +10,10 @@ class Mentee < Sequel::Model(:mentees)
 
   def get_mentor
     match = MatchedUser.where(mentee_id: id).first
-    Mentor.where(id: match.mentor_id).first
+    if match.nil?
+      nil
+    else
+      Mentor.where(id: match.mentor_id).first
+    end
   end
 end

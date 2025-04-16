@@ -38,7 +38,7 @@ get "/matching" do
 
     @mentor = Mentor.from_user(@user_using)
     puts @mentor.get_mentees.inspect
-    
+
     @num = params.fetch("number", nil)
     @waiting_list = params.fetch("wl", false)
 
