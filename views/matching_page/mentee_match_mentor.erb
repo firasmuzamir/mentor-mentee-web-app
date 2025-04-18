@@ -8,9 +8,9 @@
 
     <div class="flexContainer">
       <div id="matchingList">
-          <% @users_to_display.each do |user| %>
-            <div class="listItem" <%= 'style="border: 2px solid black;"' if user == @users_to_display[@num] %>>
-              <p>User <%= user.id %></p>
+          <% @users_to_display.each_with_index do |user, index| %>
+            <div class="listItem" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
+              <a href="/matching?number=<%= index %>">User <%= user.id %></a>
             </div>
           <% end %>
         </div>
@@ -18,12 +18,12 @@
         <div style="margin-left: 10px;">
           <div id="matchingPreview">
             <div>
-              <h1>User <%= @users_to_display[@num].id %></h1>
+              <h1>User <%= @current_mentor_user.id %></h1>
               <p>Years of study: n</p>
-              <p>Expertise: Software engineering</p>
+              <p>Expertise: <%= @current_mentor.expertise %></p>
               <p>
-                Background: ~ ~ ~ ~ ~ ~ ~~ ~~ ~~ ~ ~~ ~~  ~ ~~ ~~ ~ ~ ~~ ~ ~ ~~ ~ ~~~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~ ~~ ~~ ~~ ~ ~~ ~~
-                 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~  ~~ ~  ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ 
+                Background:
+                <%= @current_mentor_user.bio %>
               </p>
             </div>
           </div>
@@ -31,17 +31,21 @@
           <br>
           
           <div id="matchButtons">
-            <form action="/matching/prev?id=<%= @users_to_display[@num].id %>" method="POST">
-              <button type="submit" id="leftScrollButton"></button>
+            <form action="/matching/prev" method="POST">
+              <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
             </form>
 
             <div>
-              <button>Request</button>
+              <form action="/matching/request?mentor_id=<%= @current_mentor.id %>" method="POST">
+                <button type="submit" <%= @request_button_modifiers %>>
+                  <%= @request_button_text %> 
+                </button>
+              </form>
               <button>Report</button>
             </div>
             
-            <form action="/matching/next?id=<%= @users_to_display[@num].id %>" method="POST">
-              <button type="submit" id="rightScrollButton"></button>
+            <form action="/matching/next" method="POST">
+              <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
             </form>
           </div>
 

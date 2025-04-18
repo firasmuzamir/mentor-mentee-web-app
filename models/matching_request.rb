@@ -14,6 +14,10 @@ class MatchingRequest < Sequel::Model(:matching_requests)
     end
   end
 
+  def self.request_exists(mentee_id, mentor_id)
+    !MatchingRequest.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
+  end
+
   def self.confirm_request(mentee_id)
     request = MatchingRequest.where(mentee_id: mentee_id).first
     raise NotFoundError, "Request not found for mentee_id #{mentee_id}" if request.nil?

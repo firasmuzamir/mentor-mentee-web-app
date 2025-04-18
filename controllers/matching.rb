@@ -10,9 +10,9 @@ get "/matching" do
     @mentee = Mentee.from_user(@user_using)
     puts @mentee.get_mentor.inspect
 
-    @num = params.fetch("number", nil)
+    session[:user_index] = params.fetch("number", nil)
 
-    if @num.nil?
+    if session[:user_index].nil?
       users = User.mentors
       rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
 
@@ -22,9 +22,25 @@ get "/matching" do
         # error
       end
     else
-      @num = @num.to_i
+      session[:user_index] = session[:user_index].to_i
 
       @users_to_display = User.mentors
+      @current_mentor_user = @users_to_display[session[:user_index]]
+      @current_mentor = Mentor.from_user(@current_mentor_user)
+
+      @can_increment = session[:user_index] < @users_to_display.count - 1
+      @can_decrement = session[:user_index] > 0
+
+      if MatchingRequest.request_exists(session[:user].id, @current_mentor.id)
+        @request_button_text = "Requested"
+        @request_button_modifiers = 'disabled class="disabled-button"'
+      elsif MatchedUser.match_exists(session[:user].id, @current_mentor.id)
+        @request_button_text = "Matched"
+        @request_button_modifiers = 'disabled class="disabled-button"'
+      else
+        @request_button_text = "Request"
+        @request_button_modifiers = ''
+      end
 
       @title = "Matching"
       erb :'matching_page/mentee_match_mentor'
@@ -39,10 +55,10 @@ get "/matching" do
     @mentor = Mentor.from_user(@user_using)
     puts @mentor.get_mentees.inspect
 
-    @num = params.fetch("number", nil)
+    session[:user_index] = params.fetch("number", nil)
     @waiting_list = params.fetch("wl", false)
 
-    if @num.nil?
+    if session[:user_index].nil?
       users = User.mentees # should fetch from waiting list instead
       rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
 
@@ -57,7 +73,7 @@ get "/matching" do
         puts "user doesn't exist"
       end
     else
-      @num = @num.to_i
+      session[:user_index] = session[:user_index].to_i
 
       @users_to_display = if @waiting_list
                             User.mentees # should fetch from waiting list instead
@@ -83,8 +99,24 @@ end
 
 get "/matching/my_mentees" do
   @users_to_display = User.mentees # should fetch from matched list instead
-  @num = @users_to_display.count == 0 ? nil : rand(0..@users_to_display.count - 1)
+  session[:user_index] = @users_to_display.count == 0 ? nil : rand(0..@users_to_display.count - 1)
 
   @title = "Mentees"
   erb :'matching_page/current_mentees'
+end
+
+# Post routes used so users cannot increment past the size of array and cause an out of bounds error
+post "/matching/prev" do
+  prev_index = session[:user_index] - 1
+  redirect "/matching?number=#{prev_index}"
+end
+
+post "/matching/next" do
+  next_index = session[:user_index] + 1
+  redirect "/matching?number=#{next_index}"
+end
+
+post "/matching/request" do
+  MatchingRequest.create_match_request(session[:user].id, params[:mentor_id])
+  redirect back
 end

@@ -26,6 +26,7 @@ time, mark, audio, video {
 	--white: #E0DDCF;
 	--grey: #4A5043;
 	--blue: #5899E2;
+  --orange: #BA5C12;
 	transition: all cubic-bezier(.49,.04,.49,.96);
 }
 
@@ -202,12 +203,14 @@ footer {
   div button {
     border-radius: 10px;
 		font-size: 2rem;
+    color: black;
 		background-color: var(--blue);
 		height: 40px;
 		margin: 10px 20px;
   }
+}
 
-	form:first-of-type button {
+#left-scroll-button {
 		background-color: black;
 		border: none;
 		width: 60px;
@@ -218,7 +221,7 @@ footer {
 		clip-path: polygon(100% 100%, 0% 50%, 100% 0%);
 	}
 
-	form:last-of-type button {
+#right-scroll-button {
 		background-color: black;
 		border: none;
 		width: 60px;
@@ -228,6 +231,14 @@ footer {
 		/*Make it triangle shaped facing right*/
 		clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
 	}
+
+.disabled-button {
+  background-color: var(--orange) !important;
+}
+
+
+.hidden {
+  visibility: hidden;
 }
 
 #mentorNavbar {
