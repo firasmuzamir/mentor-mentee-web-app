@@ -8,7 +8,10 @@ class Mentor < Sequel::Model(:mentors)
   end
 
   def get_mentees
-    matches = MatchedUser.where(mentor_id: id).select(:mentee_id)
-    Mentee.where(id: matches).all
+    Mentee.where(id: MatchedUser.where(mentor_id: id).select(:mentee_id)).all
+  end
+
+  def get_requested
+    Mentee.where(id: MatchingRequest.where(mentor_id: id).select(:mentee_id)).all
   end
 end

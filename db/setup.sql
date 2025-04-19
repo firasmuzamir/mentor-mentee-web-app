@@ -33,9 +33,11 @@ INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Struc
 -- mentee1 and mentee2 are matched to mentor1
 INSERT INTO matched_users VALUES(1, 7);
 INSERT INTO matched_users VALUES(2, 7);
--- mentee3 and mentee4 are on the waiting list
+-- mentee3, mentee4 and mentee5 are on the waiting list
 INSERT INTO waiting_users VALUES(3);
 INSERT INTO waiting_users VALUES(4);
--- mentee5 and mentee6 have requested to match with mentor1
-INSERT INTO matching_requests VALUES(5, 7);
+INSERT INTO waiting_users VALUES(5);
+-- mentee5 has requested to match with mentor2
+-- mentee6 has requested to match with mentor1
+INSERT INTO matching_requests VALUES(5, 8);
 INSERT INTO matching_requests VALUES(6, 7);

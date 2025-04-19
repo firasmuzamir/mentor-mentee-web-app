@@ -87,4 +87,9 @@ class User < Sequel::Model
     date_of_birth = Date.strptime(dob, "%d-%m-%Y")
     TimeDifference.between(date_of_birth, Date.today).in_years.floor
   end
+
+  # Adjoin the fields of mentee to its associated user
+  def self.from_mentee(mentee)
+    User.join(:mentees, id: mentee.id).with_pk(mentee.id)
+  end
 end

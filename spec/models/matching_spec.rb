@@ -49,7 +49,7 @@ RSpec.describe MatchingRequest do
     context 'when a duplicate request is created' do
       it 'raises an exception' do
         expect do
-          MatchingRequest.create_match_request(5, 7)
+          MatchingRequest.create_match_request(5, 8)
         end.to raise_error(Sequel::UniqueConstraintViolation)
       end
     end

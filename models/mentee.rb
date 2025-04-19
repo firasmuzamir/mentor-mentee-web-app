@@ -16,4 +16,8 @@ class Mentee < Sequel::Model(:mentees)
       Mentor.where(id: match.mentor_id).first
     end
   end
+
+  def self.waiting_list
+    Mentee.where(id: WaitingUser.select(:id)).all
+  end
 end
