@@ -20,4 +20,8 @@ class Mentee < Sequel::Model(:mentees)
   def self.waiting_list
     Mentee.where(id: WaitingUser.select(:id)).all
   end
+
+  def on_wl?
+    !WaitingUser.where(id: id).empty?
+  end
 end

@@ -7,7 +7,7 @@ get "/matching" do
 
     mentor = @mentee.get_mentor
 
-    if mentor.nil? then
+    if mentor.nil?
       if @mentee.on_wl?
         @title = "Waiting"
         erb :'matching_page/on_wl'
@@ -36,14 +36,7 @@ get "/matching" do
         erb :'matching_page/mentee_match_mentor'
       end
     else
-      # check the number is a valid one in the array
-      if @num >= @users_to_display.count then
-        redirect "/matching?number=0"
-      elsif @num < 0
-        redirect "/matching?number=#{@users_to_display.count - 1}"
-      end
-      
-      @mentor = mentor
+      @mentor = User.from_mentor(mentor)
 
       @title = "Mentor"
       erb :'matching_page/my_mentor'
@@ -123,32 +116,8 @@ get "/matching/my_mentees" do
   @can_increment = session[:user_index] < @users_to_display.count - 1
   @can_decrement = session[:user_index] > 0
 
-  if !@user_using.is_mentor? then
-    #error as not a mentor
-  end
-
-  mentor = Mentor.from_user(@user_using)
-
-  @users_to_display = mentor.get_mentees
-
-  @num = params.fetch("number", nil)
-
-  if @num.nil? then
-    @num = @users_to_display.count == 0 ? nil : rand(0..@users_to_display.count - 1)
-
-    redirect "/matching/my_mentees?number=#{@num}"
-  else
-    @num = @num.to_i
-
-    if @num >= @users_to_display.count
-      redirect "/matching/my_mentees?number=0"
-    elsif @num < 0
-      redirect "/matching/my_mentees?number=#{@users_to_display.count - 1}"
-    end
-
-    @title = "Mentees"
-    erb :'matching_page/current_mentees'
-  end
+  @title = "Mentees"
+  erb :'matching_page/current_mentees'
 end
 
 # Post routes used so users cannot increment past the size of array and cause an out of bounds error
