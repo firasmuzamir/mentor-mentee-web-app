@@ -1,3 +1,4 @@
+require 'date'
 require "time_difference"
 
 class CredentialError < StandardError; end
@@ -9,10 +10,11 @@ class User < Sequel::Model
   extend Auth
 
   # Associations
-  one_to_one :admin, key: :id # One user can be one admin
-  one_to_one :mentee, key: :id # One user can be one mentee
-  one_to_one :mentor, key: :id # One user can be one mentor
-  one_to_many :reported_users, key: :user_id # One user can be reported multiple times
+  one_to_one :admin # One user can be one admin
+  one_to_one :mentee # One user can be one mentee
+  one_to_one :mentor # One user can be one mentor
+  one_to_many :flags # One user can be flagged multiple times
+  one_to_many :reported_users # One user can be reported multiple times
 
   # User model
   def self.mock
@@ -46,6 +48,16 @@ class User < Sequel::Model
     user_type == 0
   end
 
+  # Helper method to query all mentees
+  def self.mentees
+    User.where(user_type: 1).all
+  end
+
+  # Helper method to query all mentors
+  def self.mentors
+    User.where(user_type: 0).all
+  end
+
   def load(params)
     # #self.email = params.fetch("email", "").strip
     self.display_name = params.fetch("display_name", "").strip
@@ -73,7 +85,18 @@ class User < Sequel::Model
   end
 
   def age
+    return nil if dob.nil?
+
     date_of_birth = Date.strptime(dob, "%d-%m-%Y")
     TimeDifference.between(date_of_birth, Date.today).in_years.floor
+  end
+
+  # Adjoin the fields of foreign types to its associated user
+  def self.from_mentee(mentee)
+    User.join(:mentees, id: mentee.id).with_pk(mentee.id)
+  end
+
+  def self.from_mentor(mentor)
+    User.join(:mentors, id: mentor.id).with_pk(mentor.id)
   end
 end

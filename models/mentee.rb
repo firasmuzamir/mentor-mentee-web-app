@@ -3,4 +3,25 @@ class Mentee < Sequel::Model(:mentees)
   one_to_many :matching_requests, key: :id # One mentee can make many matching requests
   one_to_one :matched_user, key: :id # One mentee is matched with one mentor
   one_to_one :waiting_user, key: :id # Each mentee is on the waiting list once
+
+  def self.from_user(user)
+    Mentee.where(id: user.id).first
+  end
+
+  def get_mentor
+    match = MatchedUser.where(mentee_id: id).first
+    if match.nil?
+      nil
+    else
+      Mentor.where(id: match.mentor_id).first
+    end
+  end
+
+  def self.waiting_list
+    Mentee.where(id: WaitingUser.select(:id)).all
+  end
+
+  def on_wl?
+    !WaitingUser.where(id: id).empty?
+  end
 end

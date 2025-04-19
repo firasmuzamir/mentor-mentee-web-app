@@ -2,29 +2,44 @@ get "/matching" do
   @user_using = session["user"]
 
   if @user_using.is_mentee?
-    # if this user is then found on the matched list,
-    # get their associated mentor then load that one
-    # by redirecting to load_mentor
-    # else
 
-    @num = params.fetch("number", nil)
+    @mentee = Mentee.from_user(@user_using)
 
-    if @num.nil?
-      users = User.where(user_type: 'mentor').all
-      rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
+    mentor = @mentee.get_mentor
 
-      if !rand_num.nil? && users[rand_num]
-        redirect "/matching?number=#{rand_num}"
+    if mentor.nil?
+      if @mentee.on_wl?
+        @title = "Waiting"
+        erb :'matching_page/on_wl'
       else
-        # error
+        session[:user_index] = session[:user_index].to_i
+
+        @users_to_display = User.mentors
+        @current_mentor_user = @users_to_display[session[:user_index]]
+        @current_mentor = Mentor.from_user(@current_mentor_user)
+
+        @can_increment = session[:user_index] < @users_to_display.count - 1
+        @can_decrement = session[:user_index] > 0
+
+        if MatchingRequest.request_exists(session[:user].id, @current_mentor.id)
+          @request_button_text = "Requested"
+          @request_button_modifiers = 'disabled class="disabled-button"'
+        elsif MatchedUser.match_exists(session[:user].id, @current_mentor.id)
+          @request_button_text = "Matched"
+          @request_button_modifiers = 'disabled class="disabled-button"'
+        else
+          @request_button_text = "Request"
+          @request_button_modifiers = ''
+        end
+
+        @title = "Matching"
+        erb :'matching_page/mentee_match_mentor'
       end
     else
-      @num = @num.to_i
+      @mentor = User.from_mentor(mentor)
 
-      @users_to_display = User.where(user_type: 'mentor').all
-
-      @title = "Matching"
-      erb :'matching_page/mentee_match_mentor'
+      @title = "Mentor"
+      erb :'matching_page/my_mentor'
     end
 
   elsif @user_using.is_mentor?
@@ -33,58 +48,112 @@ get "/matching" do
     # by redirecting to load_mentees
     # else
 
-    @num = params.fetch("number", nil)
-    @waiting_list = params.fetch("wl", false)
+    @mentor = Mentor.from_user(@user_using)
 
-    if @num.nil?
-      users = User.where(user_type: 'mentee').all # should fetch from waiting list instead
-      rand_num = users.count == 0 ? nil : rand(0..users.count - 1)
+    num_param = params.fetch("number", nil)
 
-      if !rand_num.nil? && users[rand_num]
-        if params.fetch("wl", false)
-          redirect "/matching?number=#{rand_num}&wl=false"
-        else
-          redirect "/matching?number=#{rand_num}&wl=true"
-        end
-      else
-        # error
-        puts "user doesn't exist"
-      end
+    if num_param.nil?
+      session[:user_index] = 0 if session[:user_index].nil?
     else
-      @num = @num.to_i
-
-      @users_to_display = if @waiting_list
-                            User.where(user_type: 'mentee').all # should fetch from waiting list instead
-                          else
-                            User.where(user_type: 'mentee').all # should fetch from waiting to match list instead
-                          end
-
-      # check is valid mentee / person?
-      # throw error
-      # else
-      @title = "Matching"
-      erb :'matching_page/mentor_match_mentee'
+      session[:user_index] = num_param.to_i
     end
 
+    waiting_param = params.fetch("wl", nil)
+
+    if waiting_param.nil?
+      session[:viewing_waiting] = false if session[:viewing_waiting].nil?
+    else
+      session[:viewing_waiting] = waiting_param == 'true'
+    end
+
+    @waiting_list = session[:viewing_waiting]
+
+    @users_to_display = if @waiting_list
+                          Mentee.waiting_list
+                        else
+                          @mentor.get_requested
+                        end
+
+    # Adjoint Mentee-User so that the view can display bio
+    @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
+
+    @can_increment = session[:user_index] < @users_to_display.count - 1
+    @can_decrement = session[:user_index] > 0
+
+    # Ensuring that preserved index is in bounds for the array
+    # If you had 3 requests, and 2 on the waiting list, this would be out of range once you switch
+    session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
+
+    # check is valid mentee / person?
+    # throw error
+    # else
+    @title = "Matching"
+    erb :'matching_page/mentor_match_mentee'
   else
     # error
     puts "not a valid user"
   end
 end
 
-get "/matching/my_mentor" do
-end
-
 get "/matching/my_mentees" do
-  @users_to_display = User.where(user_type: 'mentee').all # should fetch from matched list instead
-  @num = @users_to_display.count == 0 ? nil : rand(0..@users_to_display.count - 1)
+  num_param = params.fetch("number", nil)
+
+  if num_param.nil?
+    session[:user_index] = 0 if session[:user_index].nil?
+  else
+    session[:user_index] = num_param.to_i
+  end
+
+  current_mentor = Mentor.from_user(session[:user])
+
+  # Gets the current mentors list of mentees, as Mentee adjoined Users
+  @users_to_display = current_mentor.get_mentees.map { |mentee| User.from_mentee(mentee) }
+
+  session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
+
+  @current_mentee = @users_to_display[session[:user_index]]
+
+  @can_increment = session[:user_index] < @users_to_display.count - 1
+  @can_decrement = session[:user_index] > 0
 
   @title = "Mentees"
   erb :'matching_page/current_mentees'
 end
 
-post "/matching/next" do
+# Post routes used so users cannot increment past the size of array and cause an out of bounds error
+post "/matching/prev" do
+  prev_index = session[:user_index] - 1
+  redirect "/matching?number=#{prev_index}"
 end
 
-post "/matching/prev" do
+post "/matching/next" do
+  next_index = session[:user_index] + 1
+  redirect "/matching?number=#{next_index}"
+end
+
+# Distinguished from the others, as this is for the my_mentees page
+post "/matching/prev_mentee" do
+  prev_index = session[:user_index] - 1
+  redirect "/matching/my_mentees?number=#{prev_index}"
+end
+
+post "/matching/next_mentee" do
+  next_index = session[:user_index] + 1
+  redirect "/matching/my_mentees?number=#{next_index}"
+end
+
+post "/matching/request" do
+  MatchingRequest.create_match_request(session[:user].id, params[:mentor_id])
+  redirect back
+end
+
+# Redirecting with a get method from the button doesn't capture the param changes
+# so an additional post route with a redirect fixes the problem
+# Also, since num is stored in the session, it won't need to select a new number
+post "/matching/view_waiting" do
+  redirect "/matching?wl=true"
+end
+
+post "/matching/view_requests" do
+  redirect "/matching?wl=false"
 end

@@ -9,23 +9,23 @@
     <div class="flexContainer">
       <div id="mentorMatchList">
         <div id="matchingList">
-          <% @users_to_display.each do |user| %>
-            <div class="listItem" <%= 'style="border: 2px solid black;"' if user == @users_to_display[@num] %>>
-              <p>User <%= user.id %></p>
+          <% @users_to_display.each_with_index do |user, index| %>
+            <div class="listItem" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
+              <a href="/matching?number=<%= index %>">User <%= user.id %></a>
             </div>
           <% end %>
         </div>
         <div>
           <% if @waiting_list %>
-            <button style="border: 2px solid black;">Requests</button>
-            <form action="/matching?wl=true" method="GET">
-              <button type="submit">Waiting</button>
-            </form>
-          <% else %>
-            <form action="/matching?wl=false" method="GET">
+            <form action="/matching/view_requests" method="POST">
               <button type="submit">Requests</button>
             </form>
             <button style="border: 2px solid black;">Waiting</button>
+          <% else %>
+            <button style="border: 2px solid black;">Requests</button>
+            <form action="/matching/view_waiting" method="POST">
+              <button type="submit">Waiting</button>
+            </form>
           <% end %>
         </div>
       </div>
@@ -34,17 +34,16 @@
       <div style="margin-left: 10px">
         <div id="matchingPreview">
           <div>
-            <h1>User <%= @users_to_display[@num].id %></h1>
+            <h1>User <%= @current_mentee.id %></h1>
             <p>
-              Application message: ~ ~ ~ ~ ~ ~ ~ ~~ ~  ~ ~ ~~~ ~ ~~ ~ ~~ ~~ ~~ ~~  ~~~ ~~ ~~ ~ ~ ~ ~~  ~~ ~~ ~ ~~ ~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~ ~~ ~~ ~~ ~~
-              ~ ~~ ~ ~ ~~ ~  ~~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~ ~~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~ ~  
-              ~ ~ ~ ~ ~ ~
+              Application message: [TO ADD LATER?]
             </p>
             <p>
-              Background: ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+              Background: <%= @current_mentee.bio %>
             </p>
             <p>
-              Goals: Graduate with a Bsc in CompSci
+              <%# Using hash syntax, since it is a joined non-associated field %>
+              Goals: <%= @current_mentee[:goals] %>
             </p>
           </div>
         </div>
@@ -52,8 +51,8 @@
         <br>
 
         <div id="matchButtons">
-          <form action="/matching/prev?id=<%= @users_to_display[@num].id %>" method="POST">
-            <button type="submit" id="leftScrollButton"></button>
+          <form action="/matching/prev" method="POST">
+            <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
           </form>
 
           <div>
@@ -62,8 +61,8 @@
             <button>Report</button>
           </div>
           
-          <form action="/matching/next?id=<%= @users_to_display[@num].id %>" method="POST">
-            <button type="submit" id="rightScrollButton"></button>
+          <form action="/matching/next" method="POST">
+            <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
           </form>
         </div>
 

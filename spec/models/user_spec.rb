@@ -17,14 +17,14 @@ RSpec.describe User do
   describe 'authenticate' do
     context 'when correct credentials are provided' do
       it 'returns an authorised user' do
-        expect(User.authenticate("test@sheffield.ac.uk", "Sinatra")).to eq(User.mock)
+        expect(User.authenticate("mentee@test.com", "mentee1")).to eq(User.with_pk!(1))
       end
     end
 
     context 'when an incorrect password is provided' do
       it 'raises an exception' do
         expect do
-          User.authenticate("test@sheffield.ac.uk",
+          User.authenticate("mentee@test.com",
                             "Incorrect")
         end.to raise_error(CredentialError, 'Incorrect Password, Inauthenticated')
       end

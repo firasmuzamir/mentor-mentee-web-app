@@ -27,9 +27,15 @@ RSpec.configure do |config|
   config.include Capybara::DSL
   config.include Rack::Test::Methods
 
-  # before each test is run, delete all records in the Player table
-  config.before do
+  # before test suite is run, setup db correctly via script
+  # Previously used models before each test run, but this is too slow with a real query setup.
+  config.before(:suite) do
     spec_before
+  end
+
+  # Rollback any changes to the database, so it doesn't affect other test runs
+  config.around(:each) do |example|
+    DB.transaction(rollback: :always, auto_savepoint: true) { example.run }
   end
 end
 

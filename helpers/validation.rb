@@ -2,6 +2,8 @@
 class NameError < StandardError; end
 class ImageError < StandardError; end
 class BioError < StandardError; end
+class NotFoundError < StandardError; end
+class DuplicateError < StandardError; end
 
 module Validation
   def str_email_address?(str)

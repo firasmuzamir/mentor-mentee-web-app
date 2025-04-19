@@ -8,9 +8,9 @@
 
     <div class="flexContainer">
       <div id="matchingList">
-        <% @users_to_display.each do |user| %>
-          <div class="listItem" <%= 'style="border: 2px solid black;"' if user == @users_to_display[@num] %>>
-            <p><%= user.display_name %></p>
+        <% @users_to_display.each_with_index do |user, index| %>
+          <div class="listItem" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
+            <a href="/matching/my_mentees?number=<%= index %>"><%= user.display_name %></a>
           </div>
         <% end %>
       </div>
@@ -20,19 +20,21 @@
             <div>
               <figure>
                 <img src="/images/blank_pfp.png">
-                <figcaption><%= @users_to_display[@num].display_name %></figcaption>
+                <figcaption><%= @current_mentee.display_name %></figcaption>
               </figure>
-              <p>some info hereeeee</p>
-              <p>More info</p>
-              <p>Even more info</p>
+              <p>Age: <%= @current_mentee.age %></p>
+              <p>Email: <%= @current_mentee.email %></p>
+              <p><%=@current_mentee.bio%></p>
+              <%# Using hash syntax, since it is a joined non-associated field %>
+              <p><%=@current_mentee[:goals]%></p>
             </div>
           </div>
 
           <br>
 
           <div id="matchButtons">
-            <form action="/matching/prev?id=<%= @users_to_display[@num].id %>" method="POST">
-              <button type="submit" id="leftScrollButton"></button>
+            <form action="/matching/prev_mentee" method="POST">
+              <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
             </form>
 
             <div id="matchButtons">
@@ -40,8 +42,8 @@
               <button>Report</button>
             </div>
             
-            <form action="/matching/next?id=<%= @users_to_display[@num].id %>" method="POST">
-              <button type="submit" id="rightScrollButton"></button>
+            <form action="/matching/next_mentee" method="POST">
+              <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
             </form>
           </div>
       </div>

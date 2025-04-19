@@ -7,7 +7,7 @@ class Admin < Sequel::Model(:admins)
   extend Validation
 
   # Associations:
-  one_to_one :user, key: :id # Each admin is one user
+  one_to_one :user # Each admin is one user
 
   def self.email_exists?(email)
     return false if email.nil?

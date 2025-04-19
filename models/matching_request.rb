@@ -1,4 +1,28 @@
 class MatchingRequest < Sequel::Model(:matching_requests)
-  many_to_one :mentor, key: :mentor_id # Many matching requests can be for one mentor
-  many_to_one :mentee, key: :mentee_id # Many matching requests can be from one mentee
+  many_to_one :mentor # Many matching requests can be for one mentor
+  many_to_one :mentee # Many matching requests can be from one mentee
+
+  def self.create_match_request(mentee_id, mentor_id)
+    if MatchedUser.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
+      request = MatchingRequest.new
+      request.mentee_id = mentee_id
+      request.mentor_id = mentor_id
+      request.save_changes
+    else
+      raise DuplicateError,
+            "A confirmed match already exists for the mentee with id: #{mentee_id}, and mentor with id: #{mentor_id}"
+    end
+  end
+
+  def self.request_exists(mentee_id, mentor_id)
+    !MatchingRequest.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
+  end
+
+  def self.confirm_request(mentee_id)
+    request = MatchingRequest.where(mentee_id: mentee_id).first
+    raise NotFoundError, "Request not found for mentee_id #{mentee_id}" if request.nil?
+
+    MatchedUser.create_match(mentee_id, request.mentor_id)
+    request.destroy
+  end
 end

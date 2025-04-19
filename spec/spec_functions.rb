@@ -29,6 +29,16 @@ def add_user_types
   mentee.save_changes
 end
 
+def run_db_setup
+  sql_content = File.read("db/setup.sql")
+
+  # Splits each query in file
+  sql_content.split(';').each do |statement|
+    # Run each query in setup.sql
+    DB.run(statement.strip)
+  end
+end
+
 # DB mocking
 def add_mock_user
   # User types need to be added first
@@ -41,10 +51,17 @@ end
 def clear_db
   User.dataset.delete
   UserType.dataset.delete
+  Mentee.dataset.delete
+  Mentor.dataset.delete
+  MatchedUser.dataset.delete
+  MatchingRequest.dataset.delete
+  WaitingUser.dataset.delete
+
+  # Sequel::Model.descendants.each(&:delete_all)
 end
 
 # Runs before each test
 def spec_before
   clear_db
-  add_mock_user
+  run_db_setup
 end
