@@ -609,3 +609,55 @@ footer {
   padding: 10px;
   min-height: 150px;
 }
+
+/* Contact Profiles */
+.team-profile {
+  padding 0 6px 6px;
+  float: left;
+  border: 1px solid var(--white);
+  width: 33.3%;
+  box-sizing: border-box;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  h4, p {
+    padding: 12px;
+    text-align: center;
+  }
+}
+
+.team-profile:hover {
+  border: 1px solid var(--purple);
+}
+
+.clearfix {
+  overflow: auto;
+}
+
+@media only screen and (max-width: 700px) {
+  .team-profile {
+    width: 50%;
+    margin: 6px 0;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .team-profile {
+    width: 100%;
+  }
+}
+
+.purple-logo {
+  font-size: 3rem;
+  color: #935EB2;
+  text-align: center;
+}
+
+#purplelogo {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}

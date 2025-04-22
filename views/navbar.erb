@@ -1,7 +1,7 @@
 <% if session["user"].is_mentor? || session["user"].is_mentee? %>
   <nav class="full-width">
     <ul class="container horizontal">
-      <li><img src="/images/navbaricon_uniconnectlogo.png" alt="" aria-hidden="true">Uni Connect</li>
+      <li><a href="/home"><img src="/images/navbaricon_uniconnectlogo.png" alt="" aria-hidden="true">Uni Connect</li>
       <li><a href="/matching"><img src="/images/navbaricon_matching.png" alt="" aria-hidden="true">Matching</a></li>
       <li><a href="/profile"><img src="/images/navbaricon_profile.png" alt="" aria-hidden="true">Profile</a></li>
       <li><a href="/notifications"><img src="/images/navbaricon_notifcations.png" alt="" aria-hidden="true">Notifications</a></li>
