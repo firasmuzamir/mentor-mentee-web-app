@@ -317,10 +317,14 @@ footer {
   margin-top: 1rem;
   padding: 0.5rem 1rem;
   background-color: var(--blue);
-  color: var(--white);
+  color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+}
+
+.name-container button:hover {
+  background-color: #327fd6;
 }
 
 /* Profile Picture */
@@ -341,6 +345,20 @@ footer {
   margin-top: 0.5rem;
 }
 
+.profile-picture-container button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.profile-picture-container button:hover {
+  background-color: #327fd6;
+}
+
 /* Description */
 .description-container {
   width: 100%;
@@ -359,10 +377,14 @@ footer {
   margin-top: 1rem;
   padding: 0.5rem 1rem;
   background-color: var(--blue);
-  color: var(--white);
+  color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+}
+
+.description-container button:hover {
+  background-color: #327fd6;
 }
 
 /*Notifications Page*/

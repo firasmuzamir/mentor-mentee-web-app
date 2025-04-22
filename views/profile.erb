@@ -4,8 +4,9 @@
   <% @subtitle = "Add Bio" %>
 
   <%= erb :navbar %>
+  <main>
+  <h1 class="pageheader"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
   <div class="profile-container">
-    <h1 class="profile-title"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
 
     <div class="name-container">
       <h2 class="section-title">Display name</h2>
@@ -26,18 +27,18 @@
       </form>
     </div>
 
-      <div class="description-container">
-        <h2 class="section-title">Description</h2>
-        <%= erb :error %>
+    <div class="description-container">
+      <h2 class="section-title">Description</h2>
+      <%= erb :error %>
 
-        <hr>
-        <form method="post" action="/store-bio">
-          <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
-          <button type="submit">Save</button>
-        </form>
-      </div>
+      <hr>
+      <form method="post" action="/store-bio">
+        <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
+        <button type="submit">Save</button>
+      </form>
     </div>
-    <br>
+  </div>
+  <br>
   </main>
 
   <%= erb :"common/footer" %>
