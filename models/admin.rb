@@ -26,14 +26,7 @@ class Admin < Sequel::Model(:admins)
   end
 
   def self.authenticate(email, password)
-    admin = where(email: email).first
-
-    if admin.nil?
-      raise CredentialError, "Incorrect Email, Admin not found"
-    elsif password != admin.password
-      raise CredentialError, "Incorrect Password, Inauthenticated"
-    end
-
-    admin
+    user = User.authenticate(email, password) # Will error if inauthenticated
+    Admin.with_pk(user.id)
   end
 end

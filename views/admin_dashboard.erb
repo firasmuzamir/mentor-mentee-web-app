@@ -1,95 +1,92 @@
 <%= erb :"common/html_header" %>
 
-<body class="admin-body">
-  <div class="dashboard-container">
-    <!-- Sidebar -->
-    <nav class="admin-sidebar">
-      <div class="app-branding">
-        <h1>App Name</h1>
+<body class="admin-body container">
+  <!-- Sidebar -->
+  <nav class="admin-sidebar">
+    <div class="app-branding">
+      <h1>Uni Connect</h1>
+    </div>
+
+    <div class="admin-profile">
+      <img src="images/blank_pfp.png" alt="Admin Profile Picture" class="admin-avatar">
+      <div class="admin-details">
+        <p>Name: <%= @user.display_name %></p>
+        <p>Email: <%= @user.email %></p>
       </div>
+    </div>
 
-      <div class="admin-profile">
-        <img src="images/blank_pfp.png" alt="Admin Profile Picture" class="admin-avatar">
-        <div class="admin-details">
-          <p>Name: <%= @fullname %></p>
-          <p>Email: <%= @email %></p>
-          <p>Mobile: <%= @number %></p>
-        </div>
+    <ul class="admin-menu container">
+      <li class="menu-item"><a href="/Request">Request</a></li>
+      <li class="menu-item"><a href="/Flagged">Flagged</a></li>
+      <li class="menu-item"><a href="/Manage">Manage</a></li>
+    </ul>
+
+    <div class="logout-container">
+      <form action="/logout" method="post">
+        <button type="submit" id="logout-btn">Logout</button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="admin-main container glass-panel">
+    <!-- Stats -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <h3>Total Users</h3>
+        <p class="stat-number"><%= @total_users %></p>
       </div>
-
-      <ul class="admin-menu">
-        <li><a href="/Request" class="menu-item">Request</a></li>
-        <li><a href="/Flagged" class="menu-item">Flagged</a></li>
-        <li><a href="/Manage" class="menu-item">Manage</a></li>
-      </ul>
-
-      <div class="logout-container">
-        <form action="/logout" method="post">
-          <button type="submit" class="logout-btn">Logout</button>
-        </form>
+      <div class="stat-card">
+        <h3>Total Mentors</h3>
+        <p class="stat-number"><%= @total_mentors %></p>
       </div>
-    </nav>
-
-    <!-- Main Content -->
-    <div class="admin-main">
-      <!-- Stats -->
-      <div class="stats-container">
-        <div class="stat-card">
-          <h3>Total Users</h3>
-          <p class="stat-number"><%= @total_users %></p>
-        </div>
-        <div class="stat-card">
-          <h3>Total Mentors</h3>
-          <p class="stat-number"><%= @total_mentors %></p>
-        </div>
-        <div class="stat-card">
-          <h3>Total Mentees</h3>
-          <p class="stat-number"><%= @total_mentees %></p>
-        </div>
+      <div class="stat-card">
+        <h3>Total Mentees</h3>
+        <p class="stat-number"><%= @total_mentees %></p>
       </div>
+    </div>
 
-      <!-- Mentee Limit Setting -->
-      <div class="limit-setting">
-        <h3>Maximum Mentees Per Mentor</h3>
-        <form action="/update-mentee-limit" method="post">
-          <input type="number" name="mentee_limit" value="<%= @current_mentee_limit %>" min="1">
-          <button type="submit">Update</button>
-        </form>
-      </div>
+    <!-- Mentee Limit Setting -->
+    <div class="limit-setting">
+      <h3>Maximum Mentees Per Mentor</h3>
+      <form action="/update-mentee-limit" method="post">
+        <input type="number" name="mentee_limit" value="<%= @current_mentee_limit %>" min="1">
+        <button type="submit">Update</button>
+      </form>
+    </div>
 
-      <!-- Reports -->
-      <div class="reports-section">
-        <h3>Student Reports</h3>
-        <div class="reports-container">
-          <% if @student_reports&.any? %>
-            <table class="reports-table">
-              <thead>
+    <!-- Reports -->
+    <div class="reports-section">
+      <h3>Student Reports</h3>
+      <div class="reports-container">
+        <% if @student_reports&.any? %>
+          <table class="reports-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Issue</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @student_reports.each do |report| %>
                 <tr>
-                  <th>Student</th>
-                  <th>Issue</th>
-                  <th>Date</th>
-                  <th>Status</th>
-                  <th>Action</th>
+                  <td><%= report.student_name %></td>
+                  <td><%= report.issue %></td>
+                  <td><%= report.date %></td>
+                  <td><%= report.status %></td>
+                  <td><a href="/report/<%= report.id %>">View</a></td>
                 </tr>
-              </thead>
-              <tbody>
-                <% @student_reports.each do |report| %>
-                  <tr>
-                    <td><%= report.student_name %></td>
-                    <td><%= report.issue %></td>
-                    <td><%= report.date %></td>
-                    <td><%= report.status %></td>
-                    <td><a href="/report/<%= report.id %>">View</a></td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          <% else %>
-            <p>No reports available</p>
-          <% end %>
-        </div>
+              <% end %>
+            </tbody>
+          </table>
+        <% else %>
+          <p>No reports available</p>
+        <% end %>
       </div>
-    </div> 
+    </div>
   </div> 
 </body>
 </html>

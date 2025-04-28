@@ -1,13 +1,13 @@
 <%= erb :"common/html_header" %>
-  <body id="loginPage">
-    <main class="container">
+  <body id="login-page" class="container">
+    <main class="container glass-panel">
       <h1 class="pageheader">Sign up</h1>
 
       <% if @error %>
         <div class="error"><%= @error %></div>
       <% end %>
 
-      <form method="post" action="/signup">
+      <form method="post" action="/signup" id="login-box">
         <p>Email: <br/><input type="text" name="email" required /></p>
         <p>Preferred username: <br/><input type="text" name="username" required /></p>
         <p>Password: <br/><input type="password" name="password" required /></p>
@@ -16,15 +16,15 @@
         <label for="mentor-checkbox">I am a mentor</label>
         <p><input type="checkbox" name="terms" id="terms-checkbox" required>
         <label for="terms-checkbox">I agree to the T&Cs</label></p><br>
-        <p><input type="submit" value="Submit"></p>
+        <input type="submit" value="Submit">
+        <button popovertarget="tc-popover">Open Terms and Conditions</button>
       </form>
 
       <br>
+      <a href=/login>Login</a>
 
-      <button popovertarget="termsandconditions">Open Terms and Conditions</button>
-
-      <div id="termsandconditions" popover>
-          <button popovertarget="termsandconditions" popovertargetaction="hide">x</button>
+      <div id="tc-popover" popover>
+          <button popovertarget="tc-popover" popovertargetaction="hide">x</button>
           <p>UniConnect Terms & Conditions
               <br>Last Updated: 16/03/2025<br>
           

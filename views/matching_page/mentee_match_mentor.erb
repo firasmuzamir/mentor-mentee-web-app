@@ -6,31 +6,32 @@
   <main>
     <h1 class="pageheader">Matching</h1>
 
-    <div class="flexContainer">
-      <div id="matchingList">
+    <div class="flex-container matching-container">
+      <div id="matching-list" class="glass-panel">
           <% @users_to_display.each_with_index do |user, index| %>
-            <div class="listItem" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
+            <div class="list-item" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
               <a href="/matching?number=<%= index %>">User <%= user.id %></a>
             </div>
           <% end %>
         </div>
 
         <div style="margin-left: 10px;">
-          <div id="matchingPreview">
+          <div id="matching-preview">
             <div>
               <h1>User <%= @current_mentor_user.id %></h1>
-              <p>Years of study: n</p>
-              <p>Expertise: <%= @current_mentor.expertise %></p>
               <p>
-                Background:
-                <%= @current_mentor_user.bio %>
+                Years of study: n
+                <br>
+                Expertise: <%= @current_mentor.expertise %>
+                <br>
+                Background: <%= @current_mentor_user.bio %>
               </p>
             </div>
           </div>
 
           <br>
           
-          <div id="matchButtons">
+          <div id="matching-buttons">
             <form action="/matching/prev" method="POST">
               <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
             </form>

@@ -1,4 +1,4 @@
 get "/" do
-  redirect "/login" if session["user"].nil?
+  redirect "/home" if session["user"].nil?
   redirect "/profile"
 end

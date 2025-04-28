@@ -4,21 +4,20 @@
   <% @subtitle = "Add Bio" %>
 
   <%= erb :navbar %>
-  <main>
-  <h1 class="pageheader"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
-  <div class="profile-container">
+  <div class="profile-container glass-panel">
+    <h1 class="pageheader"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
 
     <div class="name-container">
       <h2 class="section-title">Display name</h2>
       <hr>
       <form method="post" action="/store-username">
-        <textarea name="username"><%= h @user.display_name %></textarea>
+        <input type="text" name="username" value="<%= h @user.display_name %>">
         <button type="submit">Save</button>
       </form>
     </div>
     
     <div class="profile-picture-container">
-      <p>Profile Picture</p>
+      <h2 class="section-title">Profile Picture</h2>
       <hr>
       <form method="post" action="/store-image" enctype="multipart/form-data">
         <img src="<%= h(@user.profile_image.presence || "/images/blank_pfp.png") %>" alt="Profile Picture" class="profile-picture">
@@ -37,9 +36,8 @@
         <button type="submit">Save</button>
       </form>
     </div>
+    <br>
   </div>
-  <br>
-  </main>
 
   <%= erb :"common/footer" %>
 </body>
