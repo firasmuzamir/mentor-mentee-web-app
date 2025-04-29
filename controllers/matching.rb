@@ -124,23 +124,39 @@ end
 
 # Post routes used so users cannot increment past the size of array and cause an out of bounds error
 post "/matching/prev" do
-  prev_index = session[:user_index] - 1
+  prev_index = if session[:user_index]
+                 session[:user_index] - 1
+               else
+                 0
+               end
   redirect "/matching?number=#{prev_index}"
 end
 
 post "/matching/next" do
-  next_index = session[:user_index] + 1
+  next_index = if session[:user_index]
+                 session[:user_index] + 1
+               else
+                 0
+               end
   redirect "/matching?number=#{next_index}"
 end
 
 # Distinguished from the others, as this is for the my_mentees page
 post "/matching/prev_mentee" do
-  prev_index = session[:user_index] - 1
+  prev_index = if session[:user_index]
+                 session[:user_index] - 1
+               else
+                 0
+               end
   redirect "/matching/my_mentees?number=#{prev_index}"
 end
 
 post "/matching/next_mentee" do
-  next_index = session[:user_index] + 1
+  next_index = if session[:user_index]
+                 session[:user_index] + 1
+               else
+                 0
+               end
   redirect "/matching/my_mentees?number=#{next_index}"
 end
 
