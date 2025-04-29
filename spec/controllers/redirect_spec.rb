@@ -11,8 +11,38 @@ RSpec.describe "Redirection" do
     end
 
     context 'when user is not logged in' do
-      it 'redirects to login page' do
+      it 'redirects to home page' do
         get '/'
+        assert_redirect("home")
+      end
+    end
+  end
+
+  describe 'While not logged in, getting the' do
+    context 'profile page' do
+      it 'redirects to home page' do
+        get '/profile'
+        assert_redirect("home")
+      end
+    end
+
+    context 'matching page' do
+      it 'redirects to home page' do
+        get '/matching'
+        assert_redirect("home")
+      end
+    end
+
+    context 'my mentees page' do
+      it 'redirects to home page' do
+        get '/matching/my_mentees'
+        assert_redirect("home")
+      end
+    end
+
+    context 'notification page' do
+      it 'redirects to home page' do
+        get '/notifications'
         assert_redirect("home")
       end
     end

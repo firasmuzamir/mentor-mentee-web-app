@@ -32,30 +32,30 @@ INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Struc
 INSERT INTO users VALUES(9, 'admin@test.com', 'admin1', '25f43b1486ad95a1398e3eeb3d83bc4010015fcc9bedb35b432e00298d5021f7', NULL, NULL, 0, 'Admin bio here.');
 INSERT INTO admins VALUES(9);
 
---Notification types 
-INSERT INTO notification_types VALUES(1, "New user account created - manual verification needed");
-INSERT INTO notification_types VALUES(2, "You have successfully signed up! Add your profile details to begin matching");
+--Notification types
+INSERT INTO notification_types VALUES(1, 'New user account created - manual verification needed');
+INSERT INTO notification_types VALUES(2, 'You have successfully signed up! Add your profile details to begin matching');
 
-INSERT INTO notification_types VALUES(3, "User has reported another account for being inappropriate - must be investigated");
-INSERT INTO notification_types VALUES(4, "You have been flagged! An admin has flagged your account for violating guidelines");
+INSERT INTO notification_types VALUES(3, 'User has reported another account for being inappropriate - must be investigated');
+INSERT INTO notification_types VALUES(4, 'You have been flagged! An admin has flagged your account for violating guidelines');
 
-INSERT INTO notification_types VALUES(5, "A user has applied to be your mentee! Check out their application on the matching page");
-INSERT INTO notification_types VALUES(6, "You've got a match! Check out your new mentor on the matching page");
-INSERT INTO notification_types VALUES(7, "You've got a match! Check out your new mentee on the matching page");
+INSERT INTO notification_types VALUES(5, 'A user has applied to be your mentee! Check out their application on the matching page');
+INSERT INTO notification_types VALUES(6, 'You''ve got a match! Check out your new mentor on the matching page'); -- Escaping quote by doubling
+INSERT INTO notification_types VALUES(7, 'You''ve got a match! Check out your new mentee on the matching page');
 
-INSERT INTO notification_types VALUES(8, "A mentor you have applied to has become unavailable :( Send new applications now!");
+INSERT INTO notification_types VALUES(8, 'A mentor you have applied to has become unavailable :( Send new applications now!');
 
-INSERT INTO notification_types VALUES(9, "You have been added to the waiting list due to inactivity from mentors");
+INSERT INTO notification_types VALUES(9, 'You have been added to the waiting list due to inactivity from mentors');
 
-INSERT INTO notification_types VALUES(10, "A user has sent a request for withdrawal from their match - investigate this request");
-INSERT INTO notification_types VALUES(11, "Your match has been withdrawn :( Navigate available mentors to make a new match");
+INSERT INTO notification_types VALUES(10, 'A user has sent a request for withdrawal from their match - investigate this request');
+INSERT INTO notification_types VALUES(11, 'Your match has been withdrawn :( Navigate available mentors to make a new match');
 
-INSERT INTO notification_types VALUES(12, "We have reached the end of the semester so your match has been withdrawn :( We hope to see you next semester!");
+INSERT INTO notification_types VALUES(12, 'We have reached the end of the semester so your match has been withdrawn :( We hope to see you next semester!');
 
-INSERT INTO notification_types VALUES(13, "An admin has reassigned your match! Go to the matching page to see the changes");
+INSERT INTO notification_types VALUES(13, 'An admin has reassigned your match! Go to the matching page to see the changes');
 
 -- Should be used when a notification is only pertinent to one user
-INSERT INTO notification_types VALUES(14, "N/A");
+INSERT INTO notification_types VALUES(14, 'N/A');
 
 -- Matches/Waiting List
 
@@ -72,15 +72,15 @@ INSERT INTO matching_requests VALUES(5, 8);
 INSERT INTO matching_requests VALUES(6, 7);
 
 -- Notifications for the above actions
-INSERT INTO notifications VALUES(1, 1, 6, "01-01-2025");
-INSERT INTO notifications VALUES(2, 2, 6, "01-01-2025");
+INSERT INTO notifications VALUES(1, 1, 6, '01-01-2025');
+INSERT INTO notifications VALUES(2, 2, 6, '01-01-2025');
 
-INSERT INTO notifications VALUES(3, 7, 7, "01-01-2025");
-INSERT INTO notifications VALUES(4, 7, 7, "01-01-2025");
+INSERT INTO notifications VALUES(3, 7, 7, '01-01-2025');
+INSERT INTO notifications VALUES(4, 7, 7, '01-01-2025');
 
-INSERT INTO notifications VALUES(5, 3, 9, "01-01-2025");
-INSERT INTO notifications VALUES(6, 4, 9, "01-01-2025");
-INSERT INTO notifications VALUES(7, 5, 9, "01-01-2025");
+INSERT INTO notifications VALUES(5, 3, 9, '01-01-2025');
+INSERT INTO notifications VALUES(6, 4, 9, '01-01-2025');
+INSERT INTO notifications VALUES(7, 5, 9, '01-01-2025');
 
-INSERT INTO notifications VALUES(8, 8, 5, "01-01-2025");
-INSERT INTO notifications VALUES(9, 7, 5, "01-01-2025");
+INSERT INTO notifications VALUES(8, 8, 5, '01-01-2025');
+INSERT INTO notifications VALUES(9, 7, 5, '01-01-2025');

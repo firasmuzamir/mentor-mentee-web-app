@@ -1,4 +1,5 @@
 get "/matching" do
+  check_login
   @user_using = session["user"]
 
   if @user_using.is_mentee?
@@ -96,6 +97,7 @@ get "/matching" do
 end
 
 get "/matching/my_mentees" do
+  check_login
   num_param = params.fetch("number", nil)
 
   if num_param.nil?
