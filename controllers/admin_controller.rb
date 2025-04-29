@@ -64,6 +64,7 @@ post '/admincreation' do
              end
 
     @admin_email_requests = AdminEmailRequest.all
+
     redirect '/adminlogin'
   else
     @error = if password_entered != confirm_password
