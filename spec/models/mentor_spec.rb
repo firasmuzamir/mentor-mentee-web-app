@@ -1,6 +1,6 @@
 require "rspec"
 
-RSpec.describe Mentee do
+RSpec.describe Mentor do
   describe 'getting a matched mentor' do
     context 'when a match exists' do
       it 'returns the mentees as an array' do
@@ -21,6 +21,13 @@ RSpec.describe Mentee do
     it 'returns a valid mentor object' do
       user = User.with_pk!(7)
       expect(Mentor.from_user(user)).to eq(Mentor.with_pk!(7))
+    end
+  end
+
+  describe 'getting requests' do
+    it 'returns match requests for this mentor as an array' do
+      mentor = Mentor.with_pk!(7)
+      expect(mentor.get_requested).to eq([Mentee.with_pk!(6)])
     end
   end
 end

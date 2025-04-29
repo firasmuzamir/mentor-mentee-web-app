@@ -1,5 +1,6 @@
 INSERT INTO user_types VALUES(0, 'Mentor');
 INSERT INTO user_types VALUES(1, 'Mentee');
+INSERT INTO user_types VALUES(2, 'Admin');
 
 --Mentees (6)
 INSERT INTO users VALUES(1, 'mentee@test.com', 'mentee1', 'cd7c4ea25a2e7ee7308894562a69a98fe820119d14eed380f653597a4b872598', NULL, NULL, 1, replace(replace('Hi, I''m mentee1 and this is some information about me.\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
@@ -29,7 +30,7 @@ INSERT INTO users VALUES(8, 'mentor2@test.com', 'mentor2', '52d71045472490b8a369
 INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Structures.');
 
 --Admins (1)
-INSERT INTO users VALUES(9, 'admin@test.com', 'admin1', '25f43b1486ad95a1398e3eeb3d83bc4010015fcc9bedb35b432e00298d5021f7', NULL, NULL, 0, 'Admin bio here.');
+INSERT INTO users VALUES(9, 'admin@test.com', 'admin1', '25f43b1486ad95a1398e3eeb3d83bc4010015fcc9bedb35b432e00298d5021f7', NULL, NULL, 2, 'Admin bio here.');
 INSERT INTO admins VALUES(9);
 
 --Notification types

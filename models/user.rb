@@ -33,7 +33,7 @@ class User < Sequel::Model
 
   def self.email_exists?(email)
     return false if email.nil?
-    return false if User[email].nil?
+    return false if User.where(email: email).empty?
 
     true # all checks are ok - the email exists
   end
@@ -56,6 +56,11 @@ class User < Sequel::Model
   # Helper method to query all mentors
   def self.mentors
     User.where(user_type: 0).all
+  end
+
+  # Helper method to query all admins
+  def self.admins
+    User.where(user_type: 2).all
   end
 
   def load(params)

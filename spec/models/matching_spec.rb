@@ -5,8 +5,10 @@ RSpec.describe MatchedUser do
     context 'when valid mentee and mentor IDs are provided' do
       it 'creates a new match between the 2 users' do
         start_length = MatchedUser.all.length
+        expect(MatchedUser.match_exists(3, 7)).to be false
         MatchedUser.create_match(3, 7)
         expect(MatchedUser.all.length).to eq(start_length + 1)
+        expect(MatchedUser.match_exists(3, 7)).to be true
       end
     end
 
@@ -15,6 +17,7 @@ RSpec.describe MatchedUser do
         expect do
           MatchedUser.create_match(7, 4)
         end.to raise_error(Sequel::ForeignKeyConstraintViolation)
+        expect(MatchedUser.match_exists(7, 4)).to be false
       end
     end
 
@@ -23,6 +26,7 @@ RSpec.describe MatchedUser do
         expect do
           MatchedUser.create_match(1, 7)
         end.to raise_error(Sequel::UniqueConstraintViolation)
+        expect(MatchedUser.match_exists(1, 7)).to be true
       end
     end
   end
@@ -33,8 +37,10 @@ RSpec.describe MatchingRequest do
     context 'when valid mentee and mentor IDs are provided' do
       it 'creates a new match request between the 2 users' do
         start_length = MatchingRequest.all.length
+        expect(MatchingRequest.request_exists(3, 7)).to be false
         MatchingRequest.create_match_request(3, 7)
         expect(MatchingRequest.all.length).to eq(start_length + 1)
+        expect(MatchingRequest.request_exists(3, 7)).to be true
       end
     end
 
@@ -43,6 +49,7 @@ RSpec.describe MatchingRequest do
         expect do
           MatchingRequest.create_match_request(7, 4)
         end.to raise_error(Sequel::ForeignKeyConstraintViolation)
+        expect(MatchingRequest.request_exists(7, 4)).to be false
       end
     end
 
@@ -51,6 +58,7 @@ RSpec.describe MatchingRequest do
         expect do
           MatchingRequest.create_match_request(5, 8)
         end.to raise_error(Sequel::UniqueConstraintViolation)
+        expect(MatchingRequest.request_exists(5, 8)).to be true
       end
     end
 
