@@ -22,4 +22,10 @@ class Admin < Sequel::Model(:admins)
     user = User.authenticate(email, password) # Will error if inauthenticated
     Admin.with_pk(user.id)
   end
+
+  def password_same?(new_password)
+    return true if new_password == password
+
+    false
+  end
 end

@@ -20,12 +20,11 @@ post '/admincreation' do
     admin.id = user.id
     admin.save_changes
 
-    redirect '/'
+    redirect '/adminlogin'
+
   else
-    @error = "Passwords do not match."
-
+    flash[:error] = "Passwords do not match."
     @title = "Admin Creation"
-
     logger.warn @error
     return erb :admincreation
   end
@@ -68,9 +67,20 @@ post "/adminchangepassword" do
       # Find the admin using session
       admin = Admin.where(id: session["admin"].id).first
 
+      # Ensure new password is different
+      if admin.password_same?(new_password)
+        @error = "New Password must be different from the current password"
+        flash[:error] = @error
+        logger.warn @error
+        redirect '/adminchangepassword'
+        return
+      end
+
       # Ensure admin was found
       if admin.nil?
-        flash[:error] = "Admin not found."
+        @error = "Admin not found."
+        flash[:error] = @error
+        logger.warn @error
         redirect '/adminchangepassword'
         return
       end
@@ -82,14 +92,17 @@ post "/adminchangepassword" do
       admin.save_changes
       flash[:success] = "Password updated successfully!"
       redirect '/admin_dashboard'
+
     rescue StandardError => e
       logger.error "Error updating password: #{e.message}"
       flash[:error] = "An error occurred. Please try again."
       redirect '/adminchangepassword'
     end
   else
+
     # If passwords don't match show error
     @error = "Passwords do not match."
+    flash[:error] = @error
     logger.warn @error
     @title = "Admin Change Password"
     erb :adminchangepassword
