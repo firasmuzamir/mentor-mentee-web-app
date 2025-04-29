@@ -1,31 +1,69 @@
+# This is a route for request create account
+get '/adminrequestaccount' do
+  erb :adminrequestaccount
+end
+
+post '/adminrequestaccount' do
+  admin_email_request = params['admin_email_request'].strip
+
+  if Admin.email_exists2?(admin_email_request)
+    @error = "This email has been used"
+    flash[:error] = @error
+    logger.warn @error
+  elsif AdminEmailRequest.request_exist?(admin_email_request)
+    @error = "This email has already been requested"
+    flash[:error] = @error
+    logger.warn @error
+  else
+    request = AdminEmailRequest.new
+    request.email = admin_email_request
+    request.save_changes
+    flash[:success] = "Request sent!"
+    @error = "Request sent!"
+  end
+
+  erb :adminrequestaccount
+end
+
 # This is a route for rendering the sign-up page
 get '/admincreation' do
   @title = "Admin Creation"
+  @admin_email_requests = AdminEmailRequest.all
   erb :admincreation
 end
 
-# This is the post request for handling form submission
 post '/admincreation' do
-  # if passswords does not match produces error message
-  if params['password'] == params['confirm_password']
+  email_entered = params['email'].strip
+  display_name_entered = params['username']
+  password_entered = params['password']
+  confirm_password = params['confirm_password']
 
-    user = User.new
-    user.email = params['email']
-    user.display_name = params['username']
-    user.password = hash_password(params['password'])
-    user.save_changes
+  # Check if email exists in the AdminEmailRequest table
+  admin_email_request = AdminEmailRequest.where(email: email_entered).first
 
-    # TODO! make this require manual verification before user becomes an admin
+  if password_entered == confirm_password && admin_email_request
+    # Create new Admin
     admin = Admin.new
-    admin.id = user.id
+    admin.email = email_entered
+    admin.display_name = display_name_entered
+    admin.password = password_entered
     admin.save_changes
+
+    # Remove the request
+    admin_email_request.delete
 
     redirect '/adminlogin'
 
   else
-    flash[:error] = "Passwords do not match."
-    @title = "Admin Creation"
-    logger.warn @error
+    @error = if password_entered != confirm_password
+               "Passwords do not match."
+             elsif !admin_email_request
+               "Email is not on the approved admin request list."
+             else
+               "Unknown error."
+             end
+
+    @admin_email_requests = AdminEmailRequest.all
     return erb :admincreation
   end
 end

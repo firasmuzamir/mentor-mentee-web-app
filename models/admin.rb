@@ -28,4 +28,11 @@ class Admin < Sequel::Model(:admins)
 
     false
   end
+
+  # new method just to avoid chaos
+  def self.email_exists2?(email)
+    return false if email.nil?
+    !where(email: email).first.nil?
+  end
+
 end

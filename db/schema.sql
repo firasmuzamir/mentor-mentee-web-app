@@ -32,6 +32,11 @@ CREATE TABLE IF NOT EXISTS admins (
     id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS admin_email_request (
+  id INTEGER PRIMARY KEY,
+  email TEXT
+);
+
 --Tables managing mentor/mentee matching functionality
 CREATE TABLE IF NOT EXISTS waiting_users (
     id INTEGER PRIMARY KEY REFERENCES mentees (id) ON DELETE CASCADE
