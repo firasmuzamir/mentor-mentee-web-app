@@ -57,7 +57,8 @@ RSpec.describe User do
   describe 'query helpers' do
     context 'mentees' do
       it 'returns the mentees' do
-        expected = [User.with_pk!(1), User.with_pk!(2), User.with_pk!(3), User.with_pk!(4), User.with_pk!(5), User.with_pk!(6)]
+        expected = [User.with_pk!(1), User.with_pk!(2), User.with_pk!(3), User.with_pk!(4), User.with_pk!(5),
+                    User.with_pk!(6)]
         expect(User.mentees).to eq(expected)
       end
     end

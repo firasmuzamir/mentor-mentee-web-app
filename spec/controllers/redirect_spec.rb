@@ -47,4 +47,34 @@ RSpec.describe "Redirection" do
       end
     end
   end
+
+  describe 'After a ' do
+    context 'profile page' do
+      it 'redirects to home page' do
+        get '/profile'
+        assert_redirect("home")
+      end
+    end
+
+    context 'matching page' do
+      it 'redirects to home page' do
+        get '/matching'
+        assert_redirect("home")
+      end
+    end
+
+    context 'my mentees page' do
+      it 'redirects to home page' do
+        get '/matching/my_mentees'
+        assert_redirect("home")
+      end
+    end
+
+    context 'notification page' do
+      it 'redirects to home page' do
+        get '/notifications'
+        assert_redirect("home")
+      end
+    end
+  end
 end

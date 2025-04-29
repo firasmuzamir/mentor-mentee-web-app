@@ -8,9 +8,10 @@ RSpec.describe "Signup Page" do
       fill_in "username", with: "new_mentee123"
       fill_in "password", with: "Password123"
       fill_in "confirm_password", with: "Password123"
+      check "terms"
       click_on "Submit"
 
-      assert_capybara_redirect("/home")
+      assert_capybara_redirect("/login")
       user = User.where(display_name: "new_mentee123").first
       expect(user).to be_present
       expect(user.is_mentee?).to be true
@@ -23,9 +24,10 @@ RSpec.describe "Signup Page" do
       fill_in "password", with: "Password123"
       fill_in "confirm_password", with: "Password123"
       check "mentor"
+      check "terms"
       click_on "Submit"
 
-      assert_capybara_redirect("/home")
+      assert_capybara_redirect("/login")
       user = User.where(display_name: "new_mentor123").first
       expect(user).to be_present
       expect(user.is_mentor?).to be true
@@ -39,6 +41,7 @@ RSpec.describe "Signup Page" do
       fill_in "username", with: "new_user123"
       fill_in "password", with: "Password123"
       fill_in "confirm_password", with: "DifferentPassword"
+      check "terms"
       click_on "Submit"
 
       expect(page).to have_content "Passwords do not match."
