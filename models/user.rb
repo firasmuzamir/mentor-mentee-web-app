@@ -63,17 +63,6 @@ class User < Sequel::Model
     User.where(user_type: 2).all
   end
 
-  def load(params)
-    # #self.email = params.fetch("email", "").strip
-    self.display_name = params.fetch("display_name", "").strip
-    self.password = params.fetch("password", "").strip
-    self.date_of_birth = params.fetch("date_of_birth", "").strip
-    self.profile_image = params.fetch("profile_image", "").strip
-    self.profile_image = "public/images/blank_pfp.png" if profile_image.empty?
-    self.user_type = params.fetch("user_type", "").strip
-    self.bio = params.fetch("bio", "").strip
-  end
-
   # Throws an error if not authorised, and this is caught in the login_controller
   def self.authenticate(email, password)
     user = where(email: email).first
