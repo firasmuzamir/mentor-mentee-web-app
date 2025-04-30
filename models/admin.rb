@@ -31,7 +31,7 @@ class Admin < Sequel::Model(:admins)
 
   # new method just to avoid chaos
   def self.email_exists2?(email)
-    return false if email.nil?
-    !where(email: email).first.nil?
+    return false if email.nil? || email.strip.empty?
+    DB[:users].where(email: email.strip).any?
   end
 end

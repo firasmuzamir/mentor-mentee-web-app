@@ -43,10 +43,15 @@ post '/admincreation' do
 
   if password_entered == confirm_password && admin_email_request
     # Create new Admin
+    user = User.new
+    user.email = params['email']
+    user.display_name = params['username']
+    user.password = hash_password(params['password'])
+    user.save_changes
+
+    # TODO! make this require manual verification before user becomes an admin
     admin = Admin.new
-    admin.email = email_entered
-    admin.display_name = display_name_entered
-    admin.password = password_entered
+    admin.id = user.id
     admin.save_changes
 
     # Remove the request
