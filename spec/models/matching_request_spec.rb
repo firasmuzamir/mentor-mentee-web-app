@@ -63,7 +63,7 @@ RSpec.describe MatchingRequest do
       it 'raises an exception' do
         expect do
           described_class.confirm_request(3, 8)
-        end.to raise_error(NotFoundError, 'Request not found for mentee_id 3, mentor_id 8')
+        end.to raise_error(NotFoundError, 'Request not found for mentee with id: 3, and mentor with id: 8')
       end
     end
   end

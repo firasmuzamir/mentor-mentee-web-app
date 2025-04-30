@@ -7,4 +7,8 @@ module Auth
   def hash_password(password)
     OpenSSL::Digest.new('SHA256').hexdigest(password)
   end
+
+  def current_user_id
+    defined?(session[:user]) ? current_user_id : nil  
+  end
 end

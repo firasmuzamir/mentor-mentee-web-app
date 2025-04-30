@@ -53,13 +53,13 @@ post "/adminlogin" do
   begin
     admin = Admin.authenticate(@email, @password)
     flash[:success] = "Logged in!"
-    logger.info "Successfully logged in admin: #{admin.inspect}"
+    logger.info "Successfully logged in admin with id #{current_user_id}"
     session[:admin] = admin
     redirect '/admin_dashboard'
   rescue CredentialError => e
-    logger.warn "Invalid Credentials entered"
-    flash[:error] = "Login error: #{e}"
-    redirect '/adminlogin'
+    logger.info "Invalid Credentials entered, caught: #{e.message}"
+    flash[:error] = "Login error: #{e.message}"
+    redirect "/adminlogin"
   end
 end
 

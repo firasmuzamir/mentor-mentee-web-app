@@ -35,6 +35,8 @@ post '/signup' do
 
       if User.valid_password?(params['password'])
         user.save_changes
+        user_type = params["mentor"] ? "mentor" : "mentee"
+        logger.info "Created a new #{user_type} account with id: #{user.id}, email: #{user.email} and username: #{user.display_name}"
         Notification.send_signup_notif(user.id)
 
         # TODO! make this require admin confirmation

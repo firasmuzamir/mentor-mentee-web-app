@@ -25,7 +25,7 @@ class MatchingRequest < Sequel::Model(:matching_requests)
 
   def self.confirm_request(mentee_id, mentor_id)
     request = MatchingRequest.where(mentee_id: mentee_id, mentor_id: mentor_id).first
-    raise NotFoundError, "Request not found for mentee_id #{mentee_id}, mentor_id #{mentor_id}" if request.nil?
+    raise NotFoundError, "Request not found for mentee with id: #{mentee_id}, and mentor with id: #{mentor_id}" if request.nil?
 
     MatchedUser.create_match(mentee_id, request.mentor_id)
     request.destroy

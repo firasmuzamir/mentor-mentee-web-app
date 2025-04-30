@@ -43,10 +43,10 @@ get "/matching" do
         @can_increment = session[:user_index] < @users_to_display.count - 1
         @can_decrement = session[:user_index].positive?
 
-        if MatchingRequest.request_exists(session[:user].id, @current_mentor.id)
+        if MatchingRequest.request_exists(current_user_id, @current_mentor.id)
           @request_button_text = "Requested"
           @request_button_modifiers = 'disabled class="disabled-button"'
-        elsif MatchedUser.match_exists(session[:user].id, @current_mentor.id)
+        elsif MatchedUser.match_exists(current_user_id, @current_mentor.id)
           @request_button_text = "Matched"
           @request_button_modifiers = 'disabled class="disabled-button"'
         else
@@ -208,6 +208,7 @@ post "/matching/request" do
   message = params["application_message"]
 
   MatchingRequest.create_match_request(session[:user].id, params[:mentor_id], message)
+  logger.info "Creating a match request between mentee with id #{current_user_id} and mentor with id #{params[:mentor_id]}"
   redirect back
 end
 
