@@ -16,7 +16,7 @@ post "/store-username" do
   # Writing to database
   begin valid_name?(display_name)
         logger.info "Updating a username"
-        session["user"].update(display_name: display_name)
+        session[:user].update(display_name: display_name)
   rescue NameError => e
     flash[:error] = "Invalid Username: #{e}"
   end
@@ -36,7 +36,7 @@ post "/store-image" do
 
     logger.info "Updating a users pfp"
     image = "/images/user_pfp/#{filename}"
-    session["user"].update(profile_image: image)
+    session[:user].update(profile_image: image)
   rescue ImageError => e
     flash[:error] = "Invalid image: #{e}"
   end
@@ -49,7 +49,7 @@ post "/store-bio" do
   # Writing to database
   begin valid_bio?(bio)
         logger.info "Updating a users bio"
-        session["user"].update(bio: bio)
+        session[:user].update(bio: bio)
   rescue BioError => e
     logger.warn "Invalid Bio entered"
     flash[:error] = "Invalid Bio: #{e}"
