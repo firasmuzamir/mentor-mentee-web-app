@@ -8,6 +8,9 @@ group :test do
   gem 'require_all'
   gem "rspec"
   gem 'rubocop', '~> 1.74', require: false
+  gem 'rubocop-capybara'
+  gem 'rubocop-rspec'
+  gem 'rubocop-sequel'
   gem 'sequel'
   gem 'simplecov'
   gem 'sqlite3'

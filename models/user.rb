@@ -40,21 +40,21 @@ class User < Sequel::Model
 
   # These are hardcoded to pass tests, would need to be a foreign key lookup
   # This makes me wonder if having a user_types table to simply store 2 strings is worth it?
-  def is_mentee?
-    user_type == 1
+  def mentee?
+    UserType.with_pk!(user_type).type_name == 'Mentee'
   end
 
-  def is_mentor?
-    user_type == 0
+  def mentor?
+    UserType.with_pk!(user_type).type_name == 'Mentor'
   end
 
   # Helper method to query all mentees
-  def self.mentees
+  def self.all_mentees
     User.where(user_type: 1).all
   end
 
   # Helper method to query all mentors
-  def self.mentors
+  def self.all_mentors
     User.where(user_type: 0).all
   end
 

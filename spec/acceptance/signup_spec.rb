@@ -1,8 +1,8 @@
 require "rspec"
 
 RSpec.describe "Signup Page" do
-  context "When valid details are entered" do
-    it "Adds a new mentee user" do
+  context "when valid details are entered" do
+    it "adds a new mentee user" do
       visit "/signup"
       fill_in "email", with: "newuser@test.com"
       fill_in "username", with: "new_mentee123"
@@ -14,7 +14,7 @@ RSpec.describe "Signup Page" do
       assert_capybara_redirect("/login")
       user = User.where(display_name: "new_mentee123").first
       expect(user).to be_present
-      expect(user.is_mentee?).to be true
+      expect(user.mentee?).to be true
     end
 
     it "Adds a new mentor user" do
@@ -30,12 +30,12 @@ RSpec.describe "Signup Page" do
       assert_capybara_redirect("/login")
       user = User.where(display_name: "new_mentor123").first
       expect(user).to be_present
-      expect(user.is_mentor?).to be true
+      expect(user.mentor?).to be true
     end
   end
 
-  context "When mismatched passwords are entered" do
-    it "Displays an error" do
+  context "when mismatched passwords are entered" do
+    it "displays an error" do
       visit "/signup"
       fill_in "email", with: "newuser@test.com"
       fill_in "username", with: "new_user123"

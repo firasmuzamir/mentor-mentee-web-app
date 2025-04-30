@@ -41,7 +41,6 @@ end
 
 post "/store-bio" do
   bio = params["bio"]
-  puts params.to_h
 
   # Writing to database
   begin valid_bio?(bio)

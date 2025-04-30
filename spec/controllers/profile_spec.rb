@@ -1,6 +1,6 @@
 require "rspec"
 
-RSpec.describe "profile" do
+RSpec.describe "Profile routes" do
   describe 'POST /store-username' do
     context 'when the new username is valid' do
       it 'modifies the user display name' do

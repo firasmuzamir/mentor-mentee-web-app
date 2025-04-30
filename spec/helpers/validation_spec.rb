@@ -1,5 +1,5 @@
 RSpec.describe Validation do
-  include Validation
+  include described_class
 
   describe "#str_email_address?" do
     context "when str is an email address" do

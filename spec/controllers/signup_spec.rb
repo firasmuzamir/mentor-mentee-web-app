@@ -6,7 +6,8 @@ RSpec.describe "Signup" do
       it 'creates a new mentee user and redirects to login page' do
         start_user_length = User.all.length
         start_mentee_length = Mentee.all.length
-        post '/signup', { email: "mentee7@test.com", password: "mentee7", confirm_password: "mentee7", terms: "on" } # "on" is the value emitted by a checkbox
+        # "on" is the value emitted by a checkbox
+        post '/signup', { email: "mentee7@test.com", password: "mentee7", confirm_password: "mentee7", terms: "on" }
         expect(User.all.length).to eq(start_user_length + 1)
         expect(Mentee.all.length).to eq(start_mentee_length + 1)
         assert_redirect("login")

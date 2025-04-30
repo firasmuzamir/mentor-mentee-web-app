@@ -17,18 +17,6 @@ end
 
 enable :sessions
 
-def add_user_types
-  mentor = UserType.new
-  mentor.user_type = 0
-  mentor.type_name = "Mentor"
-  mentor.save_changes
-
-  mentee = UserType.new
-  mentee.user_type = 1
-  mentee.type_name = "Mentee"
-  mentee.save_changes
-end
-
 def run_db_setup
   sql_content = File.read("db/setup.sql")
 
@@ -39,16 +27,9 @@ def run_db_setup
   end
 end
 
-# DB mocking
-def add_mock_user
-  # User types need to be added first
-  add_user_types
-
-  user = User.mock
-  user.save_changes
-end
-
+# Finds all models and clears their data
 def clear_db
+<<<<<<< HEAD
   User.dataset.delete
   UserType.dataset.delete
   Mentee.dataset.delete
@@ -60,9 +41,14 @@ def clear_db
   NotificationType.dataset.delete
 
   # Sequel::Model.descendants.each(&:delete_all)
+=======
+  Sequel::Model.descendants.each do |model|
+    model.dataset.delete
+  end
+>>>>>>> 5df2b71 (feat: Add rubocop extensions and rename some methods to fit conventions)
 end
 
-# Runs before each test
+# Runs before test suite to populate database
 def spec_before
   clear_db
   run_db_setup
