@@ -3,9 +3,7 @@
     <main class="container glass-panel">
       <h1 class="pageheader">Sign up</h1>
 
-      <% if @error %>
-        <div class="error"><%= @error %></div>
-      <% end %>
+      <%= erb :error %>
 
       <form method="post" action="/signup" id="login-box">
         <p>Email: <br/><input type="text" name="email" required /></p>

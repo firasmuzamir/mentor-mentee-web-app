@@ -59,19 +59,13 @@ post '/signup' do
         return erb :sign_up_page
       end
     else
-      @error = "Passwords do not match."
-
-      @title = "Signup"
-
-      logger.warn @error
-      return erb :sign_up_page
+      logger.warn "Passwords entered in signup page do not match"
+      flash[:error] = "Passwords do not match."
+      redirect "/signup"
     end
   else
-    @error = "You must agree to the terms and conditions"
-
-    @title = "Signup"
-
-    logger.warn @error
-    return erb :sign_up_page
+    logger.warn "User did not agree to T&Cs in signup page"
+    flash[:error] = "You must agree to the T&Cs in order to create an account"
+    redirect "/signup"
   end
 end
