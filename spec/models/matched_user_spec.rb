@@ -4,10 +4,10 @@ RSpec.describe MatchedUser do
   describe 'match creation' do
     context 'when valid mentee and mentor IDs are provided' do
       it 'creates a new match between the 2 users' do
-        start_length = described_class.all.length
         expect(described_class.match_exists(3, 7)).to be false
-        described_class.create_match(3, 7)
-        expect(described_class.all.length).to eq(start_length + 1)
+        assert_record_created(described_class) do
+          described_class.create_match(3, 7)
+        end
         expect(described_class.match_exists(3, 7)).to be true
       end
     end

@@ -15,6 +15,25 @@ def assert_capybara_redirect(route)
   expect(page).to have_current_path(route)
 end
 
+# model should be a model class, and block is the code which should create the record
+def assert_record_created(model, &block)
+  start_length = model.all.length
+  block.call
+  expect(model.all.length).to eq(start_length + 1)
+end
+
+def assert_no_record_created(model, &block)
+  start_length = model.all.length
+  block.call
+  expect(model.all.length).to eq(start_length)
+end
+
+def assert_record_deleted(model, &block)
+  start_length = model.all.length
+  block.call
+  expect(model.all.length).to eq(start_length - 1)
+end
+
 enable :sessions
 
 def run_db_setup
@@ -29,23 +48,9 @@ end
 
 # Finds all models and clears their data
 def clear_db
-<<<<<<< HEAD
-  User.dataset.delete
-  UserType.dataset.delete
-  Mentee.dataset.delete
-  Mentor.dataset.delete
-  MatchedUser.dataset.delete
-  MatchingRequest.dataset.delete
-  WaitingUser.dataset.delete
-  Notification.dataset.delete
-  NotificationType.dataset.delete
-
-  # Sequel::Model.descendants.each(&:delete_all)
-=======
   Sequel::Model.descendants.each do |model|
     model.dataset.delete
   end
->>>>>>> 5df2b71 (feat: Add rubocop extensions and rename some methods to fit conventions)
 end
 
 # Runs before test suite to populate database
