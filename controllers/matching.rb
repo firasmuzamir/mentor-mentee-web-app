@@ -51,6 +51,9 @@ get "/matching" do
 
     @mentor = Mentor.from_user(@user_using)
 
+    # Check this mentor doesn't already have the maximum amount of mentees
+    redirect "/matching/my_mentees" if @mentor.max_mentees_reached?
+
     num_param = params.fetch("number", nil)
 
     if num_param.nil?

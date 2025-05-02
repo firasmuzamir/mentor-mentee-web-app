@@ -57,7 +57,7 @@ post "/store-max-mentees" do
   max_mentees = params["max_mentees"]
 
   # Writing to database
-  begin 
+  begin
     mentor_using = Mentor.from_user(session["user"])
     valid_max_mentees?(mentor_using, max_mentees)
     logger.info "Updating a mentors max mentees"

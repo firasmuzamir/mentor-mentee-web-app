@@ -81,16 +81,12 @@ module Validation
 
   def valid_max_mentees?(mentor, max_mentees)
     setting = AppSetting.where(key: 'max_mentees').first
-    if setting.nil?
-      raise MaxMenteeError, "no max amount of mentees has been set by the admins / exists in the database"
-    end
+    raise MaxMenteeError, "no max amount of mentees has been set by the admins / exists in the database" if setting.nil?
 
     max_can_have = setting.value.to_i
     mentees_count = mentor.get_mentees.size
 
-    if !str_digits?(max_mentees)
-      raise MaxMenteeError, "not a valid number"
-    end
+    raise MaxMenteeError, "not a valid number" unless str_digits?(max_mentees)
 
     max_mentees = max_mentees.to_i
 
