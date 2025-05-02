@@ -21,9 +21,10 @@ CREATE TABLE IF NOT EXISTS mentees (
 );
 
 CREATE TABLE IF NOT EXISTS mentors (
-    id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
-    exp_start_date TEXT,
-    expertise TEXT
+  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  exp_start_date TEXT,
+  expertise TEXT,
+  max_mentees INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS admins (
@@ -74,4 +75,10 @@ CREATE TABLE IF NOT EXISTS notifications (
     user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
     notification_type INTEGER REFERENCES notification_types (notify_type) ON DELETE CASCADE,
     date TEXT
+);
+
+--A key-value table for settings to do with the application as a whole
+CREATE TABLE IF NOT EXISTS app_settings (
+  key_name TEXT PRIMARY KEY,
+  value_text TEXT
 );

@@ -52,3 +52,19 @@ post "/store-bio" do
   end
   redirect "/profile"
 end
+
+post "/store-max-mentees" do
+  max_mentees = params["max_mentees"]
+
+  # Writing to database
+  begin 
+    mentor_using = Mentor.from_user(session["user"])
+    valid_max_mentees?(mentor_using, max_mentees)
+    logger.info "Updating a mentors max mentees"
+    mentor_using.update(max_mentees: max_mentees)
+  rescue MaxMenteeError => e
+    logger.warn "Invalid max mentees entered"
+    flash[:error] = "Invalid Max: #{e}"
+  end
+  redirect "/profile"
+end
