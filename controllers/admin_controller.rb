@@ -1,4 +1,4 @@
-# This is a route for request create account
+# This is a route for request create account // does not require session: anyone can get the link
 get '/adminrequestaccount' do
   erb :adminrequestaccount
 end
@@ -25,7 +25,13 @@ post '/adminrequestaccount' do
   erb :adminrequestaccount
 end
 
-# This is a route for rendering the sign-up page
+# This ensure admin creation only allow admin users // TODO requires session: Only logged admins can access
+before '/admincreation' do
+  if session["admin"].nil?
+    redirect '/adminlogin'
+  end
+end
+
 get '/admincreation' do
   @title = "Admin Creation"
   @admin_email_requests = AdminEmailRequest.all
@@ -85,6 +91,7 @@ post '/admincreation' do
   end
 end
 
+# This is a route for admin login  // does not require session: anyone can get the link
 get "/adminlogin" do
   erb :adminlogin
 end
@@ -104,6 +111,13 @@ post "/adminlogin" do
     flash[:error] = "Login error: #{e}"
     @title = "Admin Login"
     erb :adminlogin
+  end
+end
+
+# This is a route for admin change password // TODO requires session: Only logged admins can access
+before '/adminchangepassword' do
+  if session["admin"].nil?
+    redirect '/adminlogin'
   end
 end
 

@@ -58,6 +58,10 @@ class User < Sequel::Model
     UserType.with_pk!(user_type).type_name == 'Mentor'
   end
 
+  def is_admin?
+    user_type == 2
+  end
+
   # Helper method to query all mentees
   def self.all_mentees
     User.where(user_type: 1).all
