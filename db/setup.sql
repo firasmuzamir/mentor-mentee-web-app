@@ -45,3 +45,27 @@ INSERT INTO waiting_users VALUES(5);
 -- mentee6 has requested to match with mentor1
 INSERT INTO matching_requests VALUES(5, 8);
 INSERT INTO matching_requests VALUES(6, 7);
+
+--Notification types 
+INSERT INTO notification_type VALUES(1, "New user account created - manual verification needed");
+INSERT INTO notification_type VALUES(2, "You have successfully signed up! Add your profile details to begin matching");
+
+INSERT INTO notification_type VALUES(3, "New admin account creation request - create account using their preferred email");
+INSERT INTO notification_type VALUES(4, "Succesful admin sign up! You must now change your password");
+
+INSERT INTO notification_type VALUES(5, "User has reported another account for being inappropriate - must be investigated");
+INSERT INTO notification_type VALUES(6, "You have been flagged! An admin has flagged your account for violating guidelines");
+
+INSERT INTO notification_type VALUES(7, "A user has applied to be your mentee! Check out their application on the matching page");
+INSERT INTO notification_type VALUES(8, "You've got a match! Check out your new mentor on the matching page");
+
+INSERT INTO notification_type VALUES(9, "A mentor you have applied to has become unavailable :( Send new applications now!");
+
+INSERT INTO notification_type VALUES(10, "You have been added to the waiting list due to inactivity from mentors");
+
+INSERT INTO notification_type VALUES(11, "A user has sent a request for withdrawal from their match - investigate this request");
+INSERT INTO notification_type VALUES(12, "Your match has been withdrawn :( Navigate available mentors to make a new match");
+
+INSERT INTO notification_type VALUES(13, "We have reached the end of the semester so your match has been withdrawn :( We hope to see you next semester!");
+
+INSERT INTO notification_type VALUES(14, "An admin has reassigned your match! Go to the matching page to see the changes");

@@ -67,4 +67,18 @@ CREATE TABLE IF NOT EXISTS flags (
   PRIMARY KEY (report_id, id)
 );
 
---To add: a notifications table
+--To add: a notifications table - IN PROGRESS
+CREATE TABLE IF NOT EXISTS notification_type (
+  notify_type INTEGER PRIMARY KEY,
+  notify_description TEXT
+)
+
+CREATE TABLE IF NOT EXISTS notifications (
+  user_id INTEGER REFERENCES users(id),
+  user_type INTEGER REFERENCES user_types(user_type),
+  notification_type INTEGER REFERENCES notification_type(notify_type),
+  date TEXT,
+  --TODO! likely that primary key needs changing - several notifications of the same type can be sent to the 
+  -- same user - table needs to differentiate between each instance of this occurring?
+  PRIMARY KEY (user_id, notification_type, date)
+);
