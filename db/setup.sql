@@ -73,8 +73,8 @@ INSERT INTO waiting_users VALUES(4);
 INSERT INTO waiting_users VALUES(5);
 -- mentee5 has requested to match with mentor2
 -- mentee6 has requested to match with mentor1
-INSERT INTO matching_requests VALUES(5, 8);
-INSERT INTO matching_requests VALUES(6, 7);
+INSERT INTO matching_requests VALUES(5, 8, "Please accept me I'm desperate");
+INSERT INTO matching_requests VALUES(6, 7, "I'm really passionate about this subject and would love to learn!");
 
 -- Notifications for the above actions
 INSERT INTO notifications VALUES(1, 1, 6, '01-01-2025');

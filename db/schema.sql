@@ -37,9 +37,10 @@ CREATE TABLE IF NOT EXISTS waiting_users (
 );
 
 CREATE TABLE IF NOT EXISTS matching_requests (
-    mentee_id INTEGER REFERENCES mentees (id) ON DELETE CASCADE,
-    mentor_id INTEGER REFERENCES mentors (id) ON DELETE CASCADE,
-    PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
+  mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
+  mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
+  application_message TEXT,
+  PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
 );
 
 CREATE TABLE IF NOT EXISTS matched_users (

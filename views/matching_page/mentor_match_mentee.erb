@@ -36,7 +36,9 @@
           <div>
             <h1>User <%= @current_mentee.id %></h1>
             <p>
-              Application message: [TO ADD LATER?]
+              <% if !@waiting_list %>
+              Application message: <%= @current_mentee.mentee.application_message_for_mentor(@mentor) %>
+              <% end %>
               <br>
               Background: <%= @current_mentee.bio %>
               <br>
