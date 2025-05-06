@@ -1,0 +1,17 @@
+services:
+  sinatra-server:
+    # Will build / rebuild the image specified by Dockerfile if needed
+    build: .
+    image: sinatra-app
+
+    # Allows detaching from container using Ctrl-p Ctrl-q
+    stdin_open: true
+    tty: true
+
+    ports:
+      - "4567:4567"
+
+    environment:
+      - RACK_ENV=production
+
+    container_name: sinatra-server

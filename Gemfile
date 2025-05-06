@@ -12,3 +12,7 @@ group :test do
   gem 'simplecov'
   gem 'sqlite3'
 end
+
+# Used to run the server
+gem "puma", "~> 6.6"
+gem "rackup", "~> 2.2"
