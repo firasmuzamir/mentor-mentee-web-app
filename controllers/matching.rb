@@ -23,9 +23,6 @@ get "/matching" do
 
         session[:user_index] = session[:user_index].to_i
 
-<<<<<<< HEAD
-        @users_to_display = User.all_mentors
-=======
         @users_to_display = User.mentors
 
         if @users_to_display.empty?
@@ -34,9 +31,10 @@ get "/matching" do
           return erb :'matching_page/mentee_match_mentor' # Used return to end the method here
         end
 
->>>>>>> daf793d (feat: Matching page request, accept and reject buttons working, fixed a bug which prevented mentees from being able to scroll the different mentors, fixed another bug which meant the program crashed if no users where in the list to be displayed)
         @current_mentor_user = @users_to_display[session[:user_index]]
         @current_mentor = Mentor.from_user(@current_mentor_user)
+        @flags = Flag.user_flags(@current_mentor.id)
+        @badge_date = @current_mentor.experienced_mentor_since
 
         @can_increment = session[:user_index] < @users_to_display.count - 1
         @can_decrement = session[:user_index].positive?
@@ -57,6 +55,8 @@ get "/matching" do
       end
     else
       @mentor = User.from_mentor(mentor)
+      @flags = Flag.user_flags(@mentor.id)
+      @badge_date = mentor.experienced_mentor_since
 
       @title = "Mentor"
       erb :'matching_page/my_mentor'
@@ -113,6 +113,7 @@ get "/matching" do
 
     # Adjoint Mentee-User so that the view can display bio
     @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
+    @flags = Flag.user_flags(@current_mentee.id)
 
     # check is valid mentee / person?
     # throw error
@@ -143,6 +144,7 @@ get "/matching/my_mentees" do
   session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
 
   @current_mentee = @users_to_display[session[:user_index]]
+  @flags = Flag.user_flags(@current_mentee.id) if !@current_mentee.nil?
 
   @can_increment = session[:user_index] < @users_to_display.count - 1
   @can_decrement = session[:user_index].positive?
@@ -195,7 +197,11 @@ post "/matching/request" do
 end
 
 post "/matching/accept" do
-  MatchedUser.create_match(params[:mentee_id], session[:user].id)
+  if session[:viewing_waiting]
+    WaitingUser.take_on(params[:mentee_id], session[:user].id)
+  else
+    MatchingRequest.confirm_request(params[:mentee_id])
+  end
   redirect back
 end
 

@@ -252,6 +252,12 @@ footer {
   color: var(--black);
 }
 
+.flag-badge-image {
+  height: 30px;
+  width: auto;
+  margin: 10px;
+}
+
 /* Utility Classes */
 .container {
 	display: flex;

@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS mentors (
   id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   exp_start_date TEXT,
   expertise TEXT,
-  max_mentees INTEGER
+  max_mentees INTEGER,
+  experienced_mentor_since TEXT DEFAULT NULL -- null if not an experienced mentor
 );
 
 CREATE TABLE IF NOT EXISTS admins (

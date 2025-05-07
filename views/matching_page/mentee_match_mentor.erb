@@ -21,7 +21,15 @@
         <div style="margin-left: 10px;">
           <div id="matching-preview">
             <div>
-              <h1>User <%= @current_mentor_user.id %></h1>
+              <div class="flex-container">
+                <h1>User <%= @current_mentor_user.id %></h1>
+                <% if !@badge_date.nil? %>
+                  <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%= @badge_date %>">
+                <% end %>
+                <% @flags.each do |flag| %>
+                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+                <% end %>
+              </div>
               <p>
                 Years of study: n
                 <br>

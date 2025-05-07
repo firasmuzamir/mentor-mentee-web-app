@@ -23,10 +23,15 @@
       <div id="matching-user-display" class="glass-panel">
           <div id="matching-preview">
             <div>
-              <figure>
-                <img src="/images/blank_pfp.png">
-                <figcaption><%= @current_mentee.display_name %></figcaption>
-              </figure>
+              <div class="flex-container">
+                <figure>
+                  <img src="/images/blank_pfp.png">
+                  <figcaption><%= @current_mentee.display_name %></figcaption>
+                </figure>
+                <% @flags.each do |flag| %>
+                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+                <% end %>
+              </div>
               <p>
                 Age: <%= @current_mentee.age %>
                 <br>

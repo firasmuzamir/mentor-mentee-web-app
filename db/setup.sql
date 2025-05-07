@@ -28,10 +28,10 @@ INSERT INTO mentees VALUES(6, 'My Goals are to drop out of computer science');
 
 --Mentors (2)
 INSERT INTO users VALUES(7, 'mentor@test.com', 'mentor1', '7736692dd2d7e7027765056554d804308020a2189bb76938e381aab7a3ee5254', NULL, NULL, 0, replace(replace('This is a bio for mentor1, some different information.\r\nMentor1 also has this piece of information.','\r',char(13)),'\n',char(10)));
-INSERT INTO mentors VALUES(7, '01-01-2025', 'Expert in Networks.', 3);
+INSERT INTO mentors VALUES(7, '01-01-2025', 'Expert in Networks.', 3, "01/04/2024");
 
 INSERT INTO users VALUES(8, 'mentor2@test.com', 'mentor2', '52d71045472490b8a369811bab4d90081c4a55c0dc80cfb6c86f00a0e2333fb3', NULL, NULL, 0, replace(replace('This is a bio for mentor2, some different information.','\r',char(13)),'\n',char(10)));
-INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Structures.', 5);
+INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Structures.', 5, NULL);
 
 --Admins (1)
 INSERT INTO users VALUES(9, 'admin@test.com', 'admin1', '25f43b1486ad95a1398e3eeb3d83bc4010015fcc9bedb35b432e00298d5021f7', NULL, NULL, 2, 'Admin bio here.');
@@ -89,3 +89,10 @@ INSERT INTO notifications VALUES(7, 5, 9, '01-01-2025');
 
 INSERT INTO notifications VALUES(8, 8, 5, '01-01-2025');
 INSERT INTO notifications VALUES(9, 7, 5, '01-01-2025');
+--Flags
+
+-- mentor 1 is flagged once
+INSERT INTO flags VALUES(1, 7, "Rude to mentee", "6/04/2025");
+-- mentee6 is flagged twice
+INSERT INTO flags VALUES(2, 6, "Said a naughty word in their bio", "12/04/2025");
+INSERT INTO flags VALUES(3, 6, "Was rude to an admin", "07/05/2025");

@@ -36,7 +36,12 @@
       <div id="matching-user-display" class="container glass-panel">
         <div id="matching-preview">
           <div>
-            <h1>User <%= @current_mentee.id %></h1>
+            <div class="flex-container">
+              <h1>User <%= @current_mentee.id %></h1>
+              <% @flags.each do |flag| %>
+                <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+              <% end %>
+            </div>
             <p>
               <% if !@waiting_list %>
               Application message: <%= @current_mentee.mentee.application_message_for_mentor(@mentor) %>
