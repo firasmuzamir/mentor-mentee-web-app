@@ -12,7 +12,8 @@ class Admin < Sequel::Model(:admins)
 
   def self.email_exists?(email)
     return false if email.nil?
-    return false if Admin[email].nil?
+    # Selects users with matching email then checks if they are admins
+    return false if Admin.where(id: User.where(email: email).select(:id)).empty?
 
     true # all checks are ok - the email exists
   end
