@@ -26,3 +26,8 @@ configure do
   enable :sessions
   enable :logging
 end
+
+# Log message to console to check production environment
+configure :production do
+  puts "Production server started at [#{Time.now.strftime('%Y-%m-%d %H:%M:%S')}]\n"
+end

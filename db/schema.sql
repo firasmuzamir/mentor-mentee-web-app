@@ -1,84 +1,77 @@
 CREATE TABLE IF NOT EXISTS users (
-  id INTEGER PRIMARY KEY,
-  email TEXT UNIQUE,
-  display_name TEXT,
-  password TEXT,
-  dob TEXT,
-  profile_image BLOB,
-  user_type INTEGER REFERENCES user_types(user_type),
-  bio TEXT
+    id INTEGER PRIMARY KEY,
+    email TEXT UNIQUE,
+    display_name TEXT,
+    password TEXT,
+    dob TEXT,
+    profile_image BLOB,
+    user_type INTEGER REFERENCES user_types (user_type),
+    bio TEXT
 );
 
 --Tables managing the type of users
-
 CREATE TABLE IF NOT EXISTS user_types (
-  user_type INTEGER PRIMARY KEY,
-  type_name TEXT UNIQUE
+    user_type INTEGER PRIMARY KEY,
+    type_name TEXT UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS mentees (
-  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, -- ON DELETE CASCADE means that if the user doesn't exist anymore the 
-  goals TEXT                                                     -- entry in admins will also be deleted
+    id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE, -- ON DELETE CASCADE means that if the user doesn't exist anymore the
+    goals TEXT -- entry in admins will also be deleted
 );
 
 CREATE TABLE IF NOT EXISTS mentors (
-  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-  exp_start_date TEXT,
-  expertise TEXT
+    id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+    exp_start_date TEXT,
+    expertise TEXT
 );
 
 CREATE TABLE IF NOT EXISTS admins (
-  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE
+    id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE
 );
 
 --Tables managing mentor/mentee matching functionality
-
 CREATE TABLE IF NOT EXISTS waiting_users (
-  id INTEGER PRIMARY KEY REFERENCES mentees(id) ON DELETE CASCADE
+    id INTEGER PRIMARY KEY REFERENCES mentees (id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS matching_requests (
-  mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
-  mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
-  PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
+    mentee_id INTEGER REFERENCES mentees (id) ON DELETE CASCADE,
+    mentor_id INTEGER REFERENCES mentors (id) ON DELETE CASCADE,
+    PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
 );
 
 CREATE TABLE IF NOT EXISTS matched_users (
-  mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
-  mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
-  PRIMARY KEY (mentee_id, mentor_id)
+    mentee_id INTEGER REFERENCES mentees (id) ON DELETE CASCADE,
+    mentor_id INTEGER REFERENCES mentors (id) ON DELETE CASCADE,
+    PRIMARY KEY (mentee_id, mentor_id)
 );
 
 --Tables managing additional information for/about users
-
 CREATE TABLE IF NOT EXISTS reported_users (
-  report_id INTEGER,
-  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-  reason TEXT,
-  date_issued TEXT,
-  PRIMARY KEY (report_id, id)
+    report_id INTEGER,
+    id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+    reason TEXT,
+    date_issued TEXT,
+    PRIMARY KEY (report_id, id)
 );
 
 CREATE TABLE IF NOT EXISTS flags (
-  report_id INTEGER,
-  id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-  reason TEXT,
-  date_issued TEXT,
-  PRIMARY KEY (report_id, id)
+    report_id INTEGER,
+    id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+    reason TEXT,
+    date_issued TEXT,
+    PRIMARY KEY (report_id, id)
 );
 
---To add: a notifications table - IN PROGRESS
-CREATE TABLE IF NOT EXISTS notification_type (
-  notify_type INTEGER PRIMARY KEY,
-  notify_description TEXT
-)
+CREATE TABLE IF NOT EXISTS notification_types (
+    notify_type INTEGER PRIMARY KEY,
+    notify_description TEXT
+);
 
 CREATE TABLE IF NOT EXISTS notifications (
-  user_id INTEGER REFERENCES users(id),
-  user_type INTEGER REFERENCES user_types(user_type),
-  notification_type INTEGER REFERENCES notification_type(notify_type),
-  date TEXT,
-  --TODO! likely that primary key needs changing - several notifications of the same type can be sent to the 
-  -- same user - table needs to differentiate between each instance of this occurring?
-  PRIMARY KEY (user_id, notification_type, date)
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+    notification_type INTEGER REFERENCES notification_types (notify_type) ON DELETE CASCADE,
+    date TEXT
 );
