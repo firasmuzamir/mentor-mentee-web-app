@@ -1,5 +1,5 @@
 get "/profile" do
-  redirect "/login" if session["user"].nil?
+  check_login
   @user = session["user"]
 
   @title = "Profile"

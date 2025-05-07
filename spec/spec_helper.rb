@@ -34,7 +34,7 @@ RSpec.configure do |config|
   end
 
   # Rollback any changes to the database, so it doesn't affect other test runs
-  config.around(:each) do |example|
+  config.around do |example|
     DB.transaction(rollback: :always, auto_savepoint: true) { example.run }
   end
 end

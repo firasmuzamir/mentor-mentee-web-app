@@ -79,13 +79,9 @@ post "/adminchangepassword" do
       admin.password = new_password
 
       # Save the changes
-      if admin.save
-        flash[:success] = "Password updated successfully!"
-        redirect '/admin_dashboard'
-      else
-        flash[:error] = "Error updating password. Please try again."
-        redirect '/adminchangepassword'
-      end
+      admin.save_changes
+      flash[:success] = "Password updated successfully!"
+      redirect '/admin_dashboard'
     rescue StandardError => e
       logger.error "Error updating password: #{e.message}"
       flash[:error] = "An error occurred. Please try again."
@@ -114,7 +110,7 @@ get "/admin_dashboard" do
   @total_mentees = defined?(Mentee) ? Mentee.count : "N/A"
 
   setting = defined?(Setting) ? Setting.find_by(name: "mentee_limit") : nil
-  @current_mentee_limit = setting&.value.to_i > 0 ? setting.value.to_i : 5
+  @current_mentee_limit = setting&.value.to_i.positive? ? setting.value.to_i : 5
 
   @student_reports = defined?(StudentReport) ? StudentReport.all : []
 

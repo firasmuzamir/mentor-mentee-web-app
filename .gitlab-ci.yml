@@ -8,12 +8,11 @@ rubocop-check:
     - bundle exec rubocop --display-only-safe-correctable
   allow_failure: false
 
-rspec-unit-and-integration-tests:
-  script:
-    - bundle exec rspec --exclude-pattern "spec/acceptance/*"
+rspec-tests:
+  # REGEX to match the coverage metric
+  coverage: '/Line Coverage: \d+\.\d+% \(\d+ \/ \d+\)/'
+  variables:
+    COVERAGE: "true"
   allow_failure: false
-
-rspec-acceptance-tests:
   script:
-    - bundle exec rspec "spec/acceptance"
-  allow_failure: false
+    - bundle exec rspec

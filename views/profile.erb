@@ -5,7 +5,7 @@
 
   <%= erb :navbar %>
   <div class="profile-container glass-panel">
-    <h1 class="pageheader"><%= @user.is_mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
+    <h1 class="pageheader"><%= @user.mentee? ? "Mentee Profile" : "Mentor Profile" %></h1>
 
     <div class="name-container">
       <h2 class="section-title">Display name</h2>

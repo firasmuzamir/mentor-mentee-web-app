@@ -1,3 +1,4 @@
+# A Mentee references a User, but also stores the mentees personal goals
 class Mentee < Sequel::Model(:mentees)
   one_to_one :user, key: :id # Each one mentee is one user
   one_to_many :matching_requests, key: :id # One mentee can make many matching requests
@@ -8,7 +9,7 @@ class Mentee < Sequel::Model(:mentees)
     Mentee.where(id: user.id).first
   end
 
-  def get_mentor
+  def mentor
     match = MatchedUser.where(mentee_id: id).first
     if match.nil?
       nil

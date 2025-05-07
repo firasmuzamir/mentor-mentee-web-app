@@ -11,7 +11,7 @@ post "/login" do
     flash[:success] = "Logged in!"
     logger.info "Successfuly logged in user: #{user.inspect}"
     session["user"] = user
-    redirect '/'
+    redirect '/profile'
   rescue CredentialError => e
     logger.warn "Invalid Credentials entered"
     flash[:error] = "Login error: #{e}"
@@ -24,5 +24,5 @@ end
 post "/logout" do
   logger.info "Logging out a user"
   session.clear
-  redirect "/"
+  redirect "/home"
 end

@@ -1,3 +1,4 @@
+# A request to match 2 users, can be promoted to a MatchedUser
 class MatchingRequest < Sequel::Model(:matching_requests)
   many_to_one :mentor # Many matching requests can be for one mentor
   many_to_one :mentee # Many matching requests can be from one mentee

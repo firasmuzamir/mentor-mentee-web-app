@@ -1,6 +1,7 @@
+# Helpers relating to user authentication
 module Auth
   def check_login
-    redirect "/" if session["user"].nil?
+    redirect "/home" if session["user"].nil?
   end
 
   def hash_password(password)

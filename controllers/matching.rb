@@ -1,11 +1,12 @@
 get "/matching" do
+  check_login
   @user_using = session["user"]
 
-  if @user_using.is_mentee?
+  if @user_using.mentee?
 
     @mentee = Mentee.from_user(@user_using)
 
-    mentor = @mentee.get_mentor
+    mentor = @mentee.mentor
 
     if mentor.nil?
       if @mentee.on_wl?
@@ -14,12 +15,12 @@ get "/matching" do
       else
         session[:user_index] = session[:user_index].to_i
 
-        @users_to_display = User.mentors
+        @users_to_display = User.all_mentors
         @current_mentor_user = @users_to_display[session[:user_index]]
         @current_mentor = Mentor.from_user(@current_mentor_user)
 
         @can_increment = session[:user_index] < @users_to_display.count - 1
-        @can_decrement = session[:user_index] > 0
+        @can_decrement = session[:user_index].positive?
 
         if MatchingRequest.request_exists(session[:user].id, @current_mentor.id)
           @request_button_text = "Requested"
@@ -42,7 +43,7 @@ get "/matching" do
       erb :'matching_page/my_mentor'
     end
 
-  elsif @user_using.is_mentor?
+  elsif @user_using.mentor?
     # if this user has the maximum mentees,
     # get their first associated mentee then load that one
     # by redirecting to load_mentees
@@ -71,7 +72,7 @@ get "/matching" do
     @users_to_display = if @waiting_list
                           Mentee.waiting_list
                         else
-                          @mentor.get_requested
+                          @mentor.requested
                         end
 
     # Ensuring that preserved index is in bounds for the array
@@ -79,7 +80,7 @@ get "/matching" do
     session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
 
     @can_increment = session[:user_index] < @users_to_display.count - 1
-    @can_decrement = session[:user_index] > 0
+    @can_decrement = session[:user_index].positive?
 
     # Adjoint Mentee-User so that the view can display bio
     @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
@@ -96,6 +97,7 @@ get "/matching" do
 end
 
 get "/matching/my_mentees" do
+  check_login
   num_param = params.fetch("number", nil)
 
   if num_param.nil?
@@ -107,14 +109,14 @@ get "/matching/my_mentees" do
   current_mentor = Mentor.from_user(session[:user])
 
   # Gets the current mentors list of mentees, as Mentee adjoined Users
-  @users_to_display = current_mentor.get_mentees.map { |mentee| User.from_mentee(mentee) }
+  @users_to_display = current_mentor.mentees.map { |mentee| User.from_mentee(mentee) }
 
   session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
 
   @current_mentee = @users_to_display[session[:user_index]]
 
   @can_increment = session[:user_index] < @users_to_display.count - 1
-  @can_decrement = session[:user_index] > 0
+  @can_decrement = session[:user_index].positive?
 
   @title = "Mentees"
   erb :'matching_page/current_mentees'
@@ -122,23 +124,39 @@ end
 
 # Post routes used so users cannot increment past the size of array and cause an out of bounds error
 post "/matching/prev" do
-  prev_index = session[:user_index] - 1
+  prev_index = if session[:user_index]
+                 session[:user_index] - 1
+               else
+                 0
+               end
   redirect "/matching?number=#{prev_index}"
 end
 
 post "/matching/next" do
-  next_index = session[:user_index] + 1
+  next_index = if session[:user_index]
+                 session[:user_index] + 1
+               else
+                 0
+               end
   redirect "/matching?number=#{next_index}"
 end
 
 # Distinguished from the others, as this is for the my_mentees page
 post "/matching/prev_mentee" do
-  prev_index = session[:user_index] - 1
+  prev_index = if session[:user_index]
+                 session[:user_index] - 1
+               else
+                 0
+               end
   redirect "/matching/my_mentees?number=#{prev_index}"
 end
 
 post "/matching/next_mentee" do
-  next_index = session[:user_index] + 1
+  next_index = if session[:user_index]
+                 session[:user_index] + 1
+               else
+                 0
+               end
   redirect "/matching/my_mentees?number=#{next_index}"
 end
 

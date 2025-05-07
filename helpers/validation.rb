@@ -5,6 +5,7 @@ class BioError < StandardError; end
 class NotFoundError < StandardError; end
 class DuplicateError < StandardError; end
 
+# Helpers relating to data validation and sanitisation
 module Validation
   def str_email_address?(str)
     return false if str.nil?

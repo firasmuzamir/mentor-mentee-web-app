@@ -3,29 +3,29 @@ require "rspec"
 RSpec.describe User do
   describe 'age' do
     it "returns the correct age in years" do
-      expect(User.mock.age).to eq(25)
+      expect(described_class.mock.age).to eq(25)
     end
   end
 
   describe 'mentee?' do
     it "is a mentee" do
-      expect(User.mock.is_mentee?).to be true
-      expect(User.mock.is_mentor?).to be false
+      expect(described_class.mock.mentee?).to be true
+      expect(described_class.mock.mentor?).to be false
     end
   end
 
   describe 'authenticate' do
     context 'when correct credentials are provided' do
       it 'returns an authorised user' do
-        expect(User.authenticate("mentee@test.com", "mentee1")).to eq(User.with_pk!(1))
+        expect(described_class.authenticate("mentee@test.com", "mentee1")).to eq(described_class.with_pk!(1))
       end
     end
 
     context 'when an incorrect password is provided' do
       it 'raises an exception' do
         expect do
-          User.authenticate("mentee@test.com",
-                            "Incorrect")
+          described_class.authenticate("mentee@test.com",
+                                       "Incorrect")
         end.to raise_error(CredentialError, 'Incorrect Password, Inauthenticated')
       end
     end
@@ -33,9 +33,77 @@ RSpec.describe User do
     context 'when an email is provided that is not found' do
       it 'raises an exception' do
         expect do
-          User.authenticate("nonexistent@sheffield.ac.uk",
-                            "Irrelevant")
+          described_class.authenticate("nonexistent@sheffield.ac.uk",
+                                       "Irrelevant")
         end.to raise_error(CredentialError, 'Incorrect Email, User not found')
+      end
+    end
+  end
+
+  describe 'email_exists?' do
+    context 'when the email exists' do
+      it 'returns true' do
+        expect(described_class.email_exists?("mentee@test.com")).to be true
+      end
+    end
+
+    context 'when the email does not exist' do
+      it 'returns false' do
+        expect(described_class.email_exists?("nonexistent@sheffield.ac.uk")).to be false
+      end
+    end
+  end
+
+  describe 'Calling query helpers' do
+    context 'when mentees are required' do
+      it 'returns the mentees' do
+        expected = [
+          described_class.with_pk!(1),
+          described_class.with_pk!(2),
+          described_class.with_pk!(3),
+          described_class.with_pk!(4),
+          described_class.with_pk!(5),
+          described_class.with_pk!(6)
+        ]
+
+        expect(described_class.all_mentees).to eq(expected)
+      end
+    end
+
+    context 'when mentors are required' do
+      it 'returns the mentors' do
+        expected = [described_class.with_pk!(7), described_class.with_pk!(8)]
+        expect(described_class.all_mentors).to eq(expected)
+      end
+    end
+
+    context 'when admins are required' do
+      it 'returns the admins' do
+        expected = [described_class.with_pk!(9)]
+        expect(described_class.admins).to eq(expected)
+      end
+    end
+  end
+
+  describe 'Calling join helpers' do
+    context 'when mentees are required' do
+      it 'returns the adjoined Mentee-User' do
+        mentee = Mentee.with_pk!(1)
+        expected = described_class.with_pk!(1)
+        expected[:goals] = "My Goals are to improve at networking"
+
+        expect(described_class.from_mentee(mentee)).to eq(expected)
+      end
+    end
+
+    context 'when mentors are required' do
+      it 'returns the adjoined Mentor-User' do
+        mentor = Mentor.with_pk!(7)
+        expected = described_class.with_pk!(7)
+        expected[:expertise] = "Expert in Networks."
+        expected[:exp_start_date] = "01-01-2025"
+
+        expect(described_class.from_mentor(mentor)).to eq(expected)
       end
     end
   end

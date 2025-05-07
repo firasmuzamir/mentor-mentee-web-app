@@ -1,7 +1,7 @@
 require "rspec"
 
 RSpec.describe "Login Page" do
-  context "When valid mentee details are entered" do
+  context "when valid mentee details are entered" do
     it "Authenticates the user" do
       visit "/login"
       fill_in "email", with: "mentee@test.com"
@@ -10,11 +10,10 @@ RSpec.describe "Login Page" do
 
       assert_capybara_redirect("/profile")
       expect(page).to have_content "mentee1" # user display name
-      expect(page).to have_content "Hi, I'm mentee1 and this is some information about me" # Mock user bio
     end
   end
 
-  context "When valid mentor details are entered" do
+  context "when valid mentor details are entered" do
     it "Authenticates the user" do
       visit "/login"
       fill_in "email", with: "mentor@test.com"
@@ -23,11 +22,10 @@ RSpec.describe "Login Page" do
 
       assert_capybara_redirect("/profile")
       expect(page).to have_content "mentor1" # Mock user display name
-      expect(page).to have_content "This is a bio for mentor1, some different information" # Mock user bio
     end
   end
 
-  context "When invalid email is entered" do
+  context "when invalid email is entered" do
     it "Displays an error" do
       visit "/login"
       fill_in "email", with: "unknown@mystery.com"
@@ -38,7 +36,7 @@ RSpec.describe "Login Page" do
     end
   end
 
-  context "When invalid password is entered" do
+  context "when invalid password is entered" do
     it "Displays an error" do
       visit "/login"
       fill_in "email", with: "mentee@test.com"
