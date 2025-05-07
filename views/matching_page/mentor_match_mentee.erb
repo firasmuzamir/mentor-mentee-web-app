@@ -29,8 +29,10 @@
           <% end %>
         </div>
       </div>
-
-
+      
+      <% if @current_mentee.nil? then %>
+        <% # Should we display a message here or not? # %>
+      <% else %>
       <div id="matching-user-display" class="container glass-panel">
         <div id="matching-preview">
           <div>
@@ -42,7 +44,7 @@
               <br>
               Background: <%= @current_mentee.bio %>
               <br>
-              <%# Using hash syntax, since it is a joined non-associated field %>
+              <%# Using hash syntax, since it is a joined non-associated field #%>
               Goals: <%= @current_mentee[:goals] %>
             </p>
           </div>
@@ -56,8 +58,12 @@
           </form>
 
           <div>
-            <button>Accept</button>
-            <button>Reject</button>
+            <form action="/matching/accept?mentee_id=<%= @current_mentee.id %>" method="POST">
+              <button type="submit">Accept</button>
+            </form>
+            <form action="/matching/reject?mentee_id=<%= @current_mentee.id %>" method="POST">
+              <button>Reject</button>
+            </form>
             <button>Report</button>
           </div>
 
@@ -68,6 +74,7 @@
 
         <br>
       </div>
+      <% end %>
     </div>
 
     <%= erb :"matching_page/mentor_navbar" %>

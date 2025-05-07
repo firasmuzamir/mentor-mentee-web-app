@@ -13,9 +13,28 @@ get "/matching" do
         @title = "Waiting"
         erb :'matching_page/on_wl'
       else
+        num_param = params.fetch("number", nil)
+
+        if num_param.nil?
+          session[:user_index] = 0 if session[:user_index].nil?
+        else
+          session[:user_index] = num_param.to_i
+        end
+
         session[:user_index] = session[:user_index].to_i
 
+<<<<<<< HEAD
         @users_to_display = User.all_mentors
+=======
+        @users_to_display = User.mentors
+
+        if @users_to_display.empty?
+          @current_mentor = nil
+          @title = "Matching"
+          return erb :'matching_page/mentee_match_mentor' # Used return to end the method here
+        end
+
+>>>>>>> daf793d (feat: Matching page request, accept and reject buttons working, fixed a bug which prevented mentees from being able to scroll the different mentors, fixed another bug which meant the program crashed if no users where in the list to be displayed)
         @current_mentor_user = @users_to_display[session[:user_index]]
         @current_mentor = Mentor.from_user(@current_mentor_user)
 
@@ -77,6 +96,13 @@ get "/matching" do
                         else
                           @mentor.requested
                         end
+
+
+    if @users_to_display.empty?
+      @current_mentee = nil
+      @title = "Matching"
+      return erb :'matching_page/mentor_match_mentee' # Used return to end the method here
+    end
 
     # Ensuring that preserved index is in bounds for the array
     # If you had 3 requests, and 2 on the waiting list, this would be out of range once you switch
@@ -165,6 +191,16 @@ end
 
 post "/matching/request" do
   MatchingRequest.create_match_request(session[:user].id, params[:mentor_id])
+  redirect back
+end
+
+post "/matching/accept" do
+  MatchedUser.create_match(params[:mentee_id], session[:user].id)
+  redirect back
+end
+
+post "/matching/reject" do
+  MatchingRequest.where(mentee_id: params[:mentee_id]).delete
   redirect back
 end
 

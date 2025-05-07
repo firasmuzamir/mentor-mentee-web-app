@@ -17,6 +17,9 @@
         </div>
       </div>
 
+      <% if @current_mentee.nil? %>
+        <% # Should we display a message here or not? # %>
+      <% else %>
       <div id="matching-user-display" class="glass-panel">
           <div id="matching-preview">
             <div>
@@ -54,8 +57,9 @@
             </form>
           </div>
       </div>
+      <% end %>
     </div>
-
+    
     <%= erb :"matching_page/mentor_navbar" %>
 
   </main>
