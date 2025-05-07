@@ -503,6 +503,24 @@ footer {
 	}
 }
 
+.matching-popover {
+  /* Position the popover at the centre of the screen */
+  position: fixed;
+  top: 25%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+
+  textarea {
+    resize: none;
+  }  
+}
+
+/* Add a backdrop to the popover, so it is more clear */
+.matching-popover::backdrop {
+  background: black;
+  opacity: 0.4;
+}
+
 /* =============== Profile page =============== */
 .profile-container {
   display: flex;

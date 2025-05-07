@@ -36,8 +36,18 @@
       </div>
     </div>
 
+    <button popovertarget="report-popover">Report</button>
     <br>
   </main>
+
+  <dialog id="report-popover" class="matching-popover" popover>
+    <h1>Please enter a reason for reporting:</h1>
+    <p>Do not enter any personal details!</p>
+    <form action="/matching/report?id=<%= @mentor.id %>" method="POST">
+      <textarea placeholder="Click to add text..." name="report_reason"></textarea>
+      <button type="submit">Submit report</button>
+    </form>
+  </dialog>
 
   <%= erb :"common/footer" %>
 </body>

@@ -192,7 +192,9 @@ post "/matching/next_mentee" do
 end
 
 post "/matching/request" do
-  MatchingRequest.create_match_request(session[:user].id, params[:mentor_id])
+  message = params["application_message"]
+
+  MatchingRequest.create_match_request(session[:user].id, params[:mentor_id], message)
   redirect back
 end
 
@@ -207,6 +209,13 @@ end
 
 post "/matching/reject" do
   MatchingRequest.where(mentee_id: params[:mentee_id]).delete
+  redirect back
+end
+
+post "/matching/report" do
+  message = params["report_reason"]
+
+  ReportedUser.create_report(params[:id], message)
   redirect back
 end
 

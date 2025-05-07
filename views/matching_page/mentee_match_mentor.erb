@@ -48,12 +48,10 @@
             </form>
 
             <div>
-              <form action="/matching/request?mentor_id=<%= @current_mentor.id %>" method="POST">
-                <button type="submit" <%= @request_button_modifiers %>>
-                  <%= @request_button_text %> 
-                </button>
-              </form>
-              <button>Report</button>
+              <button popovertarget="request-popover" <%= @request_button_modifiers %>>
+                <%= @request_button_text %> 
+              </button>
+              <button popovertarget="report-popover">Report</button>
             </div>
             
             <form action="/matching/next" method="POST">
@@ -70,6 +68,26 @@
 
 
   </main>
+
+  <% if !@current_mentor.nil? then %>
+  <dialog id="report-popover" class="matching-popover" popover>
+    <h1>Please enter a reason for reporting:</h1>
+    <p>Do not enter any personal details!</p>
+    <form action="/matching/report?id=<%= @current_mentor.id %>" method="POST">
+      <textarea placeholder="Click to add text..." name="report_reason"></textarea>
+      <button type="submit">Submit report</button>
+    </form>
+  </dialog>
+
+  <dialog id="request-popover" class="matching-popover" popover>
+    <h1>Please enter a application message:</h1>
+    <p>Do not enter any personal details!</p>
+    <form action="/matching/request?mentor_id=<%= @current_mentor.id %>" method="POST">
+      <textarea placeholder="Click to add text..." name="application_message"></textarea>
+      <button type="submit">Submit request</button>
+    </form>
+  </dialog>
+  <% end %>
 
   <%= erb :"common/footer" %>
 </body>
