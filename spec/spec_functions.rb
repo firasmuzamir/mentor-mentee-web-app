@@ -56,6 +56,8 @@ def clear_db
   MatchedUser.dataset.delete
   MatchingRequest.dataset.delete
   WaitingUser.dataset.delete
+  Notification.dataset.delete
+  NotificationType.dataset.delete
 
   # Sequel::Model.descendants.each(&:delete_all)
 end
