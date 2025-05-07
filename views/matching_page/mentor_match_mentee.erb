@@ -18,18 +18,18 @@
         <div id="display-buttons-container">
           <% if @waiting_list %>
             <form action="/matching/view_requests" method="POST">
-              <button type="submit">Requests</button>
+              <button type="submit" id="request-button">Requests</button>
             </form>
-            <button class="embossed-button">Waiting</button>
+            <button class="embossed-button" id="waiting-button">Waiting</button>
           <% else %>
-            <button class="embossed-button">Requests</button>
+            <button class="embossed-button" id="request-button">Requests</button>
             <form action="/matching/view_waiting" method="POST">
-              <button type="submit">Waiting</button>
+              <button type="submit" id="waiting-button">Waiting</button>
             </form>
           <% end %>
         </div>
       </div>
-      
+
 
       <div id="matching-user-display" class="container glass-panel">
         <div id="matching-preview">
@@ -58,7 +58,7 @@
             <button>Reject</button>
             <button>Report</button>
           </div>
-          
+
           <form action="/matching/next" method="POST">
             <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
           </form>
