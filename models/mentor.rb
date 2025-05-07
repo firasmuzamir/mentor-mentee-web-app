@@ -17,7 +17,7 @@ class Mentor < Sequel::Model(:mentors)
   end
 
   def max_mentees_reached?
-    mentee_count = get_mentees.size
+    mentee_count = mentees.size
 
     mentee_count == max_mentees
   end

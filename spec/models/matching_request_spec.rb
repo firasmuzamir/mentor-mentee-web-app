@@ -6,7 +6,7 @@ RSpec.describe MatchingRequest do
       it 'creates a new match request between the 2 users' do
         expect(described_class.request_exists(3, 7)).to be false
         assert_record_created(described_class) do
-          described_class.create_match_request(3, 7)
+          described_class.create_match_request(3, 7, "Please match with me :)")
         end
         expect(described_class.request_exists(3, 7)).to be true
       end
@@ -15,7 +15,7 @@ RSpec.describe MatchingRequest do
     context 'when invalid mentee and mentor IDs are provided' do
       it 'raises an exception' do
         expect do
-          described_class.create_match_request(7, 4)
+          described_class.create_match_request(7, 4, "Please match with me :)")
         end.to raise_error(Sequel::ForeignKeyConstraintViolation)
         expect(described_class.request_exists(7, 4)).to be false
       end
@@ -24,7 +24,7 @@ RSpec.describe MatchingRequest do
     context 'when a duplicate request is created' do
       it 'raises an exception' do
         expect do
-          described_class.create_match_request(5, 8)
+          described_class.create_match_request(5, 8, "Please match with me :)")
         end.to raise_error(Sequel::UniqueConstraintViolation)
         expect(described_class.request_exists(5, 8)).to be true
       end
@@ -33,7 +33,7 @@ RSpec.describe MatchingRequest do
     context 'when a request is created and a match already exists for these IDs' do
       it 'raises an exception' do
         expect do
-          described_class.create_match_request(1, 7)
+          described_class.create_match_request(1, 7, "Please match with me :)")
         end.to raise_error(DuplicateError,
                            "A confirmed match already exists for the mentee with id: 1, and mentor with id: 7")
       end

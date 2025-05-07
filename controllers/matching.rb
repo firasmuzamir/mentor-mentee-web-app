@@ -97,7 +97,6 @@ get "/matching" do
                           @mentor.requested
                         end
 
-
     if @users_to_display.empty?
       @current_mentee = nil
       @title = "Matching"
@@ -144,7 +143,7 @@ get "/matching/my_mentees" do
   session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
 
   @current_mentee = @users_to_display[session[:user_index]]
-  @flags = Flag.user_flags(@current_mentee.id) if !@current_mentee.nil?
+  @flags = Flag.user_flags(@current_mentee.id) unless @current_mentee.nil?
 
   @can_increment = session[:user_index] < @users_to_display.count - 1
   @can_decrement = session[:user_index].positive?

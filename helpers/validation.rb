@@ -84,7 +84,7 @@ module Validation
     raise MaxMenteeError, "no max amount of mentees has been set by the admins / exists in the database" if setting.nil?
 
     max_can_have = setting.value.to_i
-    mentees_count = mentor.get_mentees.size
+    mentees_count = mentor.mentees.size
 
     raise MaxMenteeError, "not a valid number" unless str_digits?(max_mentees)
 
