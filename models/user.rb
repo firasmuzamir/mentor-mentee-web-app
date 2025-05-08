@@ -107,4 +107,10 @@ class User < Sequel::Model
   def self.from_mentor(mentor)
     User.join(:mentors, id: mentor.id).with_pk(mentor.id)
   end
+
+  def password_same?(new_password)
+    return true if hash_password(new_password) == password
+
+    false
+  end
 end

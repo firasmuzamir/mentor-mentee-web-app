@@ -3,7 +3,7 @@
     <main class="container glass-panel">
       <h1 class="pageheader">Admin Login</h1>
 
-      <% erb :error %>
+      <%= erb :error %>
 
       <form method="post" action="/adminlogin" id="login-box" class="container">
         <p>Email: <br/><input type="text" name="email" value="<%= h @email %>"/></p>

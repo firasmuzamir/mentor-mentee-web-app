@@ -62,29 +62,28 @@ post '/admincreation' do
 
     # Remove the request
     admin_email_request.delete
+    @error = "Admin account successfully created"
+    flash[:error] = @error
+    logger.warn @error
 
-    redirect '/adminlogin'
-
+    redirect '/admincreation'
   else
-    @error = if password_entered != confirm_password
-               "Passwords do not match."
-             elsif !admin_email_request
-               "Email is not on the approved admin request list."
-             else
-               "Unknown error."
-             end
-
-    @admin_email_requests = AdminEmailRequest.all
-
-    redirect '/adminlogin'
-  else
-    @error = if password_entered != confirm_password
-               "Passwords do not match."
-             elsif !admin_email_request
-               "Email is not on the approved admin request list."
-             else
-               "Unknown error."
-             end
+    if password_entered != confirm_password              
+      @error = "Passwords do not match."
+      flash[:error] = @error
+      logger.warn @error
+      redirect '/admincreation'
+    elsif !admin_email_request               
+      @error = "Email is not on the admin request list."
+      flash[:error] = @error
+      logger.warn @error
+      redirect '/admincreation'
+    else              
+      @error = "Unknown error."
+      flash[:error] = @error
+      logger.warn @error
+      redirect '/admincreation'
+    end
 
     @admin_email_requests = AdminEmailRequest.all
     return erb :admincreation
@@ -134,7 +133,7 @@ post "/adminchangepassword" do
   if new_password == confirm_new_password
     begin
       # Find the admin using session
-      admin = Admin.where(id: session["admin"].id).first
+      admin = User.where(id: session["admin"].id).first
 
       # Ensure new password is different
       if admin.password_same?(new_password)
@@ -155,7 +154,7 @@ post "/adminchangepassword" do
       end
 
       # Update the password
-      admin.password = new_password
+      admin.password = hash_password(new_password)
 
       # Save the changes
       admin.save_changes
