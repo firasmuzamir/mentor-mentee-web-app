@@ -23,7 +23,7 @@ get "/matching" do
 
         session[:user_index] = session[:user_index].to_i
 
-        @users_to_display = User.mentors
+        @users_to_display = User.all_mentors
 
         if @users_to_display.empty?
           @current_mentor = nil
