@@ -61,4 +61,18 @@ RSpec.describe MatchingRequest do
       end
     end
   end
+
+  describe "request existance" do
+    context 'when the request exists' do
+      it 'returns true' do
+        expect(described_class.request_exists(5, 8)).to be true
+      end
+    end
+
+    context 'when the request does not exist' do
+      it 'returns false' do
+        expect(described_class.request_exists(1, 8)).to be false
+      end
+    end
+  end
 end

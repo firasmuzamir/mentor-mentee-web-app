@@ -70,14 +70,14 @@
   </main>
 
   <% if !@current_mentee.nil? then %>
-  <div id="report-popover" class="matching-popover" popover>
+  <dialog id="report-popover" class="matching-popover" popover>
     <h1>Please enter a reason for reporting:</h1>
     <p>Do not enter any personal details!</p>
     <form action="/matching/report?id=<%= @current_mentee.id %>" method="POST">
       <textarea placeholder="Click to add text..." name="report_reason"></textarea>
       <button type="submit">Submit report</button>
     </form>
-  </div>
+  </dialog>
   <% end %>
 
   <%= erb :"common/footer" %>

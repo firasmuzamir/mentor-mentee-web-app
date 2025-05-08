@@ -63,15 +63,10 @@ get "/matching" do
     end
 
   elsif @user_using.mentor?
-    # if this user has the maximum mentees,
-    # get their first associated mentee then load that one
-    # by redirecting to load_mentees
-    # else
-
     @mentor = Mentor.from_user(@user_using)
 
     # Check this mentor doesn't already have the maximum amount of mentees
-    redirect "/matching/my_mentees" if @mentor.max_mentees_reached?
+    redirect "/matching/my_mentees?at_max=true" if @mentor.max_mentees_reached?
 
     num_param = params.fetch("number", nil)
 
@@ -141,6 +136,8 @@ get "/matching/my_mentees" do
   @users_to_display = current_mentor.mentees.map { |mentee| User.from_mentee(mentee) }
 
   session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
+
+  @max_mentees_reached = params.fetch("at_max", nil) == "true"
 
   @current_mentee = @users_to_display[session[:user_index]]
   @flags = Flag.user_flags(@current_mentee.id) unless @current_mentee.nil?
