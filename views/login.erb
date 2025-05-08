@@ -7,7 +7,7 @@
     <%= erb :error %>
 
     <form method="post" action="/login" id="login-box" class="container">
-      <p>Email: <br><input type="text" name="email" value="<%= h @email %>"></p>
+      <p>Email: <br><input type="text" name="email" value="<%=h @email %>"></p>
 
       <p>Password: <br><input type="password" name="password"></p>
 

@@ -11,7 +11,7 @@
         <div id="matching-list" class="glass-panel">
           <% @users_to_display.each_with_index do |user, index| %>
             <div class="list-item" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
-              <a href="/matching/my_mentees?number=<%= index %>"><%= user.display_name %></a>
+              <a href="/matching/my_mentees?number=<%= index %>"><%=h user.display_name %></a>
             </div>
           <% end %>
         </div>
@@ -26,21 +26,21 @@
               <div class="flex-container">
                 <figure>
                   <img src="/images/blank_pfp.png">
-                  <figcaption><%= @current_mentee.display_name %></figcaption>
+                  <figcaption><%=h @current_mentee.display_name %></figcaption>
                 </figure>
                 <% @flags.each do |flag| %>
-                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%=h flag.reason %>&quot;">
                 <% end %>
               </div>
               <p>
-                Age: <%= @current_mentee.age %>
+                Age: <%=h @current_mentee.age %>
                 <br>
-                Email: <%= @current_mentee.email %>
+                Email: <%=h @current_mentee.email %>
                 <br>
-                Bio: <%=@current_mentee.bio%>
+                Bio: <%=h @current_mentee.bio%>
                 <br>
                 <%# Using hash syntax, since it is a joined non-associated field %>
-                Goals: <%=@current_mentee[:goals]%>
+                Goals: <%=h @current_mentee[:goals]%>
               </p>
             </div>
           </div>
@@ -56,7 +56,7 @@
               <button popovertarget="withdraw-popover">Withdraw</button>
               <button popovertarget="report-popover">Report</button>
             </div>
-            
+
             <form action="/matching/next_mentee" method="POST">
               <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
             </form>
@@ -64,7 +64,7 @@
       </div>
       <% end %>
     </div>
-    
+
     <%= erb :"matching_page/mentor_navbar" %>
 
   </main>

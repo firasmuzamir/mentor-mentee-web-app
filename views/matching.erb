@@ -5,7 +5,7 @@
 
   <main>
     <h1 class="pageheader">Matching</h1>
-    
+
     <div id="matching-preview">
       <form action="/matching-prev?id=<%= @id %>" method="GET">
         <button type="submit" id="leftScrollButton"></button>
@@ -21,12 +21,12 @@
     <div class="container">
       <button id="matchButton"><%= @user_displaying.mentee? ? "Match" : "Accept" %></button>
     </div>
-    
+
     <br>
-    <h1>About <%= @user_displaying.display_name %></h1>
-    <p><strong>Email:</strong> <%= @user_displaying.email %></p>
+    <h1>About <%=h @user_displaying.display_name %></h1>
+    <p><strong>Email:</strong> <%=h @user_displaying.email %></p>
     <p><strong>Age:</strong> To add<% # = @user_displaying.age %></p>
-    <p><strong>Bio:</strong> <%= @user_displaying.bio %></p>
+    <p><strong>Bio:</strong> <%=h @user_displaying.bio %></p>
 
     <br>
   </main>

@@ -10,8 +10,8 @@
     <div class="admin-profile">
       <img src="images/blank_pfp.png" alt="Admin Profile Picture" class="admin-avatar">
       <div class="admin-details">
-        <p>Name: <%= @user.display_name %></p>
-        <p>Email: <%= @user.email %></p>
+        <p>Name: <%=h @user.display_name %></p>
+        <p>Email: <%=h @user.email %></p>
       </div>
     </div>
 
@@ -36,15 +36,15 @@
     <div class="stats-container">
       <div class="stat-card">
         <h3>Total Users</h3>
-        <p class="stat-number"><%= @total_users %></p>
+        <p class="stat-number"><%=h @total_users %></p>
       </div>
       <div class="stat-card">
         <h3>Total Mentors</h3>
-        <p class="stat-number"><%= @total_mentors %></p>
+        <p class="stat-number"><%=h @total_mentors %></p>
       </div>
       <div class="stat-card">
         <h3>Total Mentees</h3>
-        <p class="stat-number"><%= @total_mentees %></p>
+        <p class="stat-number"><%=h @total_mentees %></p>
       </div>
     </div>
 
@@ -52,7 +52,7 @@
     <div class="limit-setting">
       <h3>Maximum Mentees Per Mentor</h3>
       <form action="/update-mentee-limit" method="post">
-        <input type="number" name="mentee_limit" value="<%= @current_mentee_limit %>" min="1">
+        <input type="number" name="mentee_limit" value="<%=h @current_mentee_limit %>" min="1">
         <button type="submit">Update</button>
       </form>
     </div>
@@ -75,11 +75,11 @@
             <tbody>
               <% @student_reports.each do |report| %>
                 <tr>
-                  <td><%= report.student_name %></td>
-                  <td><%= report.issue %></td>
+                  <td><%=h report.student_name %></td>
+                  <td><%=h report.issue %></td>
                   <td><%= report.date %></td>
-                  <td><%= report.status %></td>
-                  <td><a href="/report/<%= report.id %>">View</a></td>
+                  <td><%=h report.status %></td>
+                  <td><a href="/report/<%=h report.id %>">View</a></td>
                 </tr>
               <% end %>
             </tbody>
@@ -89,6 +89,6 @@
         <% end %>
       </div>
     </div>
-  </div> 
+  </div>
 </body>
 </html>
