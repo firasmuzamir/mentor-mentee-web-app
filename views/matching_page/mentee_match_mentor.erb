@@ -15,10 +15,21 @@
           <% end %>
         </div>
 
+        <% if @current_mentor.nil? %>
+          <% # Should we display a message here or not? # %>
+        <% else %>
         <div style="margin-left: 10px;">
           <div id="matching-preview">
             <div>
-              <h1>User <%= @current_mentor_user.id %></h1>
+              <div class="flex-container">
+                <h1>User <%= @current_mentor_user.id %></h1>
+                <% if !@badge_date.nil? %>
+                  <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%= @badge_date %>">
+                <% end %>
+                <% @flags.each do |flag| %>
+                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+                <% end %>
+              </div>
               <p>
                 Years of study: n
                 <br>
@@ -37,12 +48,10 @@
             </form>
 
             <div>
-              <form action="/matching/request?mentor_id=<%= @current_mentor.id %>" method="POST">
-                <button type="submit" <%= @request_button_modifiers %>>
-                  <%= @request_button_text %> 
-                </button>
-              </form>
-              <button>Report</button>
+              <button popovertarget="request-popover" <%= @request_button_modifiers %>>
+                <%= @request_button_text %> 
+              </button>
+              <button popovertarget="report-popover">Report</button>
             </div>
             
             <form action="/matching/next" method="POST">
@@ -53,11 +62,32 @@
           <br>
 
         </div>
+        <% end %>
       </div>
     </div>
 
 
   </main>
+
+  <% if !@current_mentor.nil? then %>
+  <dialog id="report-popover" class="matching-popover" popover>
+    <h1>Please enter a reason for reporting:</h1>
+    <p>Do not enter any personal details!</p>
+    <form action="/matching/report?id=<%= @current_mentor.id %>" method="POST">
+      <textarea placeholder="Click to add text..." name="report_reason"></textarea>
+      <button type="submit">Submit report</button>
+    </form>
+  </dialog>
+
+  <dialog id="request-popover" class="matching-popover" popover>
+    <h1>Please enter a application message:</h1>
+    <p>Do not enter any personal details!</p>
+    <form action="/matching/request?mentor_id=<%= @current_mentor.id %>" method="POST">
+      <textarea placeholder="Click to add text..." name="application_message"></textarea>
+      <button type="submit">Submit request</button>
+    </form>
+  </dialog>
+  <% end %>
 
   <%= erb :"common/footer" %>
 </body>

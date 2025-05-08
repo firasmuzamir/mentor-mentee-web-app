@@ -3,11 +3,12 @@ class MatchingRequest < Sequel::Model(:matching_requests)
   many_to_one :mentor # Many matching requests can be for one mentor
   many_to_one :mentee # Many matching requests can be from one mentee
 
-  def self.create_match_request(mentee_id, mentor_id)
+  def self.create_match_request(mentee_id, mentor_id, message)
     if MatchedUser.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
       request = MatchingRequest.new
       request.mentee_id = mentee_id
       request.mentor_id = mentor_id
+      request.application_message = message
       request.save_changes
     else
       raise DuplicateError,

@@ -102,6 +102,8 @@ RSpec.describe User do
         expected = described_class.with_pk!(7)
         expected[:expertise] = "Expert in Networks."
         expected[:exp_start_date] = "01-01-2025"
+        expected[:max_mentees] = 3
+        expected[:experienced_mentor_since] = "01-04-2024"
 
         expect(described_class.from_mentor(mentor)).to eq(expected)
       end

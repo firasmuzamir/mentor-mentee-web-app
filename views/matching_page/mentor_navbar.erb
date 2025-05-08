@@ -7,11 +7,20 @@
             <button type="submit" id="my-mentees-button">My Mentees</button>
         </form>
     <% elsif @title == "Mentees" %>
-        <form action="/matching" method="GET">
-            <button type="submit" id="match-new-mentees-button">Match with new mentees</button>
-        </form>
-        <button class="embossed-button" id="my-mentees-button">My Mentees</button>
+        <% if @max_mentees_reached %>
+            <button popovertarget="max-mentee-popover">Match with new mentees</button>
+        <% else %>
+            <form action="/matching" method="GET">
+                <button type="submit">Match with new mentees</button>
+            </form>
+        <% end %>
+        <button class="embossed-button">My Mentees</button>
     <% else %>
         <p>Error</p>
     <% end %>
 </div>
+
+<dialog id="max-mentee-popover" popover>
+    <p><b>You already have the max amount of mentees!</b></p>
+    <button popovertarget="max-mentee-popover" popovertargetaction="hide">Continue</button>
+</dialog>

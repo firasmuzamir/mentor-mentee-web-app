@@ -25,4 +25,14 @@ class Mentee < Sequel::Model(:mentees)
   def on_wl?
     !WaitingUser.where(id: id).empty?
   end
+
+  def application_message_for_mentor(mentor)
+    request = MatchingRequest.where(mentee_id: id, mentor_id: mentor.id).first
+
+    if request.nil?
+      "N/A" # If no application message exists
+    else
+      request.application_message
+    end
+  end
 end

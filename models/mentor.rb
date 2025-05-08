@@ -15,4 +15,10 @@ class Mentor < Sequel::Model(:mentors)
   def requested
     Mentee.where(id: MatchingRequest.where(mentor_id: id).select(:mentee_id)).all
   end
+
+  def max_mentees_reached?
+    mentee_count = mentees.size
+
+    mentee_count == max_mentees
+  end
 end

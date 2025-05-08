@@ -64,4 +64,52 @@ RSpec.describe "Matching" do
       end
     end
   end
+
+  describe 'POST /matching/request' do
+    context 'when a mentee makes a request' do
+      it 'creates a new request' do
+        assert_record_created(MatchingRequest) do
+          post '/matching/request', { mentor_id: 8, application_message: 'please accept me' }, { 'rack.session' => { user: User.with_pk!(6) } }
+        end
+      end
+    end
+  end
+
+  describe 'POST /matching/accept' do
+    context 'when a mentor accepts a request' do
+      it 'creates a new match' do
+        assert_record_created(MatchedUser) do
+          post '/matching/accept', { mentee_id: 6 }, { 'rack.session' => { user: User.with_pk!(7), viewing_waiting: false } }
+        end
+      end
+    end
+
+    context 'when a mentor takes on a waiting mentee' do
+      it 'creates a new match' do
+        assert_record_created(MatchedUser) do
+          post '/matching/accept', { mentee_id: 3 }, { 'rack.session' => { user: User.with_pk!(8), viewing_waiting: true } }
+        end
+      end
+    end
+  end
+
+  describe 'POST /matching/reject' do
+    context 'when a mentor rejects a request' do
+      it 'deletes the request' do
+        assert_record_deleted(MatchingRequest) do
+          post '/matching/reject', { mentee_id: 5 }, { 'rack.session' => { user: User.with_pk!(8), viewing_waiting: false } }
+        end
+      end
+    end
+  end
+
+  describe 'POST /matching/report' do
+    context 'when a user makes a report' do
+      it 'creates a new report' do
+        assert_record_created(ReportedUser) do
+          post '/matching/report', { id: 8, report_reason: 'Told me I was bad at writing tests >:(' }, { 'rack.session' => { user: User.with_pk!(6) } }
+        end
+      end
+    end
+  end
 end

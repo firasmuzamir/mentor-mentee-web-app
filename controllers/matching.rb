@@ -13,11 +13,28 @@ get "/matching" do
         @title = "Waiting"
         erb :'matching_page/on_wl'
       else
+        num_param = params.fetch("number", nil)
+
+        if num_param.nil?
+          session[:user_index] = 0 if session[:user_index].nil?
+        else
+          session[:user_index] = num_param.to_i
+        end
+
         session[:user_index] = session[:user_index].to_i
 
         @users_to_display = User.all_mentors
+
+        if @users_to_display.empty?
+          @current_mentor = nil
+          @title = "Matching"
+          return erb :'matching_page/mentee_match_mentor' # Used return to end the method here
+        end
+
         @current_mentor_user = @users_to_display[session[:user_index]]
         @current_mentor = Mentor.from_user(@current_mentor_user)
+        @flags = Flag.user_flags(@current_mentor.id)
+        @badge_date = @current_mentor.experienced_mentor_since
 
         @can_increment = session[:user_index] < @users_to_display.count - 1
         @can_decrement = session[:user_index].positive?
@@ -38,18 +55,18 @@ get "/matching" do
       end
     else
       @mentor = User.from_mentor(mentor)
+      @flags = Flag.user_flags(@mentor.id)
+      @badge_date = mentor.experienced_mentor_since
 
       @title = "Mentor"
       erb :'matching_page/my_mentor'
     end
 
   elsif @user_using.mentor?
-    # if this user has the maximum mentees,
-    # get their first associated mentee then load that one
-    # by redirecting to load_mentees
-    # else
-
     @mentor = Mentor.from_user(@user_using)
+
+    # Check this mentor doesn't already have the maximum amount of mentees
+    redirect "/matching/my_mentees?at_max=true" if @mentor.max_mentees_reached?
 
     num_param = params.fetch("number", nil)
 
@@ -75,6 +92,12 @@ get "/matching" do
                           @mentor.requested
                         end
 
+    if @users_to_display.empty?
+      @current_mentee = nil
+      @title = "Matching"
+      return erb :'matching_page/mentor_match_mentee' # Used return to end the method here
+    end
+
     # Ensuring that preserved index is in bounds for the array
     # If you had 3 requests, and 2 on the waiting list, this would be out of range once you switch
     session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
@@ -84,6 +107,7 @@ get "/matching" do
 
     # Adjoint Mentee-User so that the view can display bio
     @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
+    @flags = Flag.user_flags(@current_mentee.id)
 
     # check is valid mentee / person?
     # throw error
@@ -113,7 +137,10 @@ get "/matching/my_mentees" do
 
   session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
 
+  @max_mentees_reached = params.fetch("at_max", nil) == "true"
+
   @current_mentee = @users_to_display[session[:user_index]]
+  @flags = Flag.user_flags(@current_mentee.id) unless @current_mentee.nil?
 
   @can_increment = session[:user_index] < @users_to_display.count - 1
   @can_decrement = session[:user_index].positive?
@@ -161,7 +188,30 @@ post "/matching/next_mentee" do
 end
 
 post "/matching/request" do
-  MatchingRequest.create_match_request(session[:user].id, params[:mentor_id])
+  message = params["application_message"]
+
+  MatchingRequest.create_match_request(session[:user].id, params[:mentor_id], message)
+  redirect back
+end
+
+post "/matching/accept" do
+  if session[:viewing_waiting]
+    WaitingUser.take_on(params[:mentee_id], session[:user].id)
+  else
+    MatchingRequest.confirm_request(params[:mentee_id])
+  end
+  redirect back
+end
+
+post "/matching/reject" do
+  MatchingRequest.where(mentee_id: params[:mentee_id]).delete
+  redirect back
+end
+
+post "/matching/report" do
+  message = params["report_reason"]
+
+  ReportedUser.create_report(params[:id], message)
   redirect back
 end
 

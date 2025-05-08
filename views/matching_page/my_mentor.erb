@@ -8,10 +8,18 @@
 
     <div id="matching-preview">
       <div>
-        <figure>
-          <img src="/images/blank_pfp.png">
-          <figcaption><%= @mentor.display_name %></figcaption>
-        </figure>
+        <div class="flex-container">
+          <figure>
+            <img src="/images/blank_pfp.png">
+            <figcaption><%= @mentor.display_name %></figcaption>
+          </figure>
+          <% if !@badge_date.nil? %>
+            <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%= @badge_date %>">
+          <% end %>
+          <% @flags.each do |flag| %>
+            <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+          <% end %>
+        </div>
         <p>
           <b>NEED TO MAKE IMAGE LOAD FROM FILE AND CONSIDER WHAT IF STUFF LIKE EXPERTISE = nil?</b>
           <br>
@@ -28,8 +36,18 @@
       </div>
     </div>
 
+    <button popovertarget="report-popover">Report</button>
     <br>
   </main>
+
+  <dialog id="report-popover" class="matching-popover" popover>
+    <h1>Please enter a reason for reporting:</h1>
+    <p>Do not enter any personal details!</p>
+    <form action="/matching/report?id=<%= @mentor.id %>" method="POST">
+      <textarea placeholder="Click to add text..." name="report_reason"></textarea>
+      <button type="submit">Submit report</button>
+    </form>
+  </dialog>
 
   <%= erb :"common/footer" %>
 </body>

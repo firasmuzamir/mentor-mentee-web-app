@@ -104,4 +104,21 @@ RSpec.describe Validation do
       end
     end
   end
+
+  # describe "#valid_max_mentees?" do
+  #  context "when max_mentees is a valid maximum amount" do
+  #    it "doesn't raise a MaxMenteeError" do
+  #      mock_user = User.mock
+  #      mock_mentor = Mentor.new
+
+  #      expect().not_to raise_error(MaxMenteeError)
+  #    end
+  #  end
+
+  #  context "when max_mentees is an invalid maximum amount" do
+  #    it "raises a MaxMenteeError" do
+  #      expect().to raise_error(MaxMenteeError)
+  #    end
+  #  end
+  # end
 end

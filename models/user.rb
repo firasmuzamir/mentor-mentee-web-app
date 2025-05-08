@@ -11,7 +11,7 @@ class User < Sequel::Model
 
   # Associations
   one_to_one :admin # One user can be one admin
-  one_to_one :mentee # One user can be one mentee
+  one_to_one :mentee, key: :id # One user can be one mentee
   one_to_one :mentor # One user can be one mentor
   one_to_many :flags # One user can be flagged multiple times
   one_to_many :reported_users # One user can be reported multiple times

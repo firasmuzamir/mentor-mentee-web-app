@@ -21,9 +21,11 @@ CREATE TABLE IF NOT EXISTS mentees (
 );
 
 CREATE TABLE IF NOT EXISTS mentors (
-    id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
-    exp_start_date TEXT,
-    expertise TEXT
+  id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  exp_start_date TEXT,
+  expertise TEXT,
+  max_mentees INTEGER,
+  experienced_mentor_since TEXT DEFAULT NULL -- null if not an experienced mentor
 );
 
 CREATE TABLE IF NOT EXISTS admins (
@@ -36,9 +38,10 @@ CREATE TABLE IF NOT EXISTS waiting_users (
 );
 
 CREATE TABLE IF NOT EXISTS matching_requests (
-    mentee_id INTEGER REFERENCES mentees (id) ON DELETE CASCADE,
-    mentor_id INTEGER REFERENCES mentors (id) ON DELETE CASCADE,
-    PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
+  mentee_id INTEGER REFERENCES mentees(id) ON DELETE CASCADE,
+  mentor_id INTEGER REFERENCES mentors(id) ON DELETE CASCADE,
+  application_message TEXT,
+  PRIMARY KEY (mentee_id, mentor_id) -- Allows us to make a composite primary key
 );
 
 CREATE TABLE IF NOT EXISTS matched_users (
@@ -74,4 +77,10 @@ CREATE TABLE IF NOT EXISTS notifications (
     user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
     notification_type INTEGER REFERENCES notification_types (notify_type) ON DELETE CASCADE,
     date TEXT
+);
+
+--A key-value table for settings to do with the application as a whole
+CREATE TABLE IF NOT EXISTS app_settings (
+  key_name TEXT PRIMARY KEY,
+  value_text TEXT
 );
