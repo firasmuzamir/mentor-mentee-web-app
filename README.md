@@ -39,3 +39,16 @@ Tests can be run using `bundle exec rspec` or simply `rspec`. These will also re
 
 To run a development server with hot reloading, the rerun gem can be used. In codio, the sinatra command can be used: `rerun sinatra` otherwise `rerun ruby app.rb`, both in the project root will hot reload changes to the filesystem and restart the server.
 > Note: This will reset the session, so you will need to sign in again once the server restarts.
+
+## Using the app 
+
+In order to create a new mentee or mentor account within the app, the password input must meet a number of criteria:
+* More than 8 characters in total
+* At least 1 uppercase letter
+* At least 1 lowercase letter
+* At least 1 number
+* At least 1 special character from the following:
+  * !@#$%^&*
+
+If the criteria is not met, the account will not be successfully set up.
+It is also necessary here to ensure passwords match and the terms and conditions are agreed to.
