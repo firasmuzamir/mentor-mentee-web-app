@@ -15,20 +15,29 @@ post '/signup' do
       user.password = hash_password(params['password'])
       user.user_type = params["mentor"] ? 0 : 1 # Checkbox in form corresponds with id in user_type table
 
-      user.save_changes
+      if user.valid_password?(params['password'])
+        user.save_changes
 
-      # TODO! make this require admin confirmation
-      if params["mentor"]
-        mentor = Mentor.new
-        mentor.id = user.id
-        mentor.save_changes
+        # TODO! make this require admin confirmation
+        if params["mentor"]
+          mentor = Mentor.new
+          mentor.id = user.id
+          mentor.save_changes
+        else
+          mentee = Mentee.new
+          mentee.id = user.id
+          mentee.save_changes
+        end
+
+        redirect '/login'
       else
-        mentee = Mentee.new
-        mentee.id = user.id
-        mentee.save_changes
-      end
+        @error = "8+ characters, an uppercase, a lowercase letter, a number, and a special character !@#$%^&* needed"
 
-      redirect '/login'
+        @title = "Signup"
+
+        logger.warn @error
+        return erb :sign_up_page
+      end
     else
       @error = "Passwords do not match."
 

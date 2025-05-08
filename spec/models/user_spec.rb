@@ -109,4 +109,42 @@ RSpec.describe User do
       end
     end
   end
+
+  describe 'valid_password?' do
+    context 'when the password is valid' do
+      it 'returns true' do
+        expect(described_class.valid_password?('Abcdef123@')).to be true
+      end
+    end
+
+    context 'when the password does not have a lowercase letter' do
+      it 'returns false' do
+        expect(described_class.valid_password?('ABCDEF123@')).to be false
+      end
+    end
+
+    context 'when the password does not have an uppercase letter' do
+      it 'returns false' do
+        expect(described_class.valid_password?('abcdef123@')).to be false
+      end
+    end
+
+    context 'when the password does not contain a number' do
+      it 'returns false' do
+        expect(described_class.valid_password?('Abcdefgh@')).to be false
+      end
+    end
+
+    context 'when the password is too short' do
+      it 'returns false' do
+        expect(described_class.valid_password?('Ab1@')).to be false
+      end
+    end
+
+    context 'when there is no special character' do
+      it 'returns false' do
+        expect(described_class.valid_password?('Abcdef123')).to be false
+      end
+    end
+  end
 end

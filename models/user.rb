@@ -38,6 +38,16 @@ class User < Sequel::Model
     true # all checks are ok - the email exists
   end
 
+  def self.valid_password?(password)
+    return false if password.length <= 8 # length
+    return false unless password =~ /[a-z]/ # lowercase
+    return false unless password =~ /[A-Z]/ # uppercase
+    return false unless password =~ /[0-9]/ # any number
+    return false unless password =~ /[!@#$%^&*]/ # special character
+
+    true # all requirements are met so password allowed
+  end
+
   # These are hardcoded to pass tests, would need to be a foreign key lookup
   # This makes me wonder if having a user_types table to simply store 2 strings is worth it?
   def mentee?
