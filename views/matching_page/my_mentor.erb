@@ -36,7 +36,13 @@
       </div>
     </div>
 
-    <button popovertarget="report-popover">Report</button>
+    <div id="matching-buttons">
+      <button popovertarget="withdraw-popover" <%= @withdraw_button_modifiers %>>
+        <%= @withdraw_button_text %> 
+      </button>
+      <button popovertarget="report-popover">Report</button>
+    </div>
+    
     <br>
   </main>
 
@@ -46,6 +52,15 @@
     <form action="/matching/report?id=<%= @mentor.id %>" method="POST">
       <textarea placeholder="Click to add text..." name="report_reason"></textarea>
       <button type="submit">Submit report</button>
+    </form>
+  </dialog>
+
+  <dialog id="withdraw-popover" class="matching-popover" popover>
+    <h1>Please enter a reason for withdrawing:</h1>
+    <p>This withdraw will have to be processed by admins.</p>
+    <form action="/matching/withdraw?id=<%= @mentor.id %>" method="POST">
+      <textarea placeholder="Click to add text..." name="withdraw_reason"></textarea>
+      <button type="submit">Submit withdraw request</button>
     </form>
   </dialog>
 

@@ -58,6 +58,14 @@ get "/matching" do
       @flags = Flag.user_flags(@mentor.id)
       @badge_date = mentor.experienced_mentor_since
 
+      if WithdrawRequest.request_exists(session[:user].id, @mentor.id)
+        @withdraw_button_text = "Withdraw Requested"
+        @withdraw_button_modifiers = 'disabled class="disabled-button"'
+      else
+        @withdraw_button_text = "Withdraw"
+        @withdraw_button_modifiers = ''
+      end
+
       @title = "Mentor"
       erb :'matching_page/my_mentor'
     end
@@ -212,6 +220,13 @@ post "/matching/report" do
   message = params["report_reason"]
 
   ReportedUser.create_report(params[:id], message)
+  redirect back
+end
+
+post "/matching/withdraw" do
+  message = params["withdraw_reason"]
+
+  WithdrawRequest.create_withdraw_request(session[:user].id, params[:id], message)
   redirect back
 end
 

@@ -75,6 +75,10 @@ INSERT INTO waiting_users VALUES(5);
 -- mentee6 has requested to match with mentor1
 INSERT INTO matching_requests VALUES(5, 8, "Please accept me I'm desperate");
 INSERT INTO matching_requests VALUES(6, 7, "I'm really passionate about this subject and would love to learn!");
+-- mentee1 wants to withdraw from their match with mentor1
+-- mentor1 wants to withdraw from their match with mentee2
+INSERT INTO withdraw_requests VALUES(1, 7, "I am leaving the uni soon");
+INSERT INTO withdraw_requests VALUES(7, 2, "Bored of this mentee");
 
 -- Notifications for the above actions
 INSERT INTO notifications VALUES(1, 1, 6, '01-01-2025');
@@ -89,6 +93,8 @@ INSERT INTO notifications VALUES(7, 5, 9, '01-01-2025');
 
 INSERT INTO notifications VALUES(8, 8, 5, '01-01-2025');
 INSERT INTO notifications VALUES(9, 7, 5, '01-01-2025');
+
+-- NEED NOTIFICATIONS FOR WITHDRAW REQUESTS
 --Flags
 
 -- mentor 1 is flagged once
