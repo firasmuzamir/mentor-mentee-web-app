@@ -15,7 +15,7 @@ class AdminEmailRequest < Sequel::Model(:admin_email_request)
   end
 
   def remove(email)
-    where(email: email) == email
+    where(email: email)
     email.remove
   end
 end

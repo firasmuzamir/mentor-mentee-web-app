@@ -42,7 +42,7 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "password"
       fill_in "confirm_password", with: "passwordnotthesame"
       click_on "Submit"
-  
+
       assert_capybara_redirect("/admincreation")
       expect(page).to have_content "Passwords do not match."
     end
@@ -62,7 +62,7 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "password"
       fill_in "confirm_password", with: "password"
       click_on "Submit"
-  
+
       assert_capybara_redirect("/admincreation")
       expect(page).to have_content "Email is not on the admin request list."
     end

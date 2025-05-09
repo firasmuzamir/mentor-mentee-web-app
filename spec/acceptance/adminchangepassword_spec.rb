@@ -48,13 +48,12 @@ RSpec.describe "Admin Change Password" do
 
   context "When valid email is entered" do
     it "Sends the request" do
-      it "Sends the request" do
-        visit "/adminlogin"
-        fill_in "email", with: "admin@test.com"
-        fill_in "password", with: "admin1"
-        click_on "Submit"
+      visit "/adminlogin"
+      fill_in "email", with: "admin@test.com"
+      fill_in "password", with: "admin1"
+      click_on "Submit"
   
-        assert_capybara_redirect("/admin_dashboard")
+      assert_capybara_redirect("/admin_dashboard")
         
       visit "/adminchangepassword"
       fill_in "new_password", with: "newpassword"
