@@ -15,7 +15,7 @@ post '/signup' do
       user.password = hash_password(params['password'])
       user.user_type = params["mentor"] ? 0 : 1 # Checkbox in form corresponds with id in user_type table
 
-      if user.valid_password?(params['password'])
+      if User.valid_password?(params['password'])
         user.save_changes
 
         # TODO! make this require admin confirmation
