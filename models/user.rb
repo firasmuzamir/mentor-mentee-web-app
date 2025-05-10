@@ -17,6 +17,8 @@ class User < Sequel::Model
   one_to_many :reported_users # One user can be reported multiple times
 
   # User model
+  # TODO! Other models might benefit from mocking?
+  # TODO! Otherwise, remove this and use real records in tests instead
   def self.mock
     user = User.new
     user.id = 1
@@ -31,6 +33,7 @@ class User < Sequel::Model
     user
   end
 
+  # TODO! Record exists helper
   def self.email_exists?(email)
     return false if email.nil?
     return false if User.where(email: email).empty?

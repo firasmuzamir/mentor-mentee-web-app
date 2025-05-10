@@ -10,8 +10,26 @@ post '/signup' do
     if params['password'] == params['confirm_password']
       # if passwords matches stores the input from user
       user = User.new
-      user.email = params['email']
-      user.display_name = params['username']
+      if str_email_address?(params['email'])
+        user.email = params['email']
+      else
+        @error = "Invalid email entered."
+
+        @title = "Signup"
+
+        logger.warn @error
+        return erb :sign_up_page
+      end
+      begin
+        user.display_name = params['username']
+      rescue NameError
+        @error = "Invalid display name, make sure you don't enter symbols or numbers."
+
+        @title = "Signup"
+
+        logger.warn @error
+        return erb :sign_up_page
+      end
       user.password = hash_password(params['password'])
       user.user_type = params["mentor"] ? 0 : 1 # Checkbox in form corresponds with id in user_type table
 

@@ -2,6 +2,7 @@ get "/matching" do
   check_login
   @user_using = session["user"]
 
+  # TODO! split each distinct page to its own function for readability.
   if @user_using.mentee?
 
     @mentee = Mentee.from_user(@user_using)
@@ -81,6 +82,7 @@ get "/matching" do
 
     num_param = params.fetch("number", nil)
 
+    # TODO! write a function for mapping nil values with defaults, used for this parameter setting elsewhere
     if num_param.nil?
       session[:user_index] = 0 if session[:user_index].nil?
     else
@@ -135,6 +137,7 @@ get "/matching/my_mentees" do
   check_login
   num_param = params.fetch("number", nil)
 
+  # TODO! Another candidate for nil mapping
   if num_param.nil?
     session[:user_index] = 0 if session[:user_index].nil?
   else
@@ -162,6 +165,7 @@ end
 
 # Post routes used so users cannot increment past the size of array and cause an out of bounds error
 post "/matching/prev" do
+  # TODO! Nil mapping
   prev_index = if session[:user_index]
                  session[:user_index] - 1
                else

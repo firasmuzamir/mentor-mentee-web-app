@@ -10,6 +10,7 @@ class MatchedUser < Sequel::Model(:matched_users)
     match.save_changes
   end
 
+  # TODO! Helper method for record existing?
   def self.match_exists(mentee_id, mentor_id)
     !MatchedUser.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
   end

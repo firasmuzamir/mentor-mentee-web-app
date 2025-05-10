@@ -10,6 +10,7 @@ class Admin < Sequel::Model(:admins)
   # Associations:
   one_to_one :user # Each admin is one user
 
+  # This can be refactored to use the User.email_exists? method with some additional modifications
   def self.email_exists?(email)
     return false if email.nil?
     # Selects users with matching email then checks if they are admins
