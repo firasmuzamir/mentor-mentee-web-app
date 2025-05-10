@@ -32,6 +32,7 @@ post '/signup' do
         redirect '/login'
       else
         @error = "8+ characters, an uppercase, a lowercase letter, a number, and a special character !@#$%^&* needed"
+        puts "ERROR OCCURRED #{@error}"
 
         @title = "Signup"
 

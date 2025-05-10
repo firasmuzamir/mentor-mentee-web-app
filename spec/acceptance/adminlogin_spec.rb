@@ -10,7 +10,7 @@ RSpec.describe "Admin Login Page" do
 
       assert_capybara_redirect("/admin_dashboard")
       expect(page).to have_content "admin1" # user display name
-      expect(page).to have_content "Admin bio here." # Mock user bio
+      expect(page).to have_content "admin@test.com" # User email is displayed
     end
   end
 

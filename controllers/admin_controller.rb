@@ -10,21 +10,20 @@ post '/adminrequestaccount' do
   admin_email_request = params['admin_email_request'].strip
 
   if Admin.email_exists2?(admin_email_request)
-    @error = "This email has been used"
+    flash[:error] = "This email has been used"
   elsif AdminEmailRequest.request_exist?(admin_email_request)
-    @error = "This email has already been requested"
+    flash[:error] = "This email has already been requested"
   else
     request = AdminEmailRequest.new
     request.email = admin_email_request
     request.save_changes
     flash[:success] = "Request sent!"
-    @error = "Request sent!"
+    flash[:error] = "Request sent!"
   end
 
-  flash[:error] = @error if @error
   logger.warn @error if @error
 
-  erb :adminrequestaccount
+  redirect "/adminrequestaccount"
 end
 
 # Ensure admin creation only allows admin users
@@ -41,7 +40,6 @@ end
 post '/admincreation' do
   handle_admin_creation(params)
 end
-
 
 # This is a route for admin login  // does not require session: anyone can get the link
 get "/adminlogin" do
@@ -61,8 +59,7 @@ post "/adminlogin" do
   rescue CredentialError => e
     logger.warn "Invalid Credentials entered"
     flash[:error] = "Login error: #{e}"
-    @title = "Admin Login"
-    erb :adminlogin
+    redirect '/adminlogin'
   end
 end
 
@@ -79,12 +76,11 @@ post '/adminchangepassword' do
   handle_admin_password_change(params)
 end
 
-
 get "/admin_dashboard" do
   @admin_name = "Admin User"
   @admin_email = "admin@example.com"
 
-  @user = User.mock
+  @user = User.from_admin(session[:admin])
 
   @total_users = defined?(User) ? User.count : "N/A"
   @total_mentors = defined?(Mentor) ? Mentor.count : "N/A"

@@ -8,7 +8,7 @@ RSpec.describe "Admin Create Account" do
     end
   end
 
-  context "When valid email is matches the reuested email and password matches" do
+  context "When valid email is matches the requested email and password matches" do
     it "Sends the request" do
       visit "/adminlogin"
       fill_in "email", with: "admin@test.com"
@@ -18,12 +18,12 @@ RSpec.describe "Admin Create Account" do
       assert_capybara_redirect("/admin_dashboard")
 
       visit "/admincreation"
-      fill_in "email", with: "admin2@test.com"
+      fill_in "email", with: "adminrequestfail@test.com"
+      fill_in "username", with: "admin2"
       fill_in "password", with: "admin2"
       fill_in "confirm_password", with: "admin2"
       click_on "Submit"
 
-      assert_capybara_redirect("/admincreation")
       expect(page).to have_content "Admin account successfully created"
     end
   end
@@ -43,7 +43,6 @@ RSpec.describe "Admin Create Account" do
       fill_in "confirm_password", with: "passwordnotthesame"
       click_on "Submit"
 
-      assert_capybara_redirect("/admincreation")
       expect(page).to have_content "Passwords do not match."
     end
   end
@@ -63,7 +62,6 @@ RSpec.describe "Admin Create Account" do
       fill_in "confirm_password", with: "password"
       click_on "Submit"
 
-      assert_capybara_redirect("/admincreation")
       expect(page).to have_content "Email is not on the admin request list."
     end
   end

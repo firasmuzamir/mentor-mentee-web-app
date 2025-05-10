@@ -39,8 +39,8 @@ RSpec.describe "Signup Page" do
       visit "/signup"
       fill_in "email", with: "newuser@test.com"
       fill_in "username", with: "new_user123"
-      fill_in "password", with: "Password123"
-      fill_in "confirm_password", with: "DifferentPassword"
+      fill_in "password", with: "Password123!"
+      fill_in "confirm_password", with: "DifferentPassword1!"
       check "terms"
       click_on "Submit"
 

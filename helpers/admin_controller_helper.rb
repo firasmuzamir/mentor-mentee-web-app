@@ -9,7 +9,8 @@ module AdminControllerHelper
     if password_entered == confirm_password && admin_email_request
       user = User.new(email: email_entered, display_name: params['username'], password: hash_password(password_entered))
       user.save_changes
-      admin = Admin.new(id: user.id)
+      admin = Admin.new
+      admin.id = user.id
       admin.save_changes
       admin_email_request.delete
       flash[:error] = "Admin account successfully created"
@@ -35,7 +36,7 @@ module AdminControllerHelper
 
     if new_password != confirm_new_password
       flash[:error] = "Passwords do not match."
-      return erb :adminchangepassword
+      redirect '/adminchangepassword'
     end
 
     admin = User.where(id: session["admin"].id).first
@@ -46,18 +47,17 @@ module AdminControllerHelper
       flash[:error] = "New password must be different from the current password."
     else
       admin.password = hash_password(new_password)
-      if admin.save
-        flash[:error] = "Password updated successfully!"
-      else
-        flash[:error] = "Error updating password."
-      end
+      flash[:error] = if admin.save
+                        "Password updated successfully!"
+                      else
+                        "Error updating password."
+                      end
     end
 
     redirect '/adminchangepassword'
-  rescue => e
+  rescue StandardError => e
     logger.error "Password change error: #{e.message}"
     flash[:error] = "An error occurred. Please try again."
     redirect '/adminchangepassword'
   end
 end
-

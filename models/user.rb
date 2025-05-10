@@ -108,6 +108,10 @@ class User < Sequel::Model
     User.join(:mentors, id: mentor.id).with_pk(mentor.id)
   end
 
+  def self.from_admin(admin)
+    User.join(:admins, id: admin.id).with_pk(admin.id)
+  end
+
   def password_same?(new_password)
     return true if hash_password(new_password) == password
 

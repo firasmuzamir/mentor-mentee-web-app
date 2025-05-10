@@ -34,7 +34,6 @@ get "/matching" do
         # Make sure any mentors who have reached max capacity are removed
         @users_to_display.reject! { |user| Mentor.from_user(user).max_mentees_reached? }
 
-
         @current_mentor_user = @users_to_display[session[:user_index]]
         @current_mentor = Mentor.from_user(@current_mentor_user)
         @flags = Flag.user_flags(@current_mentor.id)

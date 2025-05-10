@@ -3,13 +3,11 @@
     <main class="container glass-panel">
       <h1 class="pageheader">Request admin account</h1>
 
-      <% if @error %>
-        <div class="error"><%= @error %></div>
-      <% end %>
+      <%= erb :error %>
 
       <form method="post" action="/adminrequestaccount">
         <p>Preferred Email: <br/><input type="text" name="admin_email_request" required /></p>
-        <p><input type="submit" value="Request"></p>
+        <p><input type="submit" value="Submit"></p>
       </form>
       
     </main>
