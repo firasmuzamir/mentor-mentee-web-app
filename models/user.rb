@@ -58,6 +58,10 @@ class User < Sequel::Model
     UserType.with_pk!(user_type).type_name == 'Mentor'
   end
 
+  def is_admin?
+    user_type == 2
+  end
+
   # Helper method to query all mentees
   def self.all_mentees
     User.where(user_type: 1).all
@@ -102,5 +106,15 @@ class User < Sequel::Model
 
   def self.from_mentor(mentor)
     User.join(:mentors, id: mentor.id).with_pk(mentor.id)
+  end
+
+  def self.from_admin(admin)
+    User.join(:admins, id: admin.id).with_pk(admin.id)
+  end
+
+  def password_same?(new_password)
+    return true if hash_password(new_password) == password
+
+    false
   end
 end

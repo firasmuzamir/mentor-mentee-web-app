@@ -1,36 +1,47 @@
-# This is a route for rendering the sign-up page
+require_relative '../helpers/admin_controller_helper'
+include AdminControllerHelper
+
+# This is a route for request create account // does not require session: anyone can get the link
+get '/adminrequestaccount' do
+  erb :adminrequestaccount
+end
+
+post '/adminrequestaccount' do
+  admin_email_request = params['admin_email_request'].strip
+
+  if Admin.email_exists2?(admin_email_request)
+    flash[:error] = "This email has been used"
+  elsif AdminEmailRequest.request_exist?(admin_email_request)
+    flash[:error] = "This email has already been requested"
+  else
+    request = AdminEmailRequest.new
+    request.email = admin_email_request
+    request.save_changes
+    flash[:success] = "Request sent!"
+    flash[:error] = "Request sent!"
+  end
+
+  logger.warn @error if @error
+
+  redirect "/adminrequestaccount"
+end
+
+# Ensure admin creation only allows admin users
+before '/admincreation' do
+  redirect '/adminlogin' if session["admin"].nil?
+end
+
 get '/admincreation' do
   @title = "Admin Creation"
+  @admin_email_requests = AdminEmailRequest.all
   erb :admincreation
 end
 
-# This is the post request for handling form submission
 post '/admincreation' do
-  # if passswords does not match produces error message
-  if params['password'] == params['confirm_password']
-
-    user = User.new
-    user.email = params['email']
-    user.display_name = params['username']
-    user.password = hash_password(params['password'])
-    user.save_changes
-
-    # TODO! make this require manual verification before user becomes an admin
-    admin = Admin.new
-    admin.id = user.id
-    admin.save_changes
-
-    redirect '/'
-  else
-    @error = "Passwords do not match."
-
-    @title = "Admin Creation"
-
-    logger.warn @error
-    return erb :admincreation
-  end
+  handle_admin_creation(params)
 end
 
+# This is a route for admin login  // does not require session: anyone can get the link
 get "/adminlogin" do
   erb :adminlogin
 end
@@ -48,65 +59,31 @@ post "/adminlogin" do
   rescue CredentialError => e
     logger.warn "Invalid Credentials entered"
     flash[:error] = "Login error: #{e}"
-    @title = "Admin Login"
-    erb :adminlogin
+    redirect '/adminlogin'
   end
+end
+
+# Admin change password route // requires session
+before '/adminchangepassword' do
+  redirect '/adminlogin' if session["admin"].nil?
 end
 
 get "/adminchangepassword" do
   erb :adminchangepassword
 end
 
-post "/adminchangepassword" do
-  # Fetch parameters
-  new_password = params.fetch("new_password", "")
-  confirm_new_password = params.fetch("confirm_new_password", "")
-
-  # Check if passwords match
-  if new_password == confirm_new_password
-    begin
-      # Find the admin using session
-      admin = Admin.where(id: session["admin"].id).first
-
-      # Ensure admin was found
-      if admin.nil?
-        flash[:error] = "Admin not found."
-        redirect '/adminchangepassword'
-        return
-      end
-
-      # Update the password
-      admin.password = new_password
-
-      # Save the changes
-      admin.save_changes
-      flash[:success] = "Password updated successfully!"
-      redirect '/admin_dashboard'
-    rescue StandardError => e
-      logger.error "Error updating password: #{e.message}"
-      flash[:error] = "An error occurred. Please try again."
-      redirect '/adminchangepassword'
-    end
-  else
-    # If passwords don't match show error
-    @error = "Passwords do not match."
-    logger.warn @error
-    @title = "Admin Change Password"
-    erb :adminchangepassword
-  end
+post '/adminchangepassword' do
+  handle_admin_password_change(params)
 end
 
 get "/admin_dashboard" do
   @admin_name = "Admin User"
   @admin_email = "admin@example.com"
 
-  # @user = User.with_pk(session[:admin].id)
-  @user = User.mock
+  @user = User.from_admin(session[:admin])
 
   @total_users = defined?(User) ? User.count : "N/A"
-
   @total_mentors = defined?(Mentor) ? Mentor.count : "N/A"
-
   @total_mentees = defined?(Mentee) ? Mentee.count : "N/A"
 
   setting = defined?(Setting) ? Setting.find_by(name: "mentee_limit") : nil

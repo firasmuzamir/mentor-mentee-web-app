@@ -1,0 +1,63 @@
+module AdminControllerHelper
+  def handle_admin_creation(params)
+    email_entered = params['email'].strip
+    password_entered = params['password']
+    confirm_password = params['confirm_password']
+
+    admin_email_request = AdminEmailRequest.where(email: email_entered).first
+
+    if password_entered == confirm_password && admin_email_request
+      user = User.new(email: email_entered, display_name: params['username'], password: hash_password(password_entered))
+      user.save_changes
+      admin = Admin.new
+      admin.id = user.id
+      admin.save_changes
+      admin_email_request.delete
+      flash[:error] = "Admin account successfully created"
+      redirect '/admincreation'
+    else
+      error_message =
+        if password_entered != confirm_password
+          "Passwords do not match."
+        elsif !admin_email_request
+          "Email is not on the admin request list."
+        else
+          "Unknown error."
+        end
+
+      flash[:error] = error_message
+      redirect '/admincreation'
+    end
+  end
+
+  def handle_admin_password_change(params)
+    new_password = params.fetch("new_password", "")
+    confirm_new_password = params.fetch("confirm_new_password", "")
+
+    if new_password != confirm_new_password
+      flash[:error] = "Passwords do not match."
+      redirect '/adminchangepassword'
+    end
+
+    admin = User.where(id: session["admin"].id).first
+
+    if admin.nil?
+      flash[:error] = "Admin not found."
+    elsif admin.password_same?(new_password)
+      flash[:error] = "New password must be different from the current password."
+    else
+      admin.password = hash_password(new_password)
+      flash[:error] = if admin.save
+                        "Password updated successfully!"
+                      else
+                        "Error updating password."
+                      end
+    end
+
+    redirect '/adminchangepassword'
+  rescue StandardError => e
+    logger.error "Password change error: #{e.message}"
+    flash[:error] = "An error occurred. Please try again."
+    redirect '/adminchangepassword'
+  end
+end

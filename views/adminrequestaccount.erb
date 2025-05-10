@@ -1,0 +1,15 @@
+<%= erb :"common/html_header" %>
+  <body id="login-page" class="container">
+    <main class="container glass-panel">
+      <h1 class="pageheader">Request admin account</h1>
+
+      <%= erb :error %>
+
+      <form method="post" action="/adminrequestaccount">
+        <p>Preferred Email: <br/><input type="text" name="admin_email_request" required /></p>
+        <p><input type="submit" value="Submit"></p>
+      </form>
+      
+    </main>
+  </body>
+</html>

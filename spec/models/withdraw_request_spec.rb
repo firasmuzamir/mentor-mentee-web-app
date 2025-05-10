@@ -13,7 +13,7 @@ RSpec.describe WithdrawRequest do
     context 'when calling the method with invalid arguments' do
       it 'raises an exception' do
         expect do
-          described_class.create_withdraw_request(1, 9999999, "text")
+          described_class.create_withdraw_request(1, 9_999_999, "text")
         end.to raise_error(Sequel::ForeignKeyConstraintViolation)
       end
     end

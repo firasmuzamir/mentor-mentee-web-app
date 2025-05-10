@@ -1,13 +1,20 @@
 <%= erb :"common/html_header" %>
   <body id="login-page" class="container">
     <main class="container glass-panel">
-      <h1 class="pageheader">Admin Sign up</h1>
+      <h1 class="pageheader">Create Admin</h1>
 
-      <% if @error %>
-        <div class="error"><%= @error %></div>
-      <% end %>
+      <%= erb :error %>
 
       <form method="POST" action="/admincreation" id="login-box" class="container">
+        <div>
+          <p>Requested admin emails:</p>
+          <ol>
+            <% @admin_email_requests.each do |request| %>
+              <li><%= request.email %></li>
+            <% end %>
+          </ol>
+        </div>
+
         <p>Email: <br/><input type="text" name="email" required /></p>
         <p>Preferred username: <br/><input type="text" name="username" required /></p>
         <p>Password: <br/><input type="password" name="password" required /></p>
@@ -16,7 +23,7 @@
       </form>
       
       <br>
-      <a href=/adminlogin>Admin Login</a>
+      <a href=/admin_dashboard>Back to dashboard</a>
       <br>
 
     </main>

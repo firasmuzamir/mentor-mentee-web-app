@@ -63,6 +63,10 @@ INSERT INTO notification_types VALUES(13, 'An admin has reassigned your match! G
 INSERT INTO notification_types VALUES(14, 'N/A');
 
 -- Matches/Waiting List
+--Admin request(1)
+INSERT INTO admin_email_request VALUES(1, 'adminrequestfail@test.com');
+
+--Matches/Waiting List
 
 -- mentee1 and mentee2 are matched to mentor1
 INSERT INTO matched_users VALUES(1, 7);
