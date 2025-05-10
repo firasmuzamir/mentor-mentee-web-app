@@ -106,50 +106,51 @@ RSpec.describe Validation do
   end
 
   describe "#valid_max_mentees?" do
-   context "when max_mentees is a valid maximum amount" do
-     it "To return true" do
-       mentor = Mentor.with_pk!(7)
-       expect(valid_max_mentees?(mentor, 4)).to be true
-     end
-   end
+    context "when max_mentees is a valid maximum amount" do
+      it "To return true" do
+        mentor = Mentor.with_pk!(7)
+        expect(valid_max_mentees?(mentor, 4)).to be true
+      end
+    end
 
-   context "when max_mentees is higher than global maximum" do
-     it "raises a MaxMenteeError" do
-       mentor = Mentor.with_pk!(7)
-       expect do
-         valid_max_mentees?(mentor, 7)
-       end.to raise_error(MaxMenteeError, 'this exceeds the global maximum mentee count you can set')
-     end
-   end
+    context "when max_mentees is higher than global maximum" do
+      it "raises a MaxMenteeError" do
+        mentor = Mentor.with_pk!(7)
+        expect do
+          valid_max_mentees?(mentor, 7)
+        end.to raise_error(MaxMenteeError, 'this exceeds the global maximum mentee count you can set')
+      end
+    end
 
-   context "when max_mentees is lower than mentors current mentee count" do
-     it "raises a MaxMenteeError" do
-       mentor = Mentor.with_pk!(7)
-       expect do
-         valid_max_mentees?(mentor, 1)
-       end.to raise_error(MaxMenteeError, 'already have more mentees than this number')
-     end
-   end
+    context "when max_mentees is lower than mentors current mentee count" do
+      it "raises a MaxMenteeError" do
+        mentor = Mentor.with_pk!(7)
+        expect do
+          valid_max_mentees?(mentor, 1)
+        end.to raise_error(MaxMenteeError, 'already have more mentees than this number')
+      end
+    end
 
-   context "when max_mentees is lower than 1" do
-     it "raises a MaxMenteeError" do
-       mentor = Mentor.with_pk!(7)
-       expect do
-         valid_max_mentees?(mentor, 0)
-       end.to raise_error(MaxMenteeError, 'you must have a minimum of 1 for your mentee cap')
-     end
-   end
+    context "when max_mentees is lower than 1" do
+      it "raises a MaxMenteeError" do
+        mentor = Mentor.with_pk!(7)
+        expect do
+          valid_max_mentees?(mentor, 0)
+        end.to raise_error(MaxMenteeError, 'you must have a minimum of 1 for your mentee cap')
+      end
+    end
 
-   context "when global setting is not set" do
-     it "raises a MaxMenteeError" do
-       setting = AppSetting.with_pk!('max_mentees')
-       setting.destroy
+    context "when global setting is not set" do
+      it "raises a MaxMenteeError" do
+        setting = AppSetting.with_pk!('max_mentees')
+        setting.destroy
 
-       mentor = Mentor.with_pk!(7)
-       expect do
-         valid_max_mentees?(mentor, 5)
-       end.to raise_error(MaxMenteeError, 'no max amount of mentees has been set by the admins / exists in the database')
-     end
-   end
+        mentor = Mentor.with_pk!(7)
+        expect do
+          valid_max_mentees?(mentor, 5)
+        end.to raise_error(MaxMenteeError,
+                           'no max amount of mentees has been set by the admins / exists in the database')
+      end
+    end
   end
 end

@@ -96,6 +96,6 @@ module Validation
       raise MaxMenteeError, "this exceeds the global maximum mentee count you can set"
     end
 
-    return true
+    true
   end
 end
