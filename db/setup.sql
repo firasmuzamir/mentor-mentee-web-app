@@ -59,9 +59,6 @@ INSERT INTO notification_types VALUES(12, 'We have reached the end of the semest
 
 INSERT INTO notification_types VALUES(13, 'An admin has reassigned your match! Go to the matching page to see the changes');
 
--- Should be used when a notification is only pertinent to one user
-INSERT INTO notification_types VALUES(14, 'N/A');
-
 -- Matches/Waiting List
 --Admin request(1)
 INSERT INTO admin_email_request VALUES(1, 'adminrequestfail@test.com');
@@ -85,18 +82,28 @@ INSERT INTO withdraw_requests VALUES(1, 7, 'I am leaving the uni soon');
 INSERT INTO withdraw_requests VALUES(7, 2, 'Bored of this mentee');
 
 -- Notifications for the above actions
-INSERT INTO notifications VALUES(1, 1, 6, '01-01-2025');
-INSERT INTO notifications VALUES(2, 2, 6, '01-01-2025');
+INSERT INTO notifications VALUES(1, 1, 2, '01-01-2025');
+INSERT INTO notifications VALUES(2, 2, 2, '01-01-2025');
+INSERT INTO notifications VALUES(3, 3, 2, '01-01-2025');
+INSERT INTO notifications VALUES(4, 4, 2, '01-01-2025');
+INSERT INTO notifications VALUES(5, 5, 2, '01-01-2025');
+INSERT INTO notifications VALUES(6, 6, 2, '01-01-2025');
+INSERT INTO notifications VALUES(7, 7, 2, '01-01-2025');
+INSERT INTO notifications VALUES(8, 8, 2, '01-01-2025');
 
-INSERT INTO notifications VALUES(3, 7, 7, '01-01-2025');
-INSERT INTO notifications VALUES(4, 7, 7, '01-01-2025');
 
-INSERT INTO notifications VALUES(5, 3, 9, '01-01-2025');
-INSERT INTO notifications VALUES(6, 4, 9, '01-01-2025');
-INSERT INTO notifications VALUES(7, 5, 9, '01-01-2025');
+INSERT INTO notifications VALUES(9, 1, 6, '01-01-2025');
+INSERT INTO notifications VALUES(10, 2, 6, '01-01-2025');
 
-INSERT INTO notifications VALUES(8, 8, 5, '01-01-2025');
-INSERT INTO notifications VALUES(9, 7, 5, '01-01-2025');
+INSERT INTO notifications VALUES(11, 7, 7, '01-01-2025');
+INSERT INTO notifications VALUES(12, 7, 7, '01-01-2025');
+
+INSERT INTO notifications VALUES(13, 3, 9, '01-01-2025');
+INSERT INTO notifications VALUES(14, 4, 9, '01-01-2025');
+INSERT INTO notifications VALUES(15, 5, 9, '01-01-2025');
+
+INSERT INTO notifications VALUES(16, 8, 5, '01-01-2025');
+INSERT INTO notifications VALUES(17, 7, 5, '01-01-2025');
 
 -- NEED NOTIFICATIONS FOR WITHDRAW REQUESTS
 --Flags

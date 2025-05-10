@@ -7,87 +7,19 @@
     <h1 class="pageheader">Notifications</h1>
 
       <div id="notify-container" class="container glass-panel">
+        <% @notifications.each do |notif| %>
         <div class="notification">
-          <img id="withdraw" src="images/broken_outline.png">
-          <h3>Your match with Joe Bloggs has been withdrawn :(</h3>
-          <p>
-            Navigate available mentors to make a new match
-          </p>
+            <img src="images/<%= notif.image_url %>" >
+            <h3><%= notif.notification_text %></h3>
+            <p>
+            Secondary notification text here, other info!
+            <br>
+            Issued on: <%= notif.date %>
+            </p>
         </div>
-
-        <div class="notification">
-          <img id="flag" src="images/flag_outline.png">
-          <h3>You have been flagged!</h3>
-          <p>
-            An admin has flagged your account for violating guidelines
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="match-heart" src="images/heart_outline.png" alt="Match heart icon">
-          <h3>You've got a match!</h3>
-          <p>
-            Matched with: Joe Bloggs!
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="bio-pic" src="images/bio_icon.webp">
-          <h3>Add a personalised bio to begin matching</h3>
-          <p>
-            Click <a href="/profile">here</a> to start!
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="blank-pfp" src="images/profile_outline.png" alt="Blank profile icon">
-          <h3>You have successfully signed up</h3>
-          <p>
-            Start <a href="/matching">matching</a> now!
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="blank-pfp" src="images/profile_outline.png" alt="Blank profile icon">
-          <h3>You have successfully signed up!</h3>
-          <p>
-            Start <a href="/matching">matching</a> now!
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="blank-pfp" src="images/profile_outline.png" alt="Blank profile icon">
-          <h3>You have successfully signed up!</h3>
-          <p>
-            Start <a href="/matching">matching</a> now!
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="blank-pfp" src="images/profile_outline.png" alt="Blank profile icon">
-          <h3>You have successfully signed up!</h3>
-          <p>
-            Start <a href="/matching">matching</a> now!
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="blank-pfp" src="images/profile_outline.png" alt="Blank profile icon">
-          <h3>You have successfully signed up!</h3>
-          <p>
-            Start <a href="/matching">matching</a> now!
-          </p>
-        </div>
-
-        <div class="notification">
-          <img id="blank-pfp" src="images/profile_outline.png" alt="Blank profile icon">
-          <h3>You have successfully signed up!</h3>
-          <p>
-            Start <a href="/matching">matching</a> now!
-          </p>
-        </div>
+        <% end %>
       </div>
-    
+
     <br>
   </main>
 
