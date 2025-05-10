@@ -117,4 +117,15 @@ RSpec.describe "Matching" do
       end
     end
   end
+
+  describe 'POST /matching/withdraw' do
+    context 'when a user makes a withdraw request' do
+      it 'creates a new withdraw request' do
+        assert_record_created(WithdrawRequest) do
+          post '/matching/withdraw', { id: 7, withdraw_reason: 'Always rude to me' },
+               { 'rack.session' => { user: User.with_pk!(2) } }
+        end
+      end
+    end
+  end
 end

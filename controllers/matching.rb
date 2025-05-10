@@ -31,6 +31,10 @@ get "/matching" do
           return erb :'matching_page/mentee_match_mentor' # Used return to end the method here
         end
 
+        # Make sure any mentors who have reached max capacity are removed
+        @users_to_display.reject! { |user| Mentor.from_user(user).max_mentees_reached? }
+
+
         @current_mentor_user = @users_to_display[session[:user_index]]
         @current_mentor = Mentor.from_user(@current_mentor_user)
         @flags = Flag.user_flags(@current_mentor.id)
@@ -57,6 +61,14 @@ get "/matching" do
       @mentor = User.from_mentor(mentor)
       @flags = Flag.user_flags(@mentor.id)
       @badge_date = mentor.experienced_mentor_since
+
+      if WithdrawRequest.request_exists(session[:user].id, @mentor.id)
+        @withdraw_button_text = "Withdraw Requested"
+        @withdraw_button_modifiers = 'disabled class="disabled-button"'
+      else
+        @withdraw_button_text = "Withdraw"
+        @withdraw_button_modifiers = ''
+      end
 
       @title = "Mentor"
       erb :'matching_page/my_mentor'
@@ -212,6 +224,13 @@ post "/matching/report" do
   message = params["report_reason"]
 
   ReportedUser.create_report(params[:id], message)
+  redirect back
+end
+
+post "/matching/withdraw" do
+  message = params["withdraw_reason"]
+
+  WithdrawRequest.create_withdraw_request(session[:user].id, params[:id], message)
   redirect back
 end
 

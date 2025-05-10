@@ -1,6 +1,10 @@
 get "/profile" do
   check_login
   @user = session["user"]
+  @flags = Flag.user_flags(@user.id)
+  if @user.mentor?
+    @expmentor_since = Mentor.from_user(@user)[:experienced_mentor_since] # nil is not experienced
+  end
 
   @title = "Profile"
   erb :profile

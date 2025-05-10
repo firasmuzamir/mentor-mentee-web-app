@@ -39,7 +39,7 @@ class User < Sequel::Model
   end
 
   def self.valid_password?(password)
-    return false if password.length <= 8 # length
+    return false if password.length < 8 # length
     return false unless password =~ /[a-z]/ # lowercase
     return false unless password =~ /[A-Z]/ # uppercase
     return false unless password =~ /[0-9]/ # any number
