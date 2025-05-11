@@ -79,7 +79,9 @@ CREATE TABLE IF NOT EXISTS flags (
 
 CREATE TABLE IF NOT EXISTS notification_types (
     notify_type INTEGER PRIMARY KEY,
-    notify_description TEXT
+    notify_description TEXT,
+    secondary_text TEXT,
+    link TEXT
 );
 
 CREATE TABLE IF NOT EXISTS notifications (

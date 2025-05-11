@@ -665,6 +665,26 @@ footer {
   border-radius: 1rem;
   scroll-snap-align: start;
   transition: border 0.6s ease-in-out;
+  flex-direction: row;
+}
+
+.notification h3 {
+    width: 100%;
+}
+
+.notif-content {
+    flex-grow: 1;
+}
+
+.notif-secondary-content {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.notif-secondary-content p {
+    flex-grow: 1;
+    font-size: 1.3rem;
 }
 
 .notification:hover {
@@ -677,6 +697,20 @@ footer {
   height: auto;
   float: left;
   padding-right: 35px;
+}
+
+.delete-button {
+    height: 3rem;
+    width: 3rem;
+    background: none;
+    border: 2px solid var(--black);
+    color: var(--black);
+}
+
+.delete-button:hover {
+    background: none;
+    font-weight: 900;
+    color: var(--black);
 }
 
 /* T&Cs Styling */

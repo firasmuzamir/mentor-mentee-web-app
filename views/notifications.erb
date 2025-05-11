@@ -8,14 +8,25 @@
 
       <div id="notify-container" class="container glass-panel">
         <% @notifications.each do |notif| %>
-        <div class="notification">
-            <img src="images/<%= notif.image_url %>" >
-            <h3><%= notif.notification_text %></h3>
-            <p>
-            Secondary notification text here, other info!
-            <br>
-            Issued on: <%= notif.date %>
-            </p>
+        <div class="notification container">
+            <img src="images/<%= notif.image_url %>">
+            <%# Nested divs allows for consistent layout via flexbox %>
+            <div class="notif-content container">
+                <h3><%= notif.text %></h3>
+                <div class="notif-secondary-content container">
+                    <p>
+                    <%= notif.second_text %>
+                    <% if notif.link %>
+                        <a href="<%= notif.link %>">here</a>
+                    <% end %>
+                    <br>
+                    Received: <%= notif.date %>
+                    </p>
+                    <form action="/notifications/delete_notif?id=<%= notif.id %>" method="POST">
+                        <button type="submit" class="delete-button">x</button>
+                    </form>
+                </div>
+            </div>
         </div>
         <% end %>
       </div>

@@ -38,26 +38,26 @@ INSERT INTO users VALUES(9, 'admin@test.com', 'admin1', '25f43b1486ad95a1398e3ee
 INSERT INTO admins VALUES(9);
 
 --Notification types
-INSERT INTO notification_types VALUES(1, 'New user account created - manual verification needed');
-INSERT INTO notification_types VALUES(2, 'You have successfully signed up! Add your profile details to begin matching');
+INSERT INTO notification_types VALUES(1, 'New user account created', 'You will need to be manually verified', NULL);
+INSERT INTO notification_types VALUES(2, 'You have successfully signed up!', 'Add your profile details ', '/profile');
 
-INSERT INTO notification_types VALUES(3, 'User has reported another account for being inappropriate - must be investigated');
-INSERT INTO notification_types VALUES(4, 'You have been flagged! An admin has flagged your account for violating guidelines');
+INSERT INTO notification_types VALUES(3, 'User has reported another account for being inappropriate - must be investigated', NULL, NULL);
+INSERT INTO notification_types VALUES(4, 'You have been flagged!', 'An admin has flagged your account for violating guidelines', NULL);
 
-INSERT INTO notification_types VALUES(5, 'A user has applied to be your mentee! Check out their application on the matching page');
-INSERT INTO notification_types VALUES(6, 'You''ve got a match! Check out your new mentor on the matching page'); -- Escaping quote by doubling
-INSERT INTO notification_types VALUES(7, 'You''ve got a match! Check out your new mentee on the matching page');
+INSERT INTO notification_types VALUES(5, 'A user has applied to be your mentee!', 'Check out their application ', '/matching');
+INSERT INTO notification_types VALUES(6, 'You''ve got a match!', 'Check out your new mentor ', '/matching'); -- Escaping quotes by doubling
+INSERT INTO notification_types VALUES(7, 'You''ve got a match!', 'Check out your new mentee ', '/matching');
 
-INSERT INTO notification_types VALUES(8, 'A mentor you have applied to has become unavailable :( Send new applications now!');
+INSERT INTO notification_types VALUES(8, 'A mentor you have applied to has become unavailable :(', 'Send new applications now ', '/matching');
 
-INSERT INTO notification_types VALUES(9, 'You have been added to the waiting list due to inactivity from mentors');
+INSERT INTO notification_types VALUES(9, 'You have been added to the waiting list due to inactivity', 'Don''t worry, you will now be visible to all mentors', NULL);
 
-INSERT INTO notification_types VALUES(10, 'A user has sent a request for withdrawal from their match - investigate this request');
-INSERT INTO notification_types VALUES(11, 'Your match has been withdrawn :( Navigate available mentors to make a new match');
+INSERT INTO notification_types VALUES(10, 'A user has sent a request for withdrawal from their match - investigate this request', NULL, NULL);
+INSERT INTO notification_types VALUES(11, 'Your match has been withdrawn :(', ' Navigate available mentors to make a new match ', '/matching');
 
-INSERT INTO notification_types VALUES(12, 'We have reached the end of the semester so your match has been withdrawn :( We hope to see you next semester!');
+INSERT INTO notification_types VALUES(12, 'We have reached the end of the semester so your match has been withdrawn :( We hope to see you next semester!', NULL, NULL);
 
-INSERT INTO notification_types VALUES(13, 'An admin has reassigned your match! Go to the matching page to see the changes');
+INSERT INTO notification_types VALUES(13, 'An admin has reassigned your match!', 'See the changes ', '/matching');
 
 -- Matches/Waiting List
 --Admin request(1)
@@ -81,7 +81,7 @@ INSERT INTO matching_requests VALUES(6, 7, 'I''m really passionate about this su
 INSERT INTO withdraw_requests VALUES(1, 7, 'I am leaving the uni soon');
 INSERT INTO withdraw_requests VALUES(7, 2, 'Bored of this mentee');
 
--- Notifications for the above actions
+-- Notifications for signup
 INSERT INTO notifications VALUES(1, 1, 2, '01-01-2025');
 INSERT INTO notifications VALUES(2, 2, 2, '01-01-2025');
 INSERT INTO notifications VALUES(3, 3, 2, '01-01-2025');
@@ -91,21 +91,24 @@ INSERT INTO notifications VALUES(6, 6, 2, '01-01-2025');
 INSERT INTO notifications VALUES(7, 7, 2, '01-01-2025');
 INSERT INTO notifications VALUES(8, 8, 2, '01-01-2025');
 
-
+-- Notifications for matches
 INSERT INTO notifications VALUES(9, 1, 6, '01-01-2025');
 INSERT INTO notifications VALUES(10, 2, 6, '01-01-2025');
 
 INSERT INTO notifications VALUES(11, 7, 7, '01-01-2025');
 INSERT INTO notifications VALUES(12, 7, 7, '01-01-2025');
 
+-- Notifications for waiting list
 INSERT INTO notifications VALUES(13, 3, 9, '01-01-2025');
 INSERT INTO notifications VALUES(14, 4, 9, '01-01-2025');
 INSERT INTO notifications VALUES(15, 5, 9, '01-01-2025');
 
+-- Notifications for match requests
 INSERT INTO notifications VALUES(16, 8, 5, '01-01-2025');
 INSERT INTO notifications VALUES(17, 7, 5, '01-01-2025');
 
--- NEED NOTIFICATIONS FOR WITHDRAW REQUESTS
+-- TODO! should notifications for admins exist? or should withdrawal notifs go to mentor
+
 --Flags
 
 -- mentor 1 is flagged once

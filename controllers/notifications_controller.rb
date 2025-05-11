@@ -1,6 +1,6 @@
 # Encapsulates data required to display a notifications
 # Some fields are omitted, but id is required for the delete button
-NotifData = Struct.new('NotifData', :id, :notification_text, :image_url, :date)
+NotifData = Struct.new('NotifData', :id, :text, :second_text, :link, :image_url, :date)
 
 # Depends on setup.sql, so may need updating
 # TODO! should we add a field to notification type to categorise them?
@@ -19,9 +19,17 @@ get "/notifications" do
   check_login
   @title = "Notifications"
   # Build the list of data
+  # TODO! Create a constructor for this notif struct
   @notifications = session[:user].notifications.map do |notif|
-    NotifData.new(notif.id, NotificationType.with_pk!(notif.notification_type).notify_description,
-                  lookup_image(notif.notification_type), notif.date)
+    notif_type = NotificationType.with_pk!(notif.notification_type)
+    NotifData.new(notif.id, notif_type.notify_description, notif_type.secondary_text,
+                  notif_type.link, lookup_image(notif.notification_type), notif.date)
   end
   erb :notifications
+end
+
+post "/notifications/delete_notif" do
+  notify_id = params["id"]
+  Notification.delete_notif(notify_id)
+  redirect "/notifications"
 end
