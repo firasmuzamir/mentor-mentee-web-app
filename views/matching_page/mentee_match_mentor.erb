@@ -27,21 +27,21 @@
                   <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%= @badge_date %>">
                 <% end %>
                 <% @flags.each do |flag| %>
-                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%=h flag.reason %>&quot;">
                 <% end %>
               </div>
               <p>
                 Years of study: n
                 <br>
-                Expertise: <%= @current_mentor.expertise %>
+                Expertise: <%=h @current_mentor.expertise %>
                 <br>
-                Background: <%= @current_mentor_user.bio %>
+                Background: <%=h @current_mentor_user.bio %>
               </p>
             </div>
           </div>
 
           <br>
-          
+
           <div id="matching-buttons">
             <form action="/matching/prev" method="POST">
               <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
@@ -49,11 +49,11 @@
 
             <div>
               <button popovertarget="request-popover" <%= @request_button_modifiers %>>
-                <%= @request_button_text %> 
+                <%= @request_button_text %>
               </button>
               <button popovertarget="report-popover">Report</button>
             </div>
-            
+
             <form action="/matching/next" method="POST">
               <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
             </form>

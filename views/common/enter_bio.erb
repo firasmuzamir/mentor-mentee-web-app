@@ -1,5 +1,5 @@
 <p class="label">Enter Bio</p>
-<p class="field"><input type="text" name="bio" value="<%= h profile[:bio] %>" /></p>
+<p class="field"><input type="text" name="bio" value="<%=h profile[:bio] %>" /></p>
 
 <% if profile[:errors].include?("bio") %>
   <% profile[:errors]["bio"].each do |error| %>

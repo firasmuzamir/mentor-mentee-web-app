@@ -10,7 +10,7 @@
           <p>Requested admin emails:</p>
           <ol>
             <% @admin_email_requests.each do |request| %>
-              <li><%= request.email %></li>
+              <li><%=h request.email %></li>
             <% end %>
           </ol>
         </div>
@@ -21,7 +21,7 @@
         <p>Confirm password: <br/><input type="password" name="confirm_password" required /></p>
         <p><input type="submit" value="Submit"></p>
       </form>
-      
+
       <br>
       <a href=/admin_dashboard>Back to dashboard</a>
       <br>

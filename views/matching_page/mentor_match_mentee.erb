@@ -29,17 +29,15 @@
           <% end %>
         </div>
       </div>
-      
-      <% if @current_mentee.nil? then %>
-        <% # Should we display a message here or not? # %>
-      <% else %>
+
+      # TODO! should we display a message if mentee is nil?
       <div id="matching-user-display" class="container glass-panel">
         <div id="matching-preview">
           <div>
             <div class="flex-container">
               <h1>User <%= @current_mentee.id %></h1>
               <% @flags.each do |flag| %>
-                <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%= flag.reason %>&quot;">
+                <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%=h flag.reason %>&quot;">
               <% end %>
             </div>
             <p>
@@ -47,10 +45,10 @@
               Application message: <%= @current_mentee.mentee.application_message_for_mentor(@mentor) %>
               <% end %>
               <br>
-              Background: <%= @current_mentee.bio %>
+              Background: <%=h @current_mentee.bio %>
               <br>
-              <%# Using hash syntax, since it is a joined non-associated field #%>
-              Goals: <%= @current_mentee[:goals] %>
+              <%# Using hash syntax, since it is a joined non-associated field %>
+              Goals: <%=h @current_mentee[:goals] %>
             </p>
           </div>
         </div>
@@ -79,7 +77,6 @@
 
         <br>
       </div>
-      <% end %>
     </div>
 
     <%= erb :"matching_page/mentor_navbar" %>

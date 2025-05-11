@@ -16,27 +16,29 @@ def assert_capybara_redirect(route)
 end
 
 # model should be a model class, and block is the code which should create the record
-def assert_record_created(model, &block)
+
+# Helper function which asserts a length change for number of records
+def assert_model_dataset_changed(model, change, &block)
   start_length = model.all.length
   block.call
-  expect(model.all.length).to eq(start_length + 1)
+  expect(model.all.length).to eq(start_length + change)
 end
 
-def assert_no_record_created(model, &block)
-  start_length = model.all.length
-  block.call
-  expect(model.all.length).to eq(start_length)
+def assert_record_created(model, &)
+  assert_model_dataset_changed(model, 1, &)
 end
 
-def assert_record_deleted(model, &block)
-  start_length = model.all.length
-  block.call
-  expect(model.all.length).to eq(start_length - 1)
+def assert_no_record_created(model, &)
+  assert_model_dataset_changed(model, 0, &)
+end
+
+def assert_record_deleted(model, &)
+  assert_model_dataset_changed(model, -1, &)
 end
 
 enable :sessions
 
-def run_db_setup
+def populate_db
   sql_content = File.read("db/setup.sql")
 
   # Splits each query in file
@@ -56,5 +58,5 @@ end
 # Runs before test suite to populate database
 def spec_before
   clear_db
-  run_db_setup
+  populate_db
 end

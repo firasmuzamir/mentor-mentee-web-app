@@ -16,6 +16,7 @@ class MatchingRequest < Sequel::Model(:matching_requests)
     end
   end
 
+  # TODO! helper for record existing
   def self.request_exists(mentee_id, mentor_id)
     !MatchingRequest.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
   end

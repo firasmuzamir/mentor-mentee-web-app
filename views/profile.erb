@@ -11,16 +11,16 @@
       <h2 class="section-title">Display name</h2>
       <hr>
       <form method="post" action="/store-username">
-        <input type="text" name="username" value="<%= h @user.display_name %>">
+        <input type="text" name="username" value="<%=h @user.display_name %>">
         <button type="submit">Save</button>
       </form>
     </div>
-    
+
     <div class="profile-picture-container">
       <h2 class="section-title">Profile Picture</h2>
       <hr>
       <form method="post" action="/store-image" enctype="multipart/form-data">
-        <img src="<%= h(@user.profile_image.presence || "/images/blank_pfp.png") %>" alt="Profile Picture" class="profile-picture">
+        <img src="<%=h (@user.profile_image.presence || "/images/blank_pfp.png") %>" alt="Profile Picture" class="profile-picture">
         <input type="file" name="image" accept="image/png, image/jpeg" class="upload-btn">
         <button type="submit">Save</button>
       </form>
@@ -32,7 +32,7 @@
 
       <hr>
       <form method="post" action="/store-bio">
-        <textarea placeholder="Click to add text..." name="bio"><%= h @user.bio %></textarea>
+        <textarea placeholder="Click to add text..." name="bio"><%=h @user.bio %></textarea>
         <button type="submit">Save</button>
       </form>
     </div>
@@ -46,16 +46,16 @@
           <button type="submit">Save</button>
         </form>
       </div>
-      
+
       <% if !@flags.empty? || !@expmentor_since.nil? %>
         <div class="name-container">
           <h2 class="section-title">Flags/Badges:</h2>
           <h2>
           <% if !@expmentor_since.nil? %>
-            <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%= h @expmentor_since %>">
+            <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%=h @expmentor_since %>">
           <% end %>
           <% @flags.each do |flag| %>
-            <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= h flag.date_issued %>, &quot;<%= h flag.reason %>&quot;">
+            <img src="/images/flag.png" class="flag-badge-image" title="Issued <%=h flag.date_issued %>, &quot;<%=h flag.reason %>&quot;">
           <% end %>
         </div>
       <% end %>
@@ -65,13 +65,13 @@
           <h2 class="section-title">Flags:</h2>
           <hr>
           <% @flags.each do |flag| %>
-            <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= h flag.date_issued %>, &quot;<%= h flag.reason %>&quot;">
+            <img src="/images/flag.png" class="flag-badge-image" title="Issued <%=h flag.date_issued %>, &quot;<%=h flag.reason %>&quot;">
           <% end %>
         </div>
       <% end %>
     <% end %>
 
-    
+
     <br>
   </div>
 

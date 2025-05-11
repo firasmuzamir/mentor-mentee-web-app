@@ -10,6 +10,7 @@ class Mentee < Sequel::Model(:mentees)
   end
 
   def mentor
+    # TODO! Nil unwrapping?
     match = MatchedUser.where(mentee_id: id).first
     if match.nil?
       nil
@@ -22,6 +23,7 @@ class Mentee < Sequel::Model(:mentees)
     Mentee.where(id: WaitingUser.select(:id)).all
   end
 
+  # TODO! Record exists helper
   def on_wl?
     !WaitingUser.where(id: id).empty?
   end
