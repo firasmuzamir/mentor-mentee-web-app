@@ -14,7 +14,6 @@ module AdminControllerHelper
       admin.save_changes
       admin_email_request.delete
       flash[:error] = "Admin account successfully created"
-      redirect '/admincreation'
     else
       error_message =
         if password_entered != confirm_password
@@ -27,8 +26,8 @@ module AdminControllerHelper
 
       flash[:error] = error_message
       logger.info "Error: `#{error_message}` occurred while attempting to register '#{email_entered}' as new admin"
-      redirect '/admincreation'
     end
+    redirect '/admincreation'
   end
 
   def handle_admin_password_change(params)

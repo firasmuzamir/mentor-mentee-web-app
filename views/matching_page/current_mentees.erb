@@ -18,7 +18,13 @@
       </div>
 
       <% if @current_mentee.nil? %>
-        <% # Should we display a message here or not? # %>
+        <div id="matching-user-display" class="glass-panel">
+            <h1>You do not have any mentees.</h1>
+            <p>
+                Click "Match with new mentees" to see your requests, and waiting mentees.
+                It may be that there are no registered mentees on the app yet, so please be patient while new users sign up :)
+            </p>
+        </div>
       <% else %>
       <div id="matching-user-display" class="glass-panel">
           <div id="matching-preview">

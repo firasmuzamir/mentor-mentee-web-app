@@ -1,6 +1,6 @@
 get "/profile" do
   check_login
-  @user = session["user"]
+  @user = session[:user]
   @flags = Flag.user_flags(@user.id)
   if @user.mentor?
     @expmentor_since = Mentor.from_user(@user)[:experienced_mentor_since] # nil is not experienced
@@ -64,7 +64,7 @@ post "/store-max-mentees" do
 
   # Writing to database
   begin
-    mentor_using = Mentor.from_user(session["user"])
+    mentor_using = Mentor.from_user(session[:user])
     valid_max_mentees?(mentor_using, max_mentees)
     mentor_using.update(max_mentees: max_mentees)
     logger.info "Updating max mentees for mentor with id #{mentor_using.id} to #{max_mentees} mentees"

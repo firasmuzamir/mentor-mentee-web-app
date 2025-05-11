@@ -3,6 +3,9 @@ class MatchingRequest < Sequel::Model(:matching_requests)
   many_to_one :mentor # Many matching requests can be for one mentor
   many_to_one :mentee # Many matching requests can be from one mentee
 
+  include Util
+  extend Util
+
   def self.create_match_request(mentee_id, mentor_id, message)
     if MatchedUser.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
       request = MatchingRequest.new
@@ -20,7 +23,7 @@ class MatchingRequest < Sequel::Model(:matching_requests)
 
   # TODO! helper for record existing
   def self.request_exists(mentee_id, mentor_id)
-    !MatchingRequest.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
+    record_exists(MatchingRequest, { mentee_id: mentee_id, mentor_id: mentor_id })
   end
 
   def self.confirm_request(mentee_id, mentor_id)

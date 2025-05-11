@@ -5,36 +5,29 @@ class Mentee < Sequel::Model(:mentees)
   one_to_one :matched_user, key: :id # One mentee is matched with one mentor
   one_to_one :waiting_user, key: :id # Each mentee is on the waiting list once
 
+  include Util
+  extend Util
+
   def self.from_user(user)
     Mentee.where(id: user.id).first
   end
 
   def mentor
-    # TODO! Nil unwrapping?
     match = MatchedUser.where(mentee_id: id).first
-    if match.nil?
-      nil
-    else
-      Mentor.where(id: match.mentor_id).first
-    end
+    # Perform query if match is not nil, otherwise return nil
+    map_nil(match, &->(match) { Mentor.where(id: match.mentor_id).first })
   end
 
   def self.waiting_list
     Mentee.where(id: WaitingUser.select(:id)).all
   end
 
-  # TODO! Record exists helper
   def on_wl?
-    !WaitingUser.where(id: id).empty?
+    record_exists(WaitingUser, { id: id })
   end
 
   def application_message_for_mentor(mentor)
     request = MatchingRequest.where(mentee_id: id, mentor_id: mentor.id).first
-
-    if request.nil?
-      "N/A" # If no application message exists
-    else
-      request.application_message
-    end
+    unwrap_with(request, "N/A", &lambda(&:application_message))
   end
 end

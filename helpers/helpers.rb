@@ -1,6 +1,7 @@
 require_relative "validation"
 require_relative "auth"
 require_relative "logging"
+require_relative "util"
 # Add more "require" statements for your helpers here
 
 # Register helpers with Sinatra
@@ -16,6 +17,9 @@ helpers do
 
   # Custom logging helpers
   include Logging
+
+  # Generic helpers for common bits of code
+  include Util
 
   # Add your own helper modules to this file
   require_if_exist "helpers/local_helpers"

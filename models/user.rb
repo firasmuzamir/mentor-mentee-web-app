@@ -8,6 +8,8 @@ class User < Sequel::Model
   extend Validation
   include Auth
   extend Auth
+  include Util
+  extend Util
 
   # Associations
   one_to_one :admin # One user can be one admin
@@ -33,12 +35,10 @@ class User < Sequel::Model
     user
   end
 
-  # TODO! Record exists helper
   def self.email_exists?(email)
     return false if email.nil?
-    return false if User.where(email: email).empty?
 
-    true # all checks are ok - the email exists
+    record_exists(User, { email: email })
   end
 
   def self.valid_password?(password)
@@ -61,17 +61,17 @@ class User < Sequel::Model
     UserType.with_pk!(user_type).type_name == 'Mentor'
   end
 
-  def is_admin?
-    user_type == 2
+  def admin?
+    UserType.with_pk!(user_type).type_name == 'Admin'
   end
 
   # Helper method to query all mentees
-  def self.all_mentees
+  def self.mentees
     User.where(user_type: 1).all
   end
 
   # Helper method to query all mentors
-  def self.all_mentors
+  def self.mentors
     User.where(user_type: 0).all
   end
 
@@ -100,10 +100,10 @@ class User < Sequel::Model
   end
 
   def age
-    return nil if dob.nil?
-
-    date_of_birth = Date.strptime(dob, "%d-%m-%Y")
-    TimeDifference.between(date_of_birth, Date.today).in_years.floor
+    map_nil(dob) do |dob|
+      date_of_birth = Date.strptime(dob, "%d-%m-%Y")
+      TimeDifference.between(date_of_birth, Date.today).in_years.floor
+    end
   end
 
   # Adjoin the fields of foreign types to its associated user

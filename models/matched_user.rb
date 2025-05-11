@@ -3,6 +3,9 @@ class MatchedUser < Sequel::Model(:matched_users)
   many_to_one :mentor, key: :mentor_id # Many matches can be made by one mentor
   one_to_one :mentee, key: %i[mentee_id mentor_id] # Only one match can be made by one mentee
 
+  include Util
+  extend Util
+
   def self.create_match(mentee_id, mentor_id)
     match = MatchedUser.new
     match.mentee_id = mentee_id
@@ -13,8 +16,7 @@ class MatchedUser < Sequel::Model(:matched_users)
     Notification.send_matched_notif(mentor_id)
   end
 
-  # TODO! Helper method for record existing?
   def self.match_exists(mentee_id, mentor_id)
-    !MatchedUser.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
+    record_exists(MatchedUser, { mentee_id: mentee_id, mentor_id: mentor_id })
   end
 end

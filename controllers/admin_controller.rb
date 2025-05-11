@@ -30,7 +30,7 @@ end
 
 # Ensure admin creation only allows admin users
 before '/admincreation' do
-  redirect '/adminlogin' if session["admin"].nil?
+  redirect '/adminlogin' if session[:admin].nil?
 end
 
 get '/admincreation' do
@@ -68,7 +68,7 @@ end
 
 # Admin change password route // requires session
 before '/adminchangepassword' do
-  redirect '/adminlogin' if session["admin"].nil?
+  redirect '/adminlogin' if session[:admin].nil?
 end
 
 get "/adminchangepassword" do

@@ -34,7 +34,7 @@ end
 
 configure :production do
   puts "Production server started at [#{Time.now.strftime('%Y-%m-%d %H:%M:%S')}]\n"
-  log_path = "#{settings.root}/log/production.log"
+  log_path = "#{settings.root}/production.log"
   log_file = File.new(log_path, 'a+')
   logger = Logger.new(log_file)
 

@@ -1,6 +1,6 @@
 get "/matching" do
   check_login
-  @user_using = session["user"]
+  @user_using = session[:user]
 
   # TODO! split each distinct page to its own function for readability.
   if @user_using.mentee?
@@ -15,16 +15,9 @@ get "/matching" do
         erb :'matching_page/on_wl'
       else
         num_param = params.fetch("number", nil)
+        session_from_param(:user_index, num_param, 0, &:to_i)
 
-        if num_param.nil?
-          session[:user_index] = 0 if session[:user_index].nil?
-        else
-          session[:user_index] = num_param.to_i
-        end
-
-        session[:user_index] = session[:user_index].to_i
-
-        @users_to_display = User.all_mentors
+        @users_to_display = User.mentors
 
         if @users_to_display.empty?
           @current_mentor = nil
@@ -81,21 +74,10 @@ get "/matching" do
     redirect "/matching/my_mentees?at_max=true" if @mentor.max_mentees_reached?
 
     num_param = params.fetch("number", nil)
-
-    # TODO! write a function for mapping nil values with defaults, used for this parameter setting elsewhere
-    if num_param.nil?
-      session[:user_index] = 0 if session[:user_index].nil?
-    else
-      session[:user_index] = num_param.to_i
-    end
+    session_from_param(:user_index, num_param, 0, &:to_i)
 
     waiting_param = params.fetch("wl", nil)
-
-    if waiting_param.nil?
-      session[:viewing_waiting] = false if session[:viewing_waiting].nil?
-    else
-      session[:viewing_waiting] = waiting_param == 'true'
-    end
+    session_from_param(:viewing_waiting, waiting_param, false, &->(param) { param == 'true' })
 
     @waiting_list = session[:viewing_waiting]
 
@@ -106,9 +88,8 @@ get "/matching" do
                         end
 
     if @users_to_display.empty?
-      @current_mentee = nil
       @title = "Matching"
-      return erb :'matching_page/mentor_match_mentee' # Used return to end the method here
+      return erb :'matching_page/no_mentees'
     end
 
     # Ensuring that preserved index is in bounds for the array
@@ -136,13 +117,7 @@ end
 get "/matching/my_mentees" do
   check_login
   num_param = params.fetch("number", nil)
-
-  # TODO! Another candidate for nil mapping
-  if num_param.nil?
-    session[:user_index] = 0 if session[:user_index].nil?
-  else
-    session[:user_index] = num_param.to_i
-  end
+  session_from_param(:user_index, num_param, 0, &:to_i)
 
   current_mentor = Mentor.from_user(session[:user])
 
@@ -165,41 +140,26 @@ end
 
 # Post routes used so users cannot increment past the size of array and cause an out of bounds error
 post "/matching/prev" do
-  # TODO! Nil mapping
-  prev_index = if session[:user_index]
-                 session[:user_index] - 1
-               else
-                 0
-               end
+  # Here, if the session variable is nil, it will be set to 0, otherwise subtract 1
+  # See the documentation of the method for more info
+  prev_index = unwrap_with(session[:user_index], 0, &->(x) { x - 1 })
   redirect "/matching?number=#{prev_index}"
 end
 
 post "/matching/next" do
-  next_index = if session[:user_index]
-                 session[:user_index] + 1
-               else
-                 0
-               end
+  next_index = unwrap_with(session[:user_index], 0, &->(x) { x + 1 })
   redirect "/matching?number=#{next_index}"
 end
 
 # Distinguished from the others, as this is for the my_mentees page
 post "/matching/prev_mentee" do
-  prev_index = if session[:user_index]
-                 session[:user_index] - 1
-               else
-                 0
-               end
+  prev_index = unwrap_with(session[:user_index], 0, &->(x) { x - 1 })
   max_mentees_reached = params.fetch("at_max", nil) == "true"
   redirect "/matching/my_mentees?number=#{prev_index}&at_max=#{max_mentees_reached}"
 end
 
 post "/matching/next_mentee" do
-  next_index = if session[:user_index]
-                 session[:user_index] + 1
-               else
-                 0
-               end
+  next_index = unwrap_with(session[:user_index], 0, &->(x) { x + 1 })
   max_mentees_reached = params.fetch("at_max", nil) == "true"
   redirect "/matching/my_mentees?number=#{next_index}&at_max=#{max_mentees_reached}"
 end
