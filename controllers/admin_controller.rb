@@ -34,6 +34,7 @@ before '/admincreation' do
 end
 
 get '/admincreation' do
+  check_admin_login
   @title = "Admin Creation"
   @admin_email_requests = AdminEmailRequest.all
   erb :admincreation
@@ -71,6 +72,7 @@ before '/adminchangepassword' do
 end
 
 get "/adminchangepassword" do
+  check_admin_login
   erb :adminchangepassword
 end
 
@@ -79,6 +81,7 @@ post '/adminchangepassword' do
 end
 
 get "/admin_dashboard" do
+  check_admin_login
   @admin_name = "Admin User"
   @admin_email = "admin@example.com"
 
