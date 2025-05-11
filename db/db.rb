@@ -15,5 +15,5 @@ if File.exist?(db_file_path)
   logger.info("Database file found and loaded ('#{db_file_path}')")
   DB = Sequel.sqlite(db_file_path, logger: logger)
 else
-  logger.warn("Database file not found (looking for '#{db_file_path}')")
+  logger.error("Database file not found (looking for '#{db_file_path}')")
 end

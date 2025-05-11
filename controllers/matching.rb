@@ -215,14 +215,17 @@ end
 post "/matching/accept" do
   if session[:viewing_waiting]
     WaitingUser.take_on(params[:mentee_id], session[:user].id)
+    logger.info "Mentor with id #{session[:user].id} took on mentee with id #{params[:mentee_id]} from waiting list"
   else
     MatchingRequest.confirm_request(params[:mentee_id], session[:user].id)
+    logger.info "Confirmed a match request between mentee with id #{params[:mentee_id]} and mentor with id #{session[:user].id}"
   end
   redirect back
 end
 
 post "/matching/reject" do
   MatchingRequest.where(mentee_id: params[:mentee_id]).delete
+  logger.info "Denied a match request between mentee with id #{params[:mentee_id]} and mentor with id #{session[:user].id}"
   redirect back
 end
 
@@ -230,6 +233,7 @@ post "/matching/report" do
   message = params["report_reason"]
 
   ReportedUser.create_report(params[:id], message)
+  logger.info "Created a report with id #{params[:id]} and message #{message}"
   redirect back
 end
 
@@ -237,6 +241,7 @@ post "/matching/withdraw" do
   message = params["withdraw_reason"]
 
   WithdrawRequest.create_withdraw_request(session[:user].id, params[:id], message)
+  logger.info "Mentor with id #{session[:user].id} requested to withdraw from mentee with id #{params[:id]} with reason #{message}"
   redirect back
 end
 

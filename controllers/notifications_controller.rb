@@ -30,6 +30,8 @@ end
 
 post "/notifications/delete_notif" do
   notify_id = params["id"]
+
   Notification.delete_notif(notify_id)
+  logger.info "Deleted a notification"
   redirect "/notifications"
 end

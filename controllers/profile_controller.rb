@@ -15,7 +15,7 @@ post "/store-username" do
 
   # Writing to database
   begin valid_name?(display_name)
-    log_valid_user_update("display_name", display_name)
+        log_valid_user_update("display_name", display_name)
         session[:user].update(display_name: display_name)
   rescue NameError => e
     flash[:error] = "Invalid Username: #{e.message}"
@@ -66,11 +66,11 @@ post "/store-max-mentees" do
   begin
     mentor_using = Mentor.from_user(session["user"])
     valid_max_mentees?(mentor_using, max_mentees)
-    logger.info "Updating a mentors max mentees"
     mentor_using.update(max_mentees: max_mentees)
+    logger.info "Updating max mentees for mentor with id #{mentor_using.id} to #{max_mentees} mentees"
   rescue MaxMenteeError => e
-    logger.warn "Invalid max mentees entered"
-    flash[:error] = "Invalid Max: #{e}"
+    logger.info "Invalid max mentees entered: #{e.message}"
+    flash[:error] = "Invalid Max: #{e.message}"
   end
   redirect "/profile"
 end

@@ -9,6 +9,6 @@ module Auth
   end
 
   def current_user_id
-    defined?(session[:user]) ? current_user_id : nil  
+    defined?(session[:user]) ? current_user_id : nil
   end
 end

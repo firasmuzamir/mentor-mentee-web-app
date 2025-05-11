@@ -26,6 +26,7 @@ module AdminControllerHelper
         end
 
       flash[:error] = error_message
+      logger.info "Error: `#{error_message}` occurred while attempting to register '#{email_entered}' as new admin"
       redirect '/admincreation'
     end
   end
@@ -39,7 +40,7 @@ module AdminControllerHelper
       redirect '/adminchangepassword'
     end
 
-    admin = User.where(id: session["admin"].id).first
+    admin = User.where(id: session[:admin].id).first
 
     if admin.nil?
       flash[:error] = "Admin not found."
@@ -47,16 +48,15 @@ module AdminControllerHelper
       flash[:error] = "New password must be different from the current password."
     else
       admin.password = hash_password(new_password)
-      flash[:error] = if admin.save
-                        "Password updated successfully!"
-                      else
-                        "Error updating password."
-                      end
+      admin.save_changes
+      # TODO! Use success here, adding success component
+      flash[:error] = "Password updated successfully!"
+      logger.info "Successfully changed password for admin with id #{session[:admin].id}"
     end
 
     redirect '/adminchangepassword'
   rescue StandardError => e
-    logger.error "Password change error: #{e.message}"
+    logger.info "Password change error: #{e.message}"
     flash[:error] = "An error occurred. Please try again."
     redirect '/adminchangepassword'
   end

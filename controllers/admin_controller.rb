@@ -11,17 +11,19 @@ post '/adminrequestaccount' do
 
   if Admin.email_exists2?(admin_email_request)
     flash[:error] = "This email has been used"
+    logger.info "Cannot request account for admin with email #{admin_email_request}, they are already an admin"
   elsif AdminEmailRequest.request_exist?(admin_email_request)
     flash[:error] = "This email has already been requested"
+    logger.info "Admin has already been requested with email #{admin_email_request}"
+
   else
     request = AdminEmailRequest.new
     request.email = admin_email_request
     request.save_changes
     flash[:success] = "Request sent!"
     flash[:error] = "Request sent!"
+    logger.info "Admin with email #{admin_email_request} successfully requested"
   end
-
-  logger.warn @error if @error
 
   redirect "/adminrequestaccount"
 end
