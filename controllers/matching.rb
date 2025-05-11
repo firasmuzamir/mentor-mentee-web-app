@@ -213,7 +213,7 @@ post "/matching/accept" do
   if session[:viewing_waiting]
     WaitingUser.take_on(params[:mentee_id], session[:user].id)
   else
-    MatchingRequest.confirm_request(params[:mentee_id])
+    MatchingRequest.confirm_request(params[:mentee_id], session[:user].id)
   end
   redirect back
 end

@@ -11,8 +11,8 @@ b, u, i, center,
 dl, dt, dd, ol, ul, li,
 fieldset, form, label, legend,
 table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed, 
-figure, figcaption, footer, header, hgroup, 
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
 menu, nav, output, ruby, section, summary,
 time, mark, audio, video {
 	margin: 0;
@@ -37,7 +37,7 @@ time, mark, audio, video {
   --white2: #FCFDF5;
   --green: #7DCFB6;
   --red: #E54B4B;
-  --dark-red: #92140C; 
+  --dark-red: #92140C;
   --orange: #BA5C12;
 	--black: #110B11;
   --grey: #C5C3C6;
@@ -152,12 +152,12 @@ nav {
 	background-color: var(--purple);
   min-height: 4rem;
   z-index: 1;
-	
+
 	ul {
 		list-style: none;
 		display: flex;
 	}
-	
+
 	ul li, button {
 		color: var(--white);
 		font-size: 2.2rem;
@@ -185,7 +185,7 @@ nav {
     letter-spacing: 0.2rem;
   }
 
-	
+
 	/*Remove changes for already clicked navigation links*/
 	a {
 		color: var(--white);
@@ -202,7 +202,7 @@ nav {
 	img {
 		width: 25px;
 		height: 25px;
-		margin-right: 5px;	
+		margin-right: 5px;
 	}
 
 	button {
@@ -232,13 +232,13 @@ footer {
   width: 100%;
   height: 2rem;
   font-size: 1.25rem;
-	
+
 	ul {
 		list-style: none;
 		display: flex;
     align-items: center;
 	}
-	
+
 	ul li {
     width: 50%;
     text-align: center;
@@ -283,11 +283,11 @@ footer {
 
 #home-container {
   margin: 1rem;
-  
+
   p {
     width: 85%;
   }
-} 
+}
 
 /* ========== Login and Signup Pages ========== */
 #login-page {
@@ -462,7 +462,7 @@ footer {
 		width: 60px;
 		height: 50px;
 		margin: 15px;
-	
+
 		/*Make it triangle shaped facing right*/
 		clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
 	}
@@ -512,7 +512,7 @@ footer {
 
   textarea {
     resize: none;
-  }  
+  }
 }
 
 /* Add a backdrop to the popover, so it is more clear */
@@ -665,6 +665,26 @@ footer {
   border-radius: 1rem;
   scroll-snap-align: start;
   transition: border 0.6s ease-in-out;
+  flex-direction: row;
+}
+
+.notification h3 {
+    width: 100%;
+}
+
+.notif-content {
+    flex-grow: 1;
+}
+
+.notif-secondary-content {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.notif-secondary-content p {
+    flex-grow: 1;
+    font-size: 1.3rem;
 }
 
 .notification:hover {
@@ -672,11 +692,25 @@ footer {
   border: 0.3rem solid rgba(from var(--dark-glass) r g b / 75%);
 }
 
-#blank-pfp, #bio-pic, #match-heart, #flag, #withdraw {
+.notification img {
   width: 100px;
   height: auto;
   float: left;
   padding-right: 35px;
+}
+
+.delete-button {
+    height: 3rem;
+    width: 3rem;
+    background: none;
+    border: 2px solid var(--black);
+    color: var(--black);
+}
+
+.delete-button:hover {
+    background: none;
+    font-weight: 900;
+    color: var(--black);
 }
 
 /* T&Cs Styling */
@@ -737,8 +771,8 @@ footer {
 .admin-sidebar {
   width: 250px;
   height: 100vh;
-  background-color: var(--purple); 
-  color: var(--white); 
+  background-color: var(--purple);
+  color: var(--white);
   display: flex;
   flex-direction: column;
   text-align: center;
@@ -748,9 +782,9 @@ footer {
 
 .app-branding {
   margin: 1rem 0;
-  font-size: 2rem; 
+  font-size: 2rem;
   font-weight: bold;
-  color: var(--white); 
+  color: var(--white);
   text-align: center;
   margin-bottom: 20px;
   text-decoration: underline;
@@ -765,7 +799,7 @@ footer {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  border: 2px solid var(--black); 
+  border: 2px solid var(--black);
   background-color: var(--white);
   display: block;
   margin: 0 auto;
@@ -782,7 +816,7 @@ footer {
 .admin-details p {
   margin: 5px 0;
   font-size: 14px;
-  color: var(--white); 
+  color: var(--white);
 }
 
 .admin-menu {
@@ -792,16 +826,16 @@ footer {
 }
 
 .admin-menu li {
-  margin-bottom: 10px; 
+  margin-bottom: 10px;
 }
 
 .menu-item {
   width: 85%;
   padding: 0.25rem;
-  background-color: transparent; 
-  color: var(--white2); 
+  background-color: transparent;
+  color: var(--white2);
   text-decoration: none;
-  border: 2px solid var(--white2); 
+  border: 2px solid var(--white2);
   border-radius: 0.5rem;
   text-align: center;
   font-weight: bold;
@@ -809,8 +843,8 @@ footer {
 }
 
 .menu-item:hover {
-  background-color: var(--green); 
-  color: var(--white); 
+  background-color: var(--green);
+  color: var(--white);
 }
 
 /* Logout Button */
@@ -823,8 +857,8 @@ footer {
   width: 90%;
   padding: 0.25rem;
   margin: 0.5rem;
-  color: var(--white); 
-  border: 2px solid var(--white2); 
+  color: var(--white);
+  border: 2px solid var(--white2);
   border-radius: 5px;
   cursor: pointer;
   text-align: center;
@@ -855,9 +889,9 @@ footer {
 .stat-card {
   width: 10rem;
   height: 6rem;
-  background: var(--white); 
+  background: var(--white);
   padding: 15px;
-  border: 2px solid var(--white2); 
+  border: 2px solid var(--white2);
   text-align: left;
   display: flex;
   align-items: center;
@@ -867,7 +901,7 @@ footer {
 .stat-number {
   font-size: 24px;
   font-weight: bold;
-  color: var(--black); 
+  color: var(--black);
 }
 
 /* Global Mentee Limit */
@@ -879,7 +913,7 @@ footer {
 .limit-setting h3 {
   text-decoration: underline;
   font-weight: bold;
-  color: var(--black); 
+  color: var(--black);
 }
 
 .limit-setting input {
@@ -887,7 +921,7 @@ footer {
   text-align: center;
   font-size: 18px;
   font-weight: bold;
-  border: 2px solid var(--white2); 
+  border: 2px solid var(--white2);
 }
 
 /* Student Report Section */
@@ -898,11 +932,11 @@ footer {
 .reports-section h3 {
   font-weight: bold;
   text-decoration: underline;
-  color: var(--black); 
+  color: var(--black);
 }
 
 .reports-container {
-  border: 2px solid var(--black); 
+  border: 2px solid var(--black);
   padding: 10px;
   min-height: 150px;
 }

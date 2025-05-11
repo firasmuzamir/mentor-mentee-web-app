@@ -10,6 +10,8 @@ class MatchingRequest < Sequel::Model(:matching_requests)
       request.mentor_id = mentor_id
       request.application_message = message
       request.save_changes
+
+      Notification.send_notif(mentor_id, 5)
     else
       raise DuplicateError,
             "A confirmed match already exists for the mentee with id: #{mentee_id}, and mentor with id: #{mentor_id}"
@@ -21,9 +23,9 @@ class MatchingRequest < Sequel::Model(:matching_requests)
     !MatchingRequest.where(mentee_id: mentee_id, mentor_id: mentor_id).empty?
   end
 
-  def self.confirm_request(mentee_id)
-    request = MatchingRequest.where(mentee_id: mentee_id).first
-    raise NotFoundError, "Request not found for mentee_id #{mentee_id}" if request.nil?
+  def self.confirm_request(mentee_id, mentor_id)
+    request = MatchingRequest.where(mentee_id: mentee_id, mentor_id: mentor_id).first
+    raise NotFoundError, "Request not found for mentee_id #{mentee_id}, mentor_id #{mentor_id}" if request.nil?
 
     MatchedUser.create_match(mentee_id, request.mentor_id)
     request.destroy

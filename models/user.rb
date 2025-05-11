@@ -80,6 +80,10 @@ class User < Sequel::Model
     User.where(user_type: 2).all
   end
 
+  def notifications
+    Notification.where(user_id: id)
+  end
+
   # Throws an error if not authorised, and this is caught in the login_controller
   def self.authenticate(email, password)
     user = where(email: email).first

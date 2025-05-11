@@ -10,6 +10,12 @@ RSpec.describe MatchingRequest do
         end
         expect(described_class.request_exists(3, 7)).to be true
       end
+
+      it 'sends a notification to the mentor' do
+        assert_record_created(Notification) do
+          described_class.create_match_request(3, 7, "Please match with me :)")
+        end
+      end
     end
 
     context 'when invalid mentee and mentor IDs are provided' do
@@ -44,11 +50,11 @@ RSpec.describe MatchingRequest do
     context 'when the request exists' do
       it 'promotes the request to a confirmed match' do
         assert_record_deleted(described_class) do
-          described_class.confirm_request(5)
+          described_class.confirm_request(5, 8)
         end
 
         assert_record_created(MatchedUser) do
-          described_class.confirm_request(6)
+          described_class.confirm_request(6, 7)
         end
       end
     end
@@ -56,8 +62,8 @@ RSpec.describe MatchingRequest do
     context 'when the request does not exist' do
       it 'raises an exception' do
         expect do
-          described_class.confirm_request(3)
-        end.to raise_error(NotFoundError, 'Request not found for mentee_id 3')
+          described_class.confirm_request(3, 8)
+        end.to raise_error(NotFoundError, 'Request not found for mentee_id 3, mentor_id 8')
       end
     end
   end

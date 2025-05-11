@@ -35,6 +35,7 @@ post '/signup' do
 
       if User.valid_password?(params['password'])
         user.save_changes
+        Notification.send_signup_notif(user.id)
 
         # TODO! make this require admin confirmation
         if params["mentor"]

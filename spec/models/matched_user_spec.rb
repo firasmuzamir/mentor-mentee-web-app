@@ -10,6 +10,12 @@ RSpec.describe MatchedUser do
         end
         expect(described_class.match_exists(3, 7)).to be true
       end
+
+      it 'sends a notification to the mentee and mentor' do
+        assert_model_dataset_changed(Notification, 2) do
+          described_class.create_match(3, 7)
+        end
+      end
     end
 
     context 'when invalid mentee and mentor IDs are provided' do
