@@ -17,6 +17,13 @@ RSpec.describe "Signup" do
 
         assert_redirect("login")
       end
+
+      it 'sends a notification' do
+        assert_record_created(Notification) do
+          post '/signup',
+               { email: "mentee7@test.com", password: "Mentee7!!", confirm_password: "Mentee7!!", terms: "on" }
+        end
+      end
     end
 
     context 'when user enters valid mentor credentials' do
@@ -34,6 +41,13 @@ RSpec.describe "Signup" do
         end
 
         assert_redirect("login")
+      end
+
+      it 'sends a notification' do
+        assert_record_created(Notification) do
+          post '/signup',
+               { email: "mentee7@test.com", password: "Mentee7!!", confirm_password: "Mentee7!!", terms: "on" }
+        end
       end
     end
 

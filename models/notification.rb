@@ -24,6 +24,7 @@ class Notification < Sequel::Model(:notifications)
 
   def self.delete_notif(notif_id)
     raise NotFoundError if Notification.where(id: notif_id).empty?
+
     notif = Notification.with_pk!(notif_id)
     notif.destroy
   end

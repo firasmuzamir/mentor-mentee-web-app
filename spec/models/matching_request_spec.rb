@@ -10,6 +10,12 @@ RSpec.describe MatchingRequest do
         end
         expect(described_class.request_exists(3, 7)).to be true
       end
+
+      it 'sends a notification to the mentor' do
+        assert_record_created(Notification) do
+          described_class.create_match_request(3, 7, "Please match with me :)")
+        end
+      end
     end
 
     context 'when invalid mentee and mentor IDs are provided' do
