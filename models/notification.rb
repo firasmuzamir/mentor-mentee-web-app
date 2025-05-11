@@ -18,7 +18,7 @@ class Notification < Sequel::Model(:notifications)
     send_notif(user_id, notif_type)
   end
 
-  def self.send_signed_up_notif(user_id)
+  def self.send_signup_notif(user_id)
     send_notif(user_id, 2)
   end
 

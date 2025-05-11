@@ -10,6 +10,8 @@ class MatchingRequest < Sequel::Model(:matching_requests)
       request.mentor_id = mentor_id
       request.application_message = message
       request.save_changes
+
+      Notification.send_notif(mentor_id, 5)
     else
       raise DuplicateError,
             "A confirmed match already exists for the mentee with id: #{mentee_id}, and mentor with id: #{mentor_id}"

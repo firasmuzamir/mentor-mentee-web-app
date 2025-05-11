@@ -8,6 +8,9 @@ class MatchedUser < Sequel::Model(:matched_users)
     match.mentee_id = mentee_id
     match.mentor_id = mentor_id
     match.save_changes
+
+    Notification.send_matched_notif(mentee_id)
+    Notification.send_matched_notif(mentor_id)
   end
 
   # TODO! Helper method for record existing?
