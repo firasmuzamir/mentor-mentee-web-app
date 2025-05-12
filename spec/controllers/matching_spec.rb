@@ -36,15 +36,15 @@ RSpec.describe "Matching" do
   describe 'POST /matching/next_mentee' do
     context 'when the session variable is set' do
       it 'increments the parameter and redirects to my_mentees page' do
-        post '/matching/next_mentee', {}, { 'rack.session' => { user_index: 1, user: User.with_pk!(7) } }
-        assert_redirect("matching/my_mentees?number=2")
+        post '/matching/next_mentee', { at_max: false }, { 'rack.session' => { user_index: 1, user: User.with_pk!(7) } }
+        assert_redirect("matching/my_mentees?number=2&at_max=false")
       end
     end
 
     context 'when the session is not set' do
       it 'sets the parameter to 0 and redirects to my_mentees page' do
-        post '/matching/next_mentee', {}, { 'rack.session' => { user: User.with_pk!(7) } }
-        assert_redirect("matching/my_mentees?number=0")
+        post '/matching/next_mentee', { at_max: false }, { 'rack.session' => { user: User.with_pk!(7) } }
+        assert_redirect("matching/my_mentees?number=0&at_max=false")
       end
     end
   end
@@ -52,15 +52,15 @@ RSpec.describe "Matching" do
   describe 'POST /matching/prev_mentee' do
     context 'when the session variable is set' do
       it 'decrements the parameter and redirects to my_mentees page' do
-        post '/matching/prev_mentee', {}, { 'rack.session' => { user_index: 1, user: User.with_pk!(7) } }
-        assert_redirect("matching/my_mentees?number=0")
+        post '/matching/prev_mentee', { at_max: false }, { 'rack.session' => { user_index: 1, user: User.with_pk!(7) } }
+        assert_redirect("matching/my_mentees?number=0&at_max=false")
       end
     end
 
     context 'when the session is not set' do
       it 'sets the parameter to 0 and redirects to my_mentees page' do
-        post '/matching/prev_mentee', {}, { 'rack.session' => { user: User.with_pk!(7) } }
-        assert_redirect("matching/my_mentees?number=0")
+        post '/matching/prev_mentee', { at_max: false }, { 'rack.session' => { user: User.with_pk!(7) } }
+        assert_redirect("matching/my_mentees?number=0&at_max=false")
       end
     end
   end

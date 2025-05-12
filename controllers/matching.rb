@@ -190,7 +190,8 @@ post "/matching/prev_mentee" do
                else
                  0
                end
-  redirect "/matching/my_mentees?number=#{prev_index}"
+  max_mentees_reached = params.fetch("at_max", nil) == "true"
+  redirect "/matching/my_mentees?number=#{prev_index}&at_max=#{max_mentees_reached}"
 end
 
 post "/matching/next_mentee" do
@@ -199,7 +200,8 @@ post "/matching/next_mentee" do
                else
                  0
                end
-  redirect "/matching/my_mentees?number=#{next_index}"
+  max_mentees_reached = params.fetch("at_max", nil) == "true"
+  redirect "/matching/my_mentees?number=#{next_index}&at_max=#{max_mentees_reached}"
 end
 
 post "/matching/request" do

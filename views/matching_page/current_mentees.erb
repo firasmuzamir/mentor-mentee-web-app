@@ -49,6 +49,7 @@
 
           <div id="matching-buttons">
             <form action="/matching/prev_mentee" method="POST">
+              <input type="hidden" name="at_max" value="<%= @max_mentees_reached %>">
               <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
             </form>
 
@@ -58,6 +59,7 @@
             </div>
 
             <form action="/matching/next_mentee" method="POST">
+              <input type="hidden" name="at_max" value="<%= @max_mentees_reached %>">
               <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
             </form>
           </div>
