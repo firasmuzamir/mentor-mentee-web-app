@@ -30,4 +30,12 @@ RSpec.describe Mentor do
       expect(mentor.requested).to eq([Mentee.with_pk!(6)])
     end
   end
+
+  describe 'getting years of experience' do
+    it 'returns the number of years of experience' do
+      mentor = described_class.with_pk! (7)
+      years = TimeDifference.between(Date.new(2020, 1, 1), Date.today).in_years.floor
+      expect(mentor.years_of_exp).to eq(years)
+    end
+  end
 end

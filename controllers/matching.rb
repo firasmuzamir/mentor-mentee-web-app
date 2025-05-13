@@ -42,10 +42,10 @@ get "/matching" do
         @can_increment = session[:user_index] < @users_to_display.count - 1
         @can_decrement = session[:user_index].positive?
 
-        if MatchingRequest.request_exists(current_user_id, @current_mentor.id)
+        if MatchingRequest.request_exists(@user_using.id, @current_mentor.id)
           @request_button_text = "Requested"
           @request_button_modifiers = 'disabled class="disabled-button"'
-        elsif MatchedUser.match_exists(current_user_id, @current_mentor.id)
+        elsif MatchedUser.match_exists(@user_using.id, @current_mentor.id)
           @request_button_text = "Matched"
           @request_button_modifiers = 'disabled class="disabled-button"'
         else
@@ -59,7 +59,8 @@ get "/matching" do
     else
       @mentor = User.from_mentor(my_mentor)
       @flags = Flag.user_flags(@mentor.id)
-      @badge_date = my_mentor.experienced_mentor_since
+      @badge_date = mentor.experienced_mentor_since
+      @years_of_exp = mentor.years_of_exp
 
       if WithdrawRequest.request_exists(session[:user].id, @mentor.id)
         @withdraw_button_text = "Withdraw Requested"
