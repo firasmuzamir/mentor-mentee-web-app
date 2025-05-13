@@ -9,12 +9,12 @@ post "/login" do
   begin
     user = User.authenticate(@email, @password)
     flash[:success] = "Logged in!"
-    logger.info "Successfuly logged in user: #{user.inspect}"
-    session["user"] = user
+    logger.info "Successfuly logged in user with id: #{current_user_id}"
+    session[:user] = user
     redirect '/profile'
   rescue CredentialError => e
-    logger.warn "Invalid Credentials entered"
-    flash[:error] = "Login error: #{e}"
+    logger.info "Invalid Credentials entered, caught: #{e.message}"
+    flash[:error] = "Login error: #{e.message}"
     # using erb causes problems with the flash storage
     # TODO! can this be fixed still using erb? As it preserves data entered
     redirect "/login"
@@ -22,7 +22,7 @@ post "/login" do
 end
 
 post "/logout" do
-  logger.info "Logging out a user"
+  logger.info "Logging out user with id: #{current_user_id}, and clearing session"
   session.clear
   redirect "/home"
 end

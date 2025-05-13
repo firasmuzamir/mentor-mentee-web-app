@@ -1,0 +1,20 @@
+<%= erb :"common/html_header" %>
+
+<body>
+  <%= erb :navbar %>
+
+  <main>
+    <h1 class="pageheader">Matching</h1>
+
+    <div class="flex-container matching-container glass-panel">
+      <h1>No Mentees available to match</h1>
+    </div>
+
+    <%= erb :"matching_page/mentor_navbar" %>
+
+  </main>
+
+  <%= erb :"common/footer" %>
+</body>
+
+</html>

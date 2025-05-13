@@ -9,7 +9,7 @@ NOTIF_IMAGES = {
   [3, 4] => "flag_outline.png",
   [5, 6, 7, 13] => "heart_outline.png",
   [8, 9, 10, 11, 12] => "broken_outline.png"
-}
+}.freeze
 
 def lookup_image(notification_type)
   NOTIF_IMAGES.find { |keys, _| keys.include?(notification_type) }&.last
@@ -30,6 +30,8 @@ end
 
 post "/notifications/delete_notif" do
   notify_id = params["id"]
+
   Notification.delete_notif(notify_id)
+  logger.info "Deleted a notification"
   redirect "/notifications"
 end

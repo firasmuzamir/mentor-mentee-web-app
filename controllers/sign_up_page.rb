@@ -13,28 +13,24 @@ post '/signup' do
       if str_email_address?(params['email'])
         user.email = params['email']
       else
-        @error = "Invalid email entered."
-
-        @title = "Signup"
-
-        logger.warn @error
-        return erb :sign_up_page
+        flash[:error] = "Invalid email entered, make sure it is spelled correctly"
+        logger.info "Display name was either empty, or contained numbers or symbols"
+        redirect "/signup"
       end
       begin
         user.display_name = params['username']
       rescue NameError
-        @error = "Invalid display name, make sure you don't enter symbols or numbers."
-
-        @title = "Signup"
-
-        logger.warn @error
-        return erb :sign_up_page
+        flash[:error] = "Invalid display name, make sure you don't enter symbols or numbers, and that it isn't empty"
+        logger.info "Display name was either empty, or contained numbers or symbols"
+        redirect "/signup"
       end
       user.password = hash_password(params['password'])
       user.user_type = params["mentor"] ? 0 : 1 # Checkbox in form corresponds with id in user_type table
 
       if User.valid_password?(params['password'])
         user.save_changes
+        user_type = params["mentor"] ? "mentor" : "mentee"
+        logger.info "Created a new #{user_type} account with id: #{user.id}, email: #{user.email} and username: #{user.display_name}"
         Notification.send_signup_notif(user.id)
 
         # TODO! make this require admin confirmation
@@ -50,28 +46,19 @@ post '/signup' do
 
         redirect '/login'
       else
-        @error = "8+ characters, an uppercase, a lowercase letter, a number, and a special character !@#$%^&* needed"
-        puts "ERROR OCCURRED #{@error}"
-
-        @title = "Signup"
-
-        logger.warn @error
-        return erb :sign_up_page
+        flash[:error] =
+          "Passwords need 8+ characters, an uppercase and lowercase letter, a number, and one of these '!@#$%^&*' special characters"
+        logger.info "Password security rejected in signup page"
+        redirect "/signup"
       end
     else
-      @error = "Passwords do not match."
-
-      @title = "Signup"
-
-      logger.warn @error
-      return erb :sign_up_page
+      logger.info "Passwords entered in signup page do not match"
+      flash[:error] = "Passwords do not match."
+      redirect "/signup"
     end
   else
-    @error = "You must agree to the terms and conditions"
-
-    @title = "Signup"
-
-    logger.warn @error
-    return erb :sign_up_page
+    logger.info "User did not agree to T&Cs in signup page"
+    flash[:error] = "You must agree to the T&Cs in order to create an account"
+    redirect "/signup"
   end
 end

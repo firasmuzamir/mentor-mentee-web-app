@@ -1,6 +1,6 @@
 get "/matching" do
   check_login
-  @user_using = session["user"]
+  @user_using = session[:user]
 
   # TODO! split each distinct page to its own function for readability.
   if @user_using.mentee?
@@ -15,16 +15,9 @@ get "/matching" do
         erb :'matching_page/on_wl'
       else
         num_param = params.fetch("number", nil)
+        session_from_param(:user_index, num_param, 0, &:to_i)
 
-        if num_param.nil?
-          session[:user_index] = 0 if session[:user_index].nil?
-        else
-          session[:user_index] = num_param.to_i
-        end
-
-        session[:user_index] = session[:user_index].to_i
-
-        @users_to_display = User.all_mentors
+        @users_to_display = User.mentors
 
         if @users_to_display.empty?
           @current_mentor = nil
@@ -43,10 +36,10 @@ get "/matching" do
         @can_increment = session[:user_index] < @users_to_display.count - 1
         @can_decrement = session[:user_index].positive?
 
-        if MatchingRequest.request_exists(session[:user].id, @current_mentor.id)
+        if MatchingRequest.request_exists(current_user_id, @current_mentor.id)
           @request_button_text = "Requested"
           @request_button_modifiers = 'disabled class="disabled-button"'
-        elsif MatchedUser.match_exists(session[:user].id, @current_mentor.id)
+        elsif MatchedUser.match_exists(current_user_id, @current_mentor.id)
           @request_button_text = "Matched"
           @request_button_modifiers = 'disabled class="disabled-button"'
         else
@@ -81,21 +74,10 @@ get "/matching" do
     redirect "/matching/my_mentees?at_max=true" if @mentor.max_mentees_reached?
 
     num_param = params.fetch("number", nil)
-
-    # TODO! write a function for mapping nil values with defaults, used for this parameter setting elsewhere
-    if num_param.nil?
-      session[:user_index] = 0 if session[:user_index].nil?
-    else
-      session[:user_index] = num_param.to_i
-    end
+    session_from_param(:user_index, num_param, 0, &:to_i)
 
     waiting_param = params.fetch("wl", nil)
-
-    if waiting_param.nil?
-      session[:viewing_waiting] = false if session[:viewing_waiting].nil?
-    else
-      session[:viewing_waiting] = waiting_param == 'true'
-    end
+    session_from_param(:viewing_waiting, waiting_param, false, &->(param) { param == 'true' })
 
     @waiting_list = session[:viewing_waiting]
 
@@ -106,9 +88,8 @@ get "/matching" do
                         end
 
     if @users_to_display.empty?
-      @current_mentee = nil
       @title = "Matching"
-      return erb :'matching_page/mentor_match_mentee' # Used return to end the method here
+      return erb :'matching_page/no_mentees'
     end
 
     # Ensuring that preserved index is in bounds for the array
@@ -136,13 +117,7 @@ end
 get "/matching/my_mentees" do
   check_login
   num_param = params.fetch("number", nil)
-
-  # TODO! Another candidate for nil mapping
-  if num_param.nil?
-    session[:user_index] = 0 if session[:user_index].nil?
-  else
-    session[:user_index] = num_param.to_i
-  end
+  session_from_param(:user_index, num_param, 0, &:to_i)
 
   current_mentor = Mentor.from_user(session[:user])
 
@@ -165,41 +140,26 @@ end
 
 # Post routes used so users cannot increment past the size of array and cause an out of bounds error
 post "/matching/prev" do
-  # TODO! Nil mapping
-  prev_index = if session[:user_index]
-                 session[:user_index] - 1
-               else
-                 0
-               end
+  # Here, if the session variable is nil, it will be set to 0, otherwise subtract 1
+  # See the documentation of the method for more info
+  prev_index = unwrap_with(session[:user_index], 0, &->(x) { x - 1 })
   redirect "/matching?number=#{prev_index}"
 end
 
 post "/matching/next" do
-  next_index = if session[:user_index]
-                 session[:user_index] + 1
-               else
-                 0
-               end
+  next_index = unwrap_with(session[:user_index], 0, &->(x) { x + 1 })
   redirect "/matching?number=#{next_index}"
 end
 
 # Distinguished from the others, as this is for the my_mentees page
 post "/matching/prev_mentee" do
-  prev_index = if session[:user_index]
-                 session[:user_index] - 1
-               else
-                 0
-               end
+  prev_index = unwrap_with(session[:user_index], 0, &->(x) { x - 1 })
   max_mentees_reached = params.fetch("at_max", nil) == "true"
   redirect "/matching/my_mentees?number=#{prev_index}&at_max=#{max_mentees_reached}"
 end
 
 post "/matching/next_mentee" do
-  next_index = if session[:user_index]
-                 session[:user_index] + 1
-               else
-                 0
-               end
+  next_index = unwrap_with(session[:user_index], 0, &->(x) { x + 1 })
   max_mentees_reached = params.fetch("at_max", nil) == "true"
   redirect "/matching/my_mentees?number=#{next_index}&at_max=#{max_mentees_reached}"
 end
@@ -208,20 +168,24 @@ post "/matching/request" do
   message = params["application_message"]
 
   MatchingRequest.create_match_request(session[:user].id, params[:mentor_id], message)
+  logger.info "Creating a match request between mentee with id #{current_user_id} and mentor with id #{params[:mentor_id]}"
   redirect back
 end
 
 post "/matching/accept" do
   if session[:viewing_waiting]
     WaitingUser.take_on(params[:mentee_id], session[:user].id)
+    logger.info "Mentor with id #{session[:user].id} took on mentee with id #{params[:mentee_id]} from waiting list"
   else
     MatchingRequest.confirm_request(params[:mentee_id], session[:user].id)
+    logger.info "Confirmed a match request between mentee with id #{params[:mentee_id]} and mentor with id #{session[:user].id}"
   end
   redirect back
 end
 
 post "/matching/reject" do
   MatchingRequest.where(mentee_id: params[:mentee_id]).delete
+  logger.info "Denied a match request between mentee with id #{params[:mentee_id]} and mentor with id #{session[:user].id}"
   redirect back
 end
 
@@ -229,6 +193,7 @@ post "/matching/report" do
   message = params["report_reason"]
 
   ReportedUser.create_report(params[:id], message)
+  logger.info "Created a report with id #{params[:id]} and message #{message}"
   redirect back
 end
 
@@ -236,6 +201,7 @@ post "/matching/withdraw" do
   message = params["withdraw_reason"]
 
   WithdrawRequest.create_withdraw_request(session[:user].id, params[:id], message)
+  logger.info "Mentor with id #{session[:user].id} requested to withdraw from mentee with id #{params[:id]} with reason #{message}"
   redirect back
 end
 

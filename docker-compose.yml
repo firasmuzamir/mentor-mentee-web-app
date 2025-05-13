@@ -12,6 +12,7 @@ services:
       - "4567:4567"
 
     environment:
-      - RACK_ENV=production
+      # Via the `MODE` env variable, you can run either development or production mode
+      - RACK_ENV=${MODE:-production} # Sets default to production
 
     container_name: sinatra-server

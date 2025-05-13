@@ -5,6 +5,12 @@ RSpec.describe User do
     it "returns the correct age in years" do
       expect(described_class.mock.age).to eq(25)
     end
+
+    it "returns nil if dob is nil" do
+      user = described_class.mock
+      user.dob = nil
+      expect(user.age).to be_nil
+    end
   end
 
   describe 'mentee?' do
@@ -66,14 +72,14 @@ RSpec.describe User do
           described_class.with_pk!(6)
         ]
 
-        expect(described_class.all_mentees).to eq(expected)
+        expect(described_class.mentees).to eq(expected)
       end
     end
 
     context 'when mentors are required' do
       it 'returns the mentors' do
         expected = [described_class.with_pk!(7), described_class.with_pk!(8)]
-        expect(described_class.all_mentors).to eq(expected)
+        expect(described_class.mentors).to eq(expected)
       end
     end
 
