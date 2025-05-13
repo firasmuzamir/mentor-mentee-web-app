@@ -64,7 +64,7 @@ RSpec.describe Mentee do
       it 'returns false' do
         user = User.new
 
-        mentee = Mentee.new
+        mentee = described_class.new
         mentee.id = user.id
         mentee.goals = "testing"
         mentee.unmatched_since = Date.today.strftime('%d-%m-%Y')
@@ -77,7 +77,7 @@ RSpec.describe Mentee do
       it 'returns true' do
         user = User.new
 
-        mentee = Mentee.new
+        mentee = described_class.new
         mentee.id = user.id
         mentee.goals = "testing"
         mentee.unmatched_since = (Date.today - 14).strftime('%d-%m-%Y') # Two weeks ago
