@@ -16,6 +16,41 @@ RSpec.describe WaitingUser do
     end
   end
 
+  describe 'creating a waiting user' do
+    context 'when given a valid mentee ID' do
+      it 'creates the waiting user' do
+        assert_record_created(described_class) do
+          described_class.create_waiting_user(6)
+        end
+      end
+    end
+
+    context 'when given an invalid mentee ID' do
+      it 'raises an exception' do
+        expect do
+          described_class.create_waiting_user(7) # A mentor
+        end.to raise_error(NotFoundError, "Could not find a mentee with id 7")
+      end
+    end
+
+    context 'when given a mentee ID of a mentee who is already matched' do
+      it 'raises an exception' do
+        expect do
+          described_class.create_waiting_user(1) # A mentor
+        end.to raise_error(DuplicateError, "A confirmed match already exists for the mentee with id: 1")
+      end
+    end
+
+    context 'when given a mentee ID of a mentee already on the waiting list' do
+      it 'raises an exception' do
+        expect do
+          described_class.create_waiting_user(3)
+        end.to raise_error(Sequel::UniqueConstraintViolation)
+        expect(Mentee.with_pk!(3).on_wl?).to be true
+      end
+    end
+  end
+
   describe 'taking on a mentee' do
     context 'when a valid mentor takes on a valid mentee' do
       it 'promotes the waiting user to a confirmed match' do
