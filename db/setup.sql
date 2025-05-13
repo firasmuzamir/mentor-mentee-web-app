@@ -7,22 +7,22 @@ INSERT INTO user_types VALUES(2, 'Admin');
 INSERT INTO app_settings VALUES('max_mentees', '6'); -- The default amount of max mentees
 
 --Mentees (6)
-INSERT INTO users VALUES(1, 'mentee@test.com', 'mentee1', 'cd7c4ea25a2e7ee7308894562a69a98fe820119d14eed380f653597a4b872598', NULL, NULL, 1, replace(replace('Hi, I''m mentee1 and this is some information about me.\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
+INSERT INTO users VALUES(1, 'mentee@test.com', 'mentee1', 'cd7c4ea25a2e7ee7308894562a69a98fe820119d14eed380f653597a4b872598', '01-01-2006', NULL, 1, replace(replace('Hi, I''m mentee1 and this is some information about me.\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
 INSERT INTO mentees VALUES(1, 'My Goals are to improve at networking', NULL);
 
-INSERT INTO users VALUES(2, 'mentee2@test.com', 'mentee2', '1a7029b45ccfb67cfb1370ad1d86e27ec4856280b4fd5cb5d0e1f6a4c39aab29', NULL, NULL, 1, replace(replace('Hi, I''m mentee2 and this is a slightly different description.\r\nAnd then this is some more information about me!','\r',char(13)),'\n',char(10)));
+INSERT INTO users VALUES(2, 'mentee2@test.com', 'mentee2', '1a7029b45ccfb67cfb1370ad1d86e27ec4856280b4fd5cb5d0e1f6a4c39aab29', '01-01-2007', NULL, 1, replace(replace('Hi, I''m mentee2 and this is a slightly different description.\r\nAnd then this is some more information about me!','\r',char(13)),'\n',char(10)));
 INSERT INTO mentees VALUES(2, 'My Goals are to pass algorithms and data structures', NULL);
 
-INSERT INTO users VALUES(3, 'mentee3@test.com', 'mentee3', '76d34f00f652bac0cba372816b1b20acccf8ca3293f1f480fdbefe5865bcae40', NULL, NULL, 1, replace(replace('Hi, I''m mentee3 and this is a short description','\r',char(13)),'\n',char(10)));
+INSERT INTO users VALUES(3, 'mentee3@test.com', 'mentee3', '76d34f00f652bac0cba372816b1b20acccf8ca3293f1f480fdbefe5865bcae40', '01-01-2005', NULL, 1, replace(replace('Hi, I''m mentee3 and this is a short description','\r',char(13)),'\n',char(10)));
 INSERT INTO mentees VALUES(3, 'My Goals are to stop crying after the miro assignment', NULL);
 
-INSERT INTO users VALUES(4, 'mentee4@test.com', 'mentee4', 'c3891bf523d51e1bf8474170ff1107e1ad03cb5cbc2ce48e68c97ba9817a994d', NULL, NULL, 1, replace(replace('Hi, I''m mentee4 and this is some information about me.\r\nThis is some more information about me!\r\nThis is some more information about me!\r\nThis is some more information about me!\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
+INSERT INTO users VALUES(4, 'mentee4@test.com', 'mentee4', 'c3891bf523d51e1bf8474170ff1107e1ad03cb5cbc2ce48e68c97ba9817a994d', '01-01-2002', NULL, 1, replace(replace('Hi, I''m mentee4 and this is some information about me.\r\nThis is some more information about me!\r\nThis is some more information about me!\r\nThis is some more information about me!\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
 INSERT INTO mentees VALUES(4, 'My Goals are to finish the java assignment', NULL);
 
-INSERT INTO users VALUES(5, 'mentee5@test.com', 'mentee5', '68ac2c14bc06fb54c0816ef490427f5c2e140fb93115f88e5d19e8b54f0e97eb', NULL, NULL, 1, replace(replace('Hi, I''m mentee5 and this is some information about me.\r\nI want to finish this assignment with a really good mark, here is me crowding out the line with my description: ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~~ ~ ~ ~  ~~ ~ ~ ~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~~ ~~ ~ ~~ ~~ ~~ ~ ~ ~~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~~ ~ ~~ ~~ ','\r',char(13)),'\n',char(10)));
+INSERT INTO users VALUES(5, 'mentee5@test.com', 'mentee5', '68ac2c14bc06fb54c0816ef490427f5c2e140fb93115f88e5d19e8b54f0e97eb', '01-01-2001', NULL, 1, replace(replace('Hi, I''m mentee5 and this is some information about me.\r\nI want to finish this assignment with a really good mark, here is me crowding out the line with my description: ~ ~~ ~ ~ ~ ~ ~ ~ ~ ~ ~~ ~ ~~ ~ ~ ~  ~~ ~ ~ ~ ~~ ~~ ~~ ~ ~~ ~~ ~~ ~~~ ~~ ~ ~~ ~~ ~~ ~ ~ ~~~ ~~ ~~ ~ ~~ ~~ ~~ ~~ ~~ ~~ ~~ ~ ~~ ~ ~~ ~~ ','\r',char(13)),'\n',char(10)));
 INSERT INTO mentees VALUES(5, 'My Goals are to finish this assignment with a good mark', NULL);
 
-INSERT INTO users VALUES(6, 'mentee6@test.com', 'mentee6', '66c10ac26aa433ad72fcdd780c9031d5af81e2f1acbfbd8c7c8204a87a0105cb', NULL, NULL, 1, replace(replace('Hi, I''m mentee6 and this is some information about me.\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
+INSERT INTO users VALUES(6, 'mentee6@test.com', 'mentee6', '66c10ac26aa433ad72fcdd780c9031d5af81e2f1acbfbd8c7c8204a87a0105cb', '01-01-2000', NULL, 1, replace(replace('Hi, I''m mentee6 and this is some information about me.\r\nThis is some more information about me!','\r',char(13)),'\n',char(10)));
 INSERT INTO mentees VALUES(6, 'My Goals are to drop out of computer science', strftime('%d-%m-%Y', 'now')); -- Sets the date to the current date to ensure tests aren't broken
 
 
