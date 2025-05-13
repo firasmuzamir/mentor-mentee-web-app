@@ -5,13 +5,11 @@ RSpec.describe WaitingUser do
     context 'when calling the method' do
       it 'returns a list of all the mentees on the list' do
         list = described_class.mentees
-        expect(list.size).to eq(3)
+        expect(list.size).to eq(2)
         expect(list[0].id).to eq(3)
         expect(list[0].goals).to eq('My Goals are to stop crying after the miro assignment')
         expect(list[1].id).to eq(4)
         expect(list[1].goals).to eq('My Goals are to finish the java assignment')
-        expect(list[2].id).to eq(5)
-        expect(list[2].goals).to eq('My Goals are to finish this assignment with a good mark')
       end
     end
   end

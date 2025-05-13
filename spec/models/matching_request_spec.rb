@@ -49,13 +49,12 @@ RSpec.describe MatchingRequest do
   describe 'request confirmation' do
     context 'when the request exists' do
       it 'promotes the request to a confirmed match' do
-        assert_record_deleted(described_class) do
+        assert_record_created(MatchedUser) do
           described_class.confirm_request(5, 8)
         end
 
-        assert_record_created(MatchedUser) do
-          described_class.confirm_request(6, 7)
-        end
+        requests_for_user = described_class.where(mentee_id: 5)
+        expect(requests_for_user).to be_empty
       end
     end
 

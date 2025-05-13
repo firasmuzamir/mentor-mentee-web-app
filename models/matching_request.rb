@@ -34,6 +34,7 @@ class MatchingRequest < Sequel::Model(:matching_requests)
     end
 
     MatchedUser.create_match(mentee_id, request.mentor_id)
-    request.destroy
+    all_requests = MatchingRequest.where(mentee_id: mentee_id)
+    all_requests.destroy
   end
 end

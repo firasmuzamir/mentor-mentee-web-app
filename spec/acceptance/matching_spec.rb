@@ -15,7 +15,6 @@ RSpec.describe "Matching Page" do
       click_on "waiting-button"
       expect(page).to have_content "User 3"
       expect(page).to have_content "User 4"
-      expect(page).to have_content "User 5"
       expect(page).to have_content "Accept"
       expect(page).to have_content "Reject"
       expect(page).to have_content "Report"

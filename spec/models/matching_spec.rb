@@ -26,6 +26,19 @@ RSpec.describe MatchedUser do
       end
     end
   end
+
+  describe 'remove all matches' do
+    context 'when valid mentee and mentor IDs are provided' do
+      it 'clears the dataset, but notifies all users of the change' do
+        matches_count = described_class.count
+        # 2 Notifs per match, one for mentee, one for mentor
+        assert_model_dataset_changed(Notification, 2 * matches_count) do
+          described_class.remove_all_matches
+        end
+        expect(described_class.all).to be_empty
+      end
+    end
+  end
 end
 
 RSpec.describe MatchingRequest do

@@ -71,7 +71,6 @@ INSERT INTO matched_users VALUES(2, 7);
 -- mentee3, mentee4 and mentee5 are on the waiting list
 INSERT INTO waiting_users VALUES(3);
 INSERT INTO waiting_users VALUES(4);
-INSERT INTO waiting_users VALUES(5);
 -- mentee5 has requested to match with mentor2
 -- mentee6 has requested to match with mentor1
 INSERT INTO matching_requests VALUES(5, 8, 'Please accept me I''m desperate'); -- Escaping quote by doubling it
