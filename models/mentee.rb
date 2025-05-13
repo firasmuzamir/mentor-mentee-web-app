@@ -1,3 +1,6 @@
+require 'date'
+require "time_difference"
+
 # A Mentee references a User, but also stores the mentees personal goals
 class Mentee < Sequel::Model(:mentees)
   one_to_one :user, key: :id # Each one mentee is one user
@@ -24,6 +27,15 @@ class Mentee < Sequel::Model(:mentees)
 
   def on_wl?
     record_exists(WaitingUser, { id: id })
+  end
+
+  def should_be_on_wl?
+    return false if unmatched_since.nil?
+
+    date = Date.strptime(unmatched_since, "%d-%m-%Y")
+    weeks = TimeDifference.between(date, Date.today).in_weeks.floor
+
+    weeks >= 1
   end
 
   def application_message_for_mentor(mentor)

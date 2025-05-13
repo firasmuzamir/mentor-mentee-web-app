@@ -1,4 +1,5 @@
 require "rspec"
+require 'date'
 
 RSpec.describe Mentee do
   describe 'getting a matched mentor' do
@@ -54,6 +55,44 @@ RSpec.describe Mentee do
 
         expect(described_class.waiting_list).to eq(expected)
         expect(described_class.waiting_list.all?(&:on_wl?)).to be true
+      end
+    end
+  end
+
+  describe 'checking if the mentee needs moving to the waiting list' do
+    context 'when a mentee has been unmatched for less than a week' do
+      it 'returns false' do
+        user = User.new
+
+        mentee = Mentee.new
+        mentee.id = user.id
+        mentee.goals = "testing"
+        mentee.unmatched_since = Date.today.strftime('%d-%m-%Y')
+
+        expect(mentee.should_be_on_wl?).to be false
+      end
+    end
+
+    context 'when a mentee has been unmatched for over a week' do
+      it 'returns true' do
+        user = User.new
+
+        mentee = Mentee.new
+        mentee.id = user.id
+        mentee.goals = "testing"
+        mentee.unmatched_since = (Date.today - 14).strftime('%d-%m-%Y') # Two weeks ago
+
+        expect(mentee.should_be_on_wl?).to be true
+      end
+    end
+
+    context 'when a mentee is already matched or on the waiting list' do
+      it 'returns false' do
+        matched_mentee = described_class.with_pk!(1)
+        wl_mentee = described_class.with_pk!(3)
+
+        expect(matched_mentee.should_be_on_wl?).to be false
+        expect(wl_mentee.should_be_on_wl?).to be false
       end
     end
   end

@@ -7,13 +7,19 @@ get "/matching" do
 
     @mentee = Mentee.from_user(@user_using)
 
-    mentor = @mentee.mentor
+    my_mentor = @mentee.mentor
 
-    if mentor.nil?
+    if my_mentor.nil?
       if @mentee.on_wl?
         @title = "Waiting"
         erb :'matching_page/on_wl'
       else
+        # Check if they should be moved to the waiting list
+        if @mentee.should_be_on_wl?
+          WaitingUser.create_waiting_user(@mentee.id)
+          redirect "/matching"
+        end
+
         num_param = params.fetch("number", nil)
         session_from_param(:user_index, num_param, 0, &:to_i)
 
@@ -51,9 +57,9 @@ get "/matching" do
         erb :'matching_page/mentee_match_mentor'
       end
     else
-      @mentor = User.from_mentor(mentor)
+      @mentor = User.from_mentor(my_mentor)
       @flags = Flag.user_flags(@mentor.id)
-      @badge_date = mentor.experienced_mentor_since
+      @badge_date = my_mentor.experienced_mentor_since
 
       if WithdrawRequest.request_exists(session[:user].id, @mentor.id)
         @withdraw_button_text = "Withdraw Requested"
@@ -82,6 +88,11 @@ get "/matching" do
     @waiting_list = session[:viewing_waiting]
 
     @users_to_display = if @waiting_list
+                          # First go through and check if more mentees should be added to the wl
+                          Mentee.all.each do |mentee|
+                            WaitingUser.create_waiting_user(mentee.id) if mentee.should_be_on_wl?
+                          end
+
                           Mentee.waiting_list
                         else
                           @mentor.requested

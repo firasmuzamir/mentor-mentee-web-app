@@ -41,6 +41,7 @@ post '/signup' do
         else
           mentee = Mentee.new
           mentee.id = user.id
+          mentee.unmatched_since = Date.today.strftime('%d-%m-%Y')
           mentee.save_changes
         end
 

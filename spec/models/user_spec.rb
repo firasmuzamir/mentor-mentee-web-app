@@ -97,6 +97,7 @@ RSpec.describe User do
         mentee = Mentee.with_pk!(1)
         expected = described_class.with_pk!(1)
         expected[:goals] = "My Goals are to improve at networking"
+        expected[:unmatched_since] = nil
 
         expect(described_class.from_mentee(mentee)).to eq(expected)
       end

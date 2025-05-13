@@ -18,7 +18,8 @@ CREATE TABLE IF NOT EXISTS user_types (
 CREATE TABLE IF NOT EXISTS mentees (
     -- ON DELETE CASCADE means that if the user doesn't exist anymore the mentee will be deleted too
     id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
-    goals TEXT
+    goals TEXT,
+    unmatched_since TEXT
 );
 
 CREATE TABLE IF NOT EXISTS mentors (

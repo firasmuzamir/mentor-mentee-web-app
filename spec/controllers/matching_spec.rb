@@ -1,6 +1,20 @@
 require "rspec"
 
 RSpec.describe "Matching" do
+  describe 'GET /matching' do
+    context 'when a mentee who is not on the waiting list but needs moving to it' do
+      it 'adds them to the waiting list and redirects them to matching' do
+        user_to_move = User.with_pk!(6)
+        user_to_move.mentee.unmatched_since = (Date.today - 14).strftime('%d-%m-%Y') # Two weeks ago
+        user_to_move.mentee.save
+        expect(user_to_move.mentee.should_be_on_wl?).to be true
+        get '/matching', {}, { 'rack.session' => { user: user_to_move } }
+        assert_redirect("matching")
+        expect(user_to_move.mentee.on_wl?).to be true
+      end
+    end
+  end
+
   describe 'POST /matching/next' do
     context 'when the session variable is set' do
       it 'increments the parameter and redirects to match page' do

@@ -16,7 +16,11 @@
         </div>
 
         <% if @current_mentor.nil? %>
-          <% # Should we display a message here or not? # %>
+          <h1>There are no mentors to match with.</h1>
+          <p>
+            Please wait until a mentor becomes available. 
+            It may be that there are no registered mentors on the app yet, so please be patient while new users sign up :)
+          </p>
         <% else %>
         <div style="margin-left: 10px;">
           <div id="matching-preview">
