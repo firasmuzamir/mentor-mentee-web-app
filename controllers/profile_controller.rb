@@ -59,6 +59,38 @@ post "/store-bio" do
   redirect "/profile"
 end
 
+post "/store-goals" do
+  goals = params["goals"]
+
+  # Writing to database
+  # TODO! Do we need separate goal validation
+  begin valid_bio?(goals)
+        log_valid_user_update("goals", goals)
+        mentee = Mentee.from_user(session[:user])
+        mentee.update(goals: goals)
+  rescue BioError => e
+    flash[:error] = "Invalid Goals: #{e.message}"
+    log_invalid_user_update("goals", goals, e.message)
+  end
+  redirect "/profile"
+end
+
+post "/store-expertise" do
+  expertise = params["expertise"]
+
+  # Writing to database
+  # TODO! Do we need separate expertise validation
+  begin valid_bio?(expertise)
+        log_valid_user_update("expertise", expertise)
+        mentor = Mentor.from_user(session[:user])
+        mentor.update(expertise: expertise)
+  rescue BioError => e
+    flash[:error] = "Invalid Expertise: #{e.message}"
+    log_invalid_user_update("expertise", expertise, e.message)
+  end
+  redirect "/profile"
+end
+
 post "/store-max-mentees" do
   max_mentees = params["max_mentees"]
 

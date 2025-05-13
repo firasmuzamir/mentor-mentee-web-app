@@ -47,6 +47,14 @@
         </form>
       </div>
 
+      <h2 class="section-title">My Expertise</h2>
+      <%= erb :error %>
+
+      <form method="post" action="/store-expertise">
+          <textarea placeholder="Click to add text..." name="expertise"><%=h Mentor.from_user(@user).expertise %></textarea>
+          <button type="submit">Save</button>
+      </form>
+
       <% if !@flags.empty? || !@expmentor_since.nil? %>
         <div class="name-container">
           <h2 class="section-title">Flags/Badges:</h2>
@@ -59,7 +67,15 @@
           <% end %>
         </div>
       <% end %>
-    <% else %>
+    <% else # User is mentee %>
+        <h2 class="section-title">My Goals</h2>
+        <%= erb :error %>
+
+        <form method="post" action="/store-goals">
+            <textarea placeholder="Click to add text..." name="goals"><%=h Mentee.from_user(@user).goals %></textarea>
+            <button type="submit">Save</button>
+        </form>
+
       <% if !@flags.empty? %>
         <div class="name-container">
           <h2 class="section-title">Flags:</h2>

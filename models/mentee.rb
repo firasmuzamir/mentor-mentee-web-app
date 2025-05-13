@@ -12,6 +12,7 @@ class Mentee < Sequel::Model(:mentees)
   extend Util
 
   def self.from_user(user)
+    # TODO! raise not found if doesn't exist
     Mentee.where(id: user.id).first
   end
 
