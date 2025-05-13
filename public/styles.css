@@ -733,7 +733,7 @@ footer {
         background: none;
         border: none;
         float: right;
-        color: var(--red);
+        color: var(--purple);
         font-weight: bold;
     }
 
@@ -742,6 +742,10 @@ footer {
     left: 10%;
     right: 10%;
     border: 1px solid black;
+
+    li {
+      color: var(--purple);
+    }
 }
 
 /* Media changes for a bigger screen */
