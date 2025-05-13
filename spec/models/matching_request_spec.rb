@@ -31,7 +31,8 @@ RSpec.describe MatchingRequest do
       it 'raises an exception' do
         expect do
           described_class.create_match_request(5, 8, "Please match with me :)")
-        end.to raise_error(Sequel::UniqueConstraintViolation)
+        end.to raise_error(DuplicateError,
+                           "A match request already exists for the mentee with id: 5, and mentor with id: 8")
         expect(described_class.request_exists(5, 8)).to be true
       end
     end
