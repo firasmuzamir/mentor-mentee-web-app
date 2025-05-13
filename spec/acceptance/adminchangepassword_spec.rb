@@ -15,7 +15,7 @@ RSpec.describe "Admin Change Password" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin-dashboard")
+      assert_capybara_redirect("/adminchangepassword")
 
       visit "/adminchangepassword"
       fill_in "new_password", with: "admin1"
@@ -33,14 +33,14 @@ RSpec.describe "Admin Change Password" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin-dashboard")
+      assert_capybara_redirect("/adminchangepassword")
 
       visit "/adminchangepassword"
       fill_in "new_password", with: "newpassword"
       fill_in "confirm_new_password", with: "newpassword"
       click_on "Submit"
 
-      expect(page).to have_content "Password updated successfully!"
+      assert_capybara_redirect("/admin_dashboard")
     end
   end
 
@@ -51,7 +51,7 @@ RSpec.describe "Admin Change Password" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin-dashboard")
+      assert_capybara_redirect("/adminchangepassword")
 
       visit "/adminchangepassword"
       fill_in "new_password", with: "newpassword"

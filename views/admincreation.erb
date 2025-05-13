@@ -17,9 +17,13 @@
 
         <p>Email: <br/><input type="text" name="email" required /></p>
         <p>Preferred username: <br/><input type="text" name="username" required /></p>
-        <p>Password: <br/><input type="password" name="password" required /></p>
-        <p>Confirm password: <br/><input type="password" name="confirm_password" required /></p>
+        <p>Password: <br/><input type="password" name="password" value="<%= @randompassword %>" /></p>
+        <p>Confirm password: <br/><input type="password" name="confirm_password" value="<%= @randompassword %>" /></p>
         <p><input type="submit" value="Submit"></p>
+      </form>
+
+      <form method="GET" action="/generaterandompassword">
+        <p><input type='submit' value="Generate random password"></p>
       </form>
 
       <br>

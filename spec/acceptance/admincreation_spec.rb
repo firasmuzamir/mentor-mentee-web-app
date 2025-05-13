@@ -15,7 +15,12 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin-dashboard")
+      visit "/adminchangepassword"
+      fill_in "new_password", with: "newpassword"
+      fill_in "confirm_new_password", with: "newpassword"
+      click_on "Submit"
+
+      assert_capybara_redirect("/admin_dashboard")
 
       visit "/admincreation"
       fill_in "email", with: "adminrequestfail@test.com"
@@ -28,6 +33,29 @@ RSpec.describe "Admin Create Account" do
     end
   end
 
+  context "When valid email is matches the requested email and random generated password matches" do
+    it "Sends the request" do
+      visit "/adminlogin"
+      fill_in "email", with: "admin@test.com"
+      fill_in "password", with: "admin1"
+      click_on "Submit"
+
+      visit "/adminchangepassword"
+      fill_in "new_password", with: "newpassword"
+      fill_in "confirm_new_password", with: "newpassword"
+      click_on "Submit"
+
+      assert_capybara_redirect("/admin_dashboard")
+
+      visit "/admincreation"
+      fill_in "email", with: "adminrequestfail@test.com"
+      click_on "Generate random password"
+      click_on "Submit"
+
+      assert_capybara_redirect("/admincreation")
+    end
+  end
+
   context "When passwords do not match" do
     it "Sends the request" do
       visit "/adminlogin"
@@ -35,7 +63,12 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin-dashboard")
+      visit "/adminchangepassword"
+      fill_in "new_password", with: "newpassword"
+      fill_in "confirm_new_password", with: "newpassword"
+      click_on "Submit"
+
+      assert_capybara_redirect("/admin_dashboard")
 
       visit "/admincreation"
       fill_in "email", with: "admin2@test.com"
@@ -54,7 +87,12 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin-dashboard")
+      visit "/adminchangepassword"
+      fill_in "new_password", with: "newpassword"
+      fill_in "confirm_new_password", with: "newpassword"
+      click_on "Submit"
+
+      assert_capybara_redirect("/admin_dashboard")
 
       visit "/admincreation"
       fill_in "email", with: "adminnotonthelist@test.com"

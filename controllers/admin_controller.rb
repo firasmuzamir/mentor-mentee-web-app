@@ -1,4 +1,5 @@
 require_relative '../helpers/admin_controller_helper'
+require "securerandom"
 include AdminControllerHelper
 
 # This is a route for request create account // does not require session: anyone can get the link
@@ -33,10 +34,16 @@ before '/admincreation' do
   redirect '/adminlogin' if session[:admin].nil?
 end
 
+get '/generaterandompassword' do
+  session[:generated_password] = SecureRandom.base64(13)
+  redirect '/admincreation'
+end
+
 get '/admincreation' do
   check_admin_login
   @title = "Admin Creation"
   @admin_email_requests = AdminEmailRequest.all
+  @randompassword = session.delete(:generated_password)
   erb :admincreation
 end
 
@@ -58,11 +65,15 @@ post "/adminlogin" do
     flash[:success] = "Logged in!"
     logger.info "Successfully logged in admin with id #{current_user_id}"
     session[:admin] = admin
-    redirect '/admin-dashboard'
+    if admin.login_first_time == 1
+      redirect '/adminchangepassword'
+    else
+      redirect '/admin_dashboard'
+    end
   rescue CredentialError => e
     logger.info "Invalid Credentials entered, caught: #{e.message}"
     flash[:error] = "Login error: #{e.message}"
-    redirect "/adminlogin"
+    redirect "/admin_dashboard"
   end
 end
 

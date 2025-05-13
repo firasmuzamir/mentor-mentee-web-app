@@ -35,7 +35,7 @@ INSERT INTO mentors VALUES(8, '09-05-2023', 'Expert in Algorithms and Data Struc
 
 --Admins (1)
 INSERT INTO users VALUES(9, 'admin@test.com', 'admin1', '25f43b1486ad95a1398e3eeb3d83bc4010015fcc9bedb35b432e00298d5021f7', NULL, NULL, 2, 'Admin bio here.');
-INSERT INTO admins VALUES(9);
+INSERT INTO admins VALUES(9, 1);
 
 --Notification types
 INSERT INTO notification_types VALUES(1, 'New user account created', 'You will need to be manually verified', NULL);

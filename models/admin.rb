@@ -25,7 +25,7 @@ class Admin < Sequel::Model(:admins)
   end
 
   def password_same?(new_password)
-    return true if new_password == password
+    return true if new_password == user.password
 
     false
   end

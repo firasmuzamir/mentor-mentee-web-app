@@ -13,7 +13,7 @@ module AdminControllerHelper
       admin.id = user.id
       admin.save_changes
       admin_email_request.delete
-      flash[:error] = "Admin account successfully created"
+      flash[:error] = "Admin account successfully created for #{email_entered} with password of #{password_entered}"
     else
       error_message =
         if password_entered != confirm_password
@@ -33,30 +33,43 @@ module AdminControllerHelper
   def handle_admin_password_change(params)
     new_password = params.fetch("new_password", "")
     confirm_new_password = params.fetch("confirm_new_password", "")
-
+  
     if new_password != confirm_new_password
       flash[:error] = "Passwords do not match."
       redirect '/adminchangepassword'
     end
-
-    admin = User.where(id: session[:admin].id).first
-
+  
+    admin = session[:admin]  # Assuming session[:admin] is an Admin object
+  
     if admin.nil?
       flash[:error] = "Admin not found."
-    elsif admin.password_same?(new_password)
-      flash[:error] = "New password must be different from the current password."
-    else
-      admin.password = hash_password(new_password)
-      admin.save_changes
-      # TODO! Use success here, adding success component
-      flash[:error] = "Password updated successfully!"
-      logger.info "Successfully changed password for admin with id #{session[:admin].id}"
+      redirect '/adminchangepassword'
     end
-
-    redirect '/adminchangepassword'
+  
+    user = User[admin.id]  # Fetch user by ID (shared with admin)
+    if user.password_same?(new_password)
+      flash[:error] = "New password must be different from the current password."
+      redirect '/adminchangepassword'
+    end
+  
+    user.password = hash_password(new_password)
+    user.save_changes
+  
+    # Update login_first_time flag here
+    if admin.login_first_time == 1
+      admin.login_first_time = 0
+      admin.save_changes
+    end
+  
+    flash[:success] = "Password updated successfully!"
+    logger.info "Password changed for admin ID #{admin.id}"
+  
+    redirect '/admin_dashboard'
+  
   rescue StandardError => e
-    logger.info "Password change error: #{e.message}"
+    logger.error "Password change error: #{e.message}"
     flash[:error] = "An error occurred. Please try again."
     redirect '/adminchangepassword'
   end
+  
 end
