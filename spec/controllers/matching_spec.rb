@@ -6,7 +6,7 @@ RSpec.describe "Matching" do
       it 'adds them to the waiting list and redirects them to matching' do
         user_to_move = User.with_pk!(6)
         user_to_move.mentee.unmatched_since = (Date.today - 14).strftime('%d-%m-%Y') # Two weeks ago
-        user_to_move.mentee.save
+        user_to_move.mentee.save_changes
         expect(user_to_move.mentee.should_be_on_wl?).to be true
         get '/matching', {}, { 'rack.session' => { user: user_to_move } }
         assert_redirect("matching")
