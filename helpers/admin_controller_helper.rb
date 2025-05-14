@@ -35,14 +35,14 @@ module AdminControllerHelper
   def handle_admin_password_change(params)
     new_password = params.fetch("new_password", "")
     confirm_new_password = params.fetch("confirm_new_password", "")
-  
+
     if new_password != confirm_new_password
       flash[:error] = "Passwords do not match."
       redirect '/adminchangepassword'
     end
-  
-    admin = session[:admin]  # Assuming session[:admin] is an Admin object
-  
+
+    admin = session[:admin] # Assuming session[:admin] is an Admin object
+
     if admin.nil?
       flash[:error] = "Admin not found."
       redirect '/adminchangepassword'
@@ -68,16 +68,14 @@ module AdminControllerHelper
       admin.login_first_time = 0
       admin.save_changes
     end
-  
+
     flash[:success] = "Password updated successfully!"
     logger.info "Password changed for admin ID #{admin.id}"
-  
+
     redirect '/admin_dashboard'
-  
   rescue StandardError => e
     logger.error "Password change error: #{e.message}"
     flash[:error] = "An error occurred. Please try again."
     redirect '/adminchangepassword'
   end
-  
 end
