@@ -2,7 +2,6 @@ get "/matching" do
   check_login
   @user_using = session[:user]
 
-  # TODO! split each distinct page to its own function for readability.
   if @user_using.mentee?
 
     @mentee = Mentee.from_user(@user_using)
@@ -20,109 +19,118 @@ get "/matching" do
           redirect "/matching"
         end
 
-        num_param = params.fetch("number", nil)
-        session_from_param(:user_index, num_param, 0, &:to_i)
-
-        @users_to_display = User.mentors
-
-        if @users_to_display.empty?
-          @current_mentor = nil
-          @title = "Matching"
-          return erb :'matching_page/mentee_match_mentor' # Used return to end the method here
-        end
-
-        # Make sure any mentors who have reached max capacity are removed
-        @users_to_display.reject! { |user| Mentor.from_user(user).max_mentees_reached? }
-
-        @current_mentor_user = @users_to_display[session[:user_index]]
-        @current_mentor = Mentor.from_user(@current_mentor_user)
-        @flags = Flag.user_flags(@current_mentor.id)
-        @badge_date = @current_mentor.experienced_mentor_since
-
-        @can_increment = session[:user_index] < @users_to_display.count - 1
-        @can_decrement = session[:user_index].positive?
-
-        if MatchingRequest.request_exists(current_user_id, @current_mentor.id)
-          @request_button_text = "Requested"
-          @request_button_modifiers = 'disabled class="disabled-button"'
-        elsif MatchedUser.match_exists(current_user_id, @current_mentor.id)
-          @request_button_text = "Matched"
-          @request_button_modifiers = 'disabled class="disabled-button"'
-        else
-          @request_button_text = "Request"
-          @request_button_modifiers = ''
-        end
-
-        @title = "Matching"
-        erb :'matching_page/mentee_match_mentor'
+        mentee_match_mentor
       end
     else
-      @mentor = User.from_mentor(my_mentor)
-      @flags = Flag.user_flags(@mentor.id)
-      @badge_date = my_mentor.experienced_mentor_since
-
-      if WithdrawRequest.request_exists(session[:user].id, @mentor.id)
-        @withdraw_button_text = "Withdraw Requested"
-        @withdraw_button_modifiers = 'disabled class="disabled-button"'
-      else
-        @withdraw_button_text = "Withdraw"
-        @withdraw_button_modifiers = ''
-      end
-
-      @title = "Mentor"
-      erb :'matching_page/my_mentor'
+      my_mentor(my_mentor)
     end
 
   elsif @user_using.mentor?
-    @mentor = Mentor.from_user(@user_using)
+    mentor_match_mentees
+  else
+    raise NotFoundError, "The user is not a valid user type"
+  end
+end
 
-    # Check this mentor doesn't already have the maximum amount of mentees
-    redirect "/matching/my_mentees?at_max=true" if @mentor.max_mentees_reached?
+def mentee_match_mentor
+  num_param = params.fetch("number", nil)
+  session_from_param(:user_index, num_param, 0, &:to_i)
 
-    num_param = params.fetch("number", nil)
-    session_from_param(:user_index, num_param, 0, &:to_i)
+  @users_to_display = User.mentors
 
-    waiting_param = params.fetch("wl", nil)
-    session_from_param(:viewing_waiting, waiting_param, false, &->(param) { param == 'true' })
+  if @users_to_display.empty?
+    @current_mentor = nil
+    @title = "Matching"
+    return erb :'matching_page/mentee_match_mentor' # Used return to end the method here
+  end
 
-    @waiting_list = session[:viewing_waiting]
+  # Make sure any mentors who have reached max capacity are removed
+  @users_to_display.reject! { |user| Mentor.from_user(user).max_mentees_reached? }
 
-    @users_to_display = if @waiting_list
-                          # First go through and check if more mentees should be added to the wl
-                          Mentee.all.each do |mentee|
-                            WaitingUser.create_waiting_user(mentee.id) if mentee.should_be_on_wl?
-                          end
+  @current_mentor_user = @users_to_display[session[:user_index]]
+  @current_mentor = Mentor.from_user(@current_mentor_user)
+  @flags = Flag.user_flags(@current_mentor.id)
+  @badge_date = @current_mentor.experienced_mentor_since
 
-                          Mentee.waiting_list
-                        else
-                          @mentor.requested
+  @can_increment = session[:user_index] < @users_to_display.count - 1
+  @can_decrement = session[:user_index].positive?
+
+  if MatchingRequest.request_exists(@user_using.id, @current_mentor.id)
+    @request_button_text = "Requested"
+    @request_button_modifiers = 'disabled class="disabled-button"'
+  elsif MatchedUser.match_exists(@user_using.id, @current_mentor.id)
+    @request_button_text = "Matched"
+    @request_button_modifiers = 'disabled class="disabled-button"'
+  else
+    @request_button_text = "Request"
+    @request_button_modifiers = ''
+  end
+
+  @title = "Matching"
+  erb :'matching_page/mentee_match_mentor'
+end
+
+def my_mentor(mentor)
+  @mentor = User.from_mentor(mentor)
+  @flags = Flag.user_flags(@mentor.id)
+  @badge_date = mentor.experienced_mentor_since
+  @years_of_exp = mentor.years_of_exp
+
+  if WithdrawRequest.request_exists(session[:user].id, @mentor.id)
+    @withdraw_button_text = "Withdraw Requested"
+    @withdraw_button_modifiers = 'disabled class="disabled-button"'
+  else
+    @withdraw_button_text = "Withdraw"
+    @withdraw_button_modifiers = ''
+  end
+
+  @title = "Mentor"
+  erb :'matching_page/my_mentor'
+end
+
+def mentor_match_mentees
+  @mentor = Mentor.from_user(@user_using)
+
+  # Check this mentor doesn't already have the maximum amount of mentees
+  redirect "/matching/my_mentees?at_max=true" if @mentor.max_mentees_reached?
+
+  num_param = params.fetch("number", nil)
+  session_from_param(:user_index, num_param, 0, &:to_i)
+
+  waiting_param = params.fetch("wl", nil)
+  session_from_param(:viewing_waiting, waiting_param, false, &->(param) { param == 'true' })
+
+  @waiting_list = session[:viewing_waiting]
+
+  @users_to_display = if @waiting_list
+                        # First go through and check if more mentees should be added to the wl
+                        Mentee.all.each do |mentee|
+                          WaitingUser.create_waiting_user(mentee.id) if mentee.should_be_on_wl?
                         end
 
-    if @users_to_display.empty?
-      @title = "Matching"
-      return erb :'matching_page/no_mentees'
-    end
+                        Mentee.waiting_list
+                      else
+                        @mentor.requested
+                      end
 
-    # Ensuring that preserved index is in bounds for the array
-    # If you had 3 requests, and 2 on the waiting list, this would be out of range once you switch
-    session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
-
-    @can_increment = session[:user_index] < @users_to_display.count - 1
-    @can_decrement = session[:user_index].positive?
-
-    # Adjoint Mentee-User so that the view can display bio
-    @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
-    @flags = Flag.user_flags(@current_mentee.id)
-
-    # check is valid mentee / person?
-    # throw error
-    # else
+  if @users_to_display.empty?
     @title = "Matching"
-    erb :'matching_page/mentor_match_mentee'
-  else
-    # error
-    puts "not a valid user"
+    return erb :'matching_page/no_mentees'
   end
+
+  # Ensuring that preserved index is in bounds for the array
+  # If you had 3 requests, and 2 on the waiting list, this would be out of range once you switch
+  session[:user_index] = [session[:user_index], @users_to_display.count - 1].min
+
+  @can_increment = session[:user_index] < @users_to_display.count - 1
+  @can_decrement = session[:user_index].positive?
+
+  # Adjoint Mentee-User so that the view can display bio
+  @current_mentee = User.from_mentee(@users_to_display[session[:user_index]])
+  @flags = Flag.user_flags(@current_mentee.id)
+
+  @title = "Matching"
+  erb :'matching_page/mentor_match_mentee'
 end
 
 get "/matching/my_mentees" do

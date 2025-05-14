@@ -19,4 +19,15 @@ class MatchedUser < Sequel::Model(:matched_users)
   def self.match_exists(mentee_id, mentor_id)
     record_exists(MatchedUser, { mentee_id: mentee_id, mentor_id: mentor_id })
   end
+
+  # Special function that runs when a record is deleted
+  def after_destroy
+    # Notif for end of semester withdrawal
+    Notification.send_notif(mentee_id, 12)
+    Notification.send_notif(mentor_id, 12)
+  end
+
+  def self.remove_all_matches
+    MatchedUser.each(&:destroy)
+  end
 end

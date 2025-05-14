@@ -30,8 +30,7 @@ RSpec.describe Mentee do
       it 'returns true' do
         mentees = [
           described_class.with_pk!(3),
-          described_class.with_pk!(4),
-          described_class.with_pk!(5)
+          described_class.with_pk!(4)
         ]
 
         expect(mentees.all?(&:on_wl?)).to be true
@@ -49,8 +48,7 @@ RSpec.describe Mentee do
       it 'correct Mentee objects are returned' do
         expected = [
           described_class.with_pk!(3),
-          described_class.with_pk!(4),
-          described_class.with_pk!(5)
+          described_class.with_pk!(4)
         ]
 
         expect(described_class.waiting_list).to eq(expected)

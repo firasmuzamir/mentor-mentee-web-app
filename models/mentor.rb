@@ -1,3 +1,6 @@
+require 'date'
+require "time_difference"
+
 # A Mentor references a User but also stores the area of expertise and years of experience
 class Mentor < Sequel::Model(:mentors)
   one_to_one :user, key: :id # Each one mentor is one user
@@ -20,5 +23,10 @@ class Mentor < Sequel::Model(:mentors)
     mentee_count = mentees.size
 
     mentee_count == max_mentees
+  end
+
+  def years_of_exp
+    date = Date.strptime(exp_start_date, "%d-%m-%Y")
+    TimeDifference.between(date, Date.today).in_years.floor
   end
 end
