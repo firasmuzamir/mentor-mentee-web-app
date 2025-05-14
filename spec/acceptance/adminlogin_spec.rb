@@ -44,8 +44,8 @@ RSpec.describe "Admin Login Page" do
       assert_capybara_redirect("/adminchangepassword")
 
       visit "/adminchangepassword"
-      fill_in "new_password", with: "newpassword"
-      fill_in "confirm_new_password", with: "newpassword"
+      fill_in "new_password", with: "Password123!"
+      fill_in "confirm_new_password", with: "Password123!"
       click_on "Submit"
 
       assert_capybara_redirect("/admin_dashboard")
@@ -53,7 +53,7 @@ RSpec.describe "Admin Login Page" do
       click_on "logout-btn"
       visit "/adminlogin"
       fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "newpassword"
+      fill_in "password", with: "Password123!"
       click_on "Submit"
 
       assert_capybara_redirect("/admin_dashboard")

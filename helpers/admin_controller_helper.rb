@@ -8,9 +8,11 @@ module AdminControllerHelper
 
     if password_entered == confirm_password && admin_email_request
       user = User.new(email: email_entered, display_name: params['username'], password: hash_password(password_entered))
+      user.user_type = 2
       user.save_changes
       admin = Admin.new
       admin.id = user.id
+      admin.login_first_time = 1
       admin.save_changes
       admin_email_request.delete
       flash[:error] = "Admin account successfully created for #{email_entered} with password of #{password_entered}"
@@ -39,7 +41,7 @@ module AdminControllerHelper
       redirect '/adminchangepassword'
     end
 
-    admin = session[:admin] # Assuming session[:admin] is an Admin object
+    admin = session[:admin]
 
     if admin.nil?
       flash[:error] = "Admin not found."
@@ -49,6 +51,12 @@ module AdminControllerHelper
     user = User[admin.id] # Fetch user by ID (shared with admin)
     if user.password_same?(new_password)
       flash[:error] = "New password must be different from the current password."
+      redirect '/adminchangepassword'
+    end
+
+    unless User.valid_password?(new_password)
+      flash[:error] =
+        "Passwords need 8+ characters, an uppercase and lowercase letter, a number, and one of these '!@#$%^&*' special characters"
       redirect '/adminchangepassword'
     end
 

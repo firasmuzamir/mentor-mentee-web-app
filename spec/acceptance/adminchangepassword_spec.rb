@@ -36,8 +36,8 @@ RSpec.describe "Admin Change Password" do
       assert_capybara_redirect("/adminchangepassword")
 
       visit "/adminchangepassword"
-      fill_in "new_password", with: "newpassword"
-      fill_in "confirm_new_password", with: "newpassword"
+      fill_in "new_password", with: "Password123!"
+      fill_in "confirm_new_password", with: "Password123!"
       click_on "Submit"
 
       assert_capybara_redirect("/admin_dashboard")
