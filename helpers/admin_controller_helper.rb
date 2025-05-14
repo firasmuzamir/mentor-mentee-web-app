@@ -41,7 +41,7 @@ module AdminControllerHelper
       redirect '/adminchangepassword'
     end
 
-    admin = session[:admin] # Assuming session[:admin] is an Admin object
+    admin = session[:admin]
 
     if admin.nil?
       flash[:error] = "Admin not found."
