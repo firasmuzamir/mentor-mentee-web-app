@@ -36,6 +36,7 @@ time, mark, audio, video {
 	--white: #F7F0F5;
   --white2: #FCFDF5;
   --green: #7DCFB6;
+  --dark-green: #11A770;
   --red: #E54B4B;
   --dark-red: #92140C;
   --light-red: #fbe5e5;
@@ -71,6 +72,20 @@ time, mark, audio, video {
   border-radius: 1rem;
   filter: drop-shadow(0.25rem 0.25rem 0.25rem var(--dark-glass));
   backdrop-filter: blur(5px);
+}
+
+.error {
+    color: var(--red);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.success {
+    color: var(--dark-green);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.2rem;
 }
 
 html{
@@ -387,7 +402,7 @@ footer {
 }
 
 #matching-list {
-	overflow: auto;
+  overflow: auto;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -435,14 +450,19 @@ footer {
   display: flex;
   width: 90%;
 
-  div button {
+  form {
+      display: contents;
+  }
+
+  .matching-action-button {
     border-radius: 10px;
 		font-size: 1.5rem;
-    color: black;
+    color: var(--black);
 		background-color: var(--blue);
     padding: 0.5rem 2rem;
 		min-height: 3rem;
 		margin: 10px 20px;
+		width: min-content;
   }
 }
 

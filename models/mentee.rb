@@ -19,7 +19,7 @@ class Mentee < Sequel::Model(:mentees)
   def mentor
     match = MatchedUser.where(mentee_id: id).first
     # Perform query if match is not nil, otherwise return nil
-    map_nil(match, &->(match) { Mentor.where(id: match.mentor_id).first })
+    map_nil(match, &->(found_match) { Mentor.where(id: found_match.mentor_id).first })
   end
 
   def self.waiting_list

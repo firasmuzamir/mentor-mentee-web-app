@@ -1,4 +1,6 @@
+# Helper methods for creating and modifying admin accounts
 module AdminControllerHelper
+  # Creates a new admin, raising errors if the data provided is invalid
   def handle_admin_creation(params)
     email_entered = params['email'].strip
     password_entered = params['password']
@@ -8,12 +10,14 @@ module AdminControllerHelper
 
     if password_entered == confirm_password && admin_email_request
       user = User.new(email: email_entered, display_name: params['username'], password: hash_password(password_entered))
+      user.user_type = 2
       user.save_changes
       admin = Admin.new
       admin.id = user.id
+      admin.login_first_time = 1
       admin.save_changes
       admin_email_request.delete
-      flash[:error] = "Admin account successfully created"
+      flash[:success] = "Admin account successfully created for #{email_entered} with password of #{password_entered}"
     else
       error_message =
         if password_entered != confirm_password
@@ -30,6 +34,7 @@ module AdminControllerHelper
     redirect '/admincreation'
   end
 
+  # Handles the updating of an admins password, indicating errors if the updated password is invalid
   def handle_admin_password_change(params)
     new_password = params.fetch("new_password", "")
     confirm_new_password = params.fetch("confirm_new_password", "")
@@ -39,23 +44,40 @@ module AdminControllerHelper
       redirect '/adminchangepassword'
     end
 
-    admin = User.where(id: session[:admin].id).first
+    admin = session[:admin]
 
     if admin.nil?
       flash[:error] = "Admin not found."
-    elsif admin.password_same?(new_password)
-      flash[:error] = "New password must be different from the current password."
-    else
-      admin.password = hash_password(new_password)
-      admin.save_changes
-      # TODO! Use success here, adding success component
-      flash[:error] = "Password updated successfully!"
-      logger.info "Successfully changed password for admin with id #{session[:admin].id}"
+      redirect '/adminchangepassword'
     end
 
-    redirect '/adminchangepassword'
+    user = User[admin.id] # Fetch user by ID (shared with admin)
+    if user.password_same?(new_password)
+      flash[:error] = "New password must be different from the current password."
+      redirect '/adminchangepassword'
+    end
+
+    unless User.valid_password?(new_password)
+      flash[:error] =
+        "Passwords need 8+ characters, an uppercase and lowercase letter, a number, and one of these '!@#$%^&*' special characters"
+      redirect '/adminchangepassword'
+    end
+
+    user.password = hash_password(new_password)
+    user.save_changes
+
+    # Update login_first_time flag here, so that subsequent logins don't require password changes
+    if admin.login_first_time == 1
+      admin.login_first_time = 0
+      admin.save_changes
+    end
+
+    flash[:success] = "Password updated successfully!"
+    logger.info "Password changed for admin ID #{admin.id}"
+
+    redirect '/admin-dashboard'
   rescue StandardError => e
-    logger.info "Password change error: #{e.message}"
+    logger.error "Password change error: #{e.message}"
     flash[:error] = "An error occurred. Please try again."
     redirect '/adminchangepassword'
   end

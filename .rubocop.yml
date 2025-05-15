@@ -8,11 +8,13 @@ AllCops:
 
 Metrics/BlockLength:
   Exclude:
-    - 'spec/**/*.rb'
-
+    - "spec/**/*.rb"
 
 Style/FrozenStringLiteralComment:
   Enabled: false
-  
+
 Style/StringLiterals:
+  Enabled: false
+
+RSpec/MultipleExpectations:
   Enabled: false

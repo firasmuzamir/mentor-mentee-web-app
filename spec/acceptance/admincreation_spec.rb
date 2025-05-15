@@ -1,22 +1,13 @@
 require "rspec"
 
-RSpec.describe "Admin Create Account" do
-  context "When trying directly to access create admin page" do
-    it "Types the URL" do
-      visit "/admincreation"
-      assert_capybara_redirect("/adminlogin")
-    end
+RSpec.feature "Admin Create Account" do
+  before do
+    # Login to admin account before each test
+    sign_in_admin
   end
 
   context "When valid email is matches the requested email and password matches" do
-    it "Sends the request" do
-      visit "/adminlogin"
-      fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "admin1"
-      click_on "Submit"
-
-      assert_capybara_redirect("/admin-dashboard")
-
+    scenario "Sends the request" do
       visit "/admincreation"
       fill_in "email", with: "adminrequestfail@test.com"
       fill_in "username", with: "admin2"
@@ -28,15 +19,31 @@ RSpec.describe "Admin Create Account" do
     end
   end
 
-  context "When passwords do not match" do
-    it "Sends the request" do
+  context "When valid email is matches the requested email and random generated password matches" do
+    scenario "Sends the request" do
       visit "/adminlogin"
       fill_in "email", with: "admin@test.com"
       fill_in "password", with: "admin1"
       click_on "Submit"
 
+      visit "/adminchangepassword"
+      fill_in "new_password", with: "Password123!"
+      fill_in "confirm_new_password", with: "Password123!"
+      click_on "Submit"
+
       assert_capybara_redirect("/admin-dashboard")
 
+      visit "/admincreation"
+      fill_in "email", with: "adminrequestfail@test.com"
+      click_on "Generate random password"
+      click_on "Submit"
+
+      assert_capybara_redirect("/admincreation")
+    end
+  end
+
+  context "When passwords do not match" do
+    scenario "Sends the request" do
       visit "/admincreation"
       fill_in "email", with: "admin2@test.com"
       fill_in "password", with: "password"
@@ -48,14 +55,7 @@ RSpec.describe "Admin Create Account" do
   end
 
   context "When email entered not in the list" do
-    it "Sends the request" do
-      visit "/adminlogin"
-      fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "admin1"
-      click_on "Submit"
-
-      assert_capybara_redirect("/admin-dashboard")
-
+    scenario "Sends the request" do
       visit "/admincreation"
       fill_in "email", with: "adminnotonthelist@test.com"
       fill_in "password", with: "password"

@@ -36,6 +36,51 @@ def assert_record_deleted(model, &)
   assert_model_dataset_changed(model, -1, &)
 end
 
+def assert_property_unchanged(obj, accessor, &block)
+  # Convert string to symbol to ensure correct format
+  method_symbol = accessor.to_s.to_sym
+
+  # Check if getter method exists on `obj`
+  raise ArgumentError, "Object #{obj} does not respond to #{method_symbol}!" unless obj.respond_to?(method_symbol)
+
+  # Get initial value with the method call
+  initial_value = obj.public_send(method_symbol)
+  block.call
+  # Assert that after the block, value hasn't changed
+  expect(obj.public_send(method_symbol)).to eq(initial_value)
+end
+
+# Used in acceptance tests only to authenticate various user types
+def sign_in_admin
+  visit "/adminlogin"
+  fill_in "email", with: "admin@test.com"
+  fill_in "password", with: "admin1"
+  click_on "Submit"
+
+  # Ensure login was successful
+  assert_capybara_redirect("/admin-dashboard")
+end
+
+def sign_in_mentee(mentee_id)
+  email = mentee_id == 1 ? "mentee@test.com" : "mentee#{mentee_id}@test.com"
+  visit "/login"
+  fill_in "email", with: email
+  fill_in "password", with: "mentee#{mentee_id}"
+  click_on "Submit"
+
+  # Ensure login was successful
+  assert_capybara_redirect("/profile")
+end
+
+def sign_in_mentor
+  visit "/login"
+  fill_in "email", with: "mentor@test.com"
+  fill_in "password", with: "mentor1"
+  click_on "Submit"
+
+  assert_capybara_redirect("/profile")
+end
+
 enable :sessions
 
 def populate_db
@@ -48,7 +93,7 @@ def populate_db
   end
 end
 
-# Finds all models and clears their data
+# Finds all models and clears any data they still have
 def clear_db
   Sequel::Model.descendants.each do |model|
     model.dataset.delete

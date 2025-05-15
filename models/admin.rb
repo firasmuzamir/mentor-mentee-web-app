@@ -6,6 +6,8 @@ class CredentialError < StandardError; end
 class Admin < Sequel::Model(:admins)
   include Validation
   extend Validation
+  include Auth
+  extend Auth
 
   # Associations:
   one_to_one :user # Each admin is one user
@@ -25,7 +27,7 @@ class Admin < Sequel::Model(:admins)
   end
 
   def password_same?(new_password)
-    return true if new_password == password
+    return true if hash_password(new_password) == user.password
 
     false
   end

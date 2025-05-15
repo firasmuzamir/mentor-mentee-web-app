@@ -10,8 +10,27 @@
     <div class="name-container">
       <h2 class="section-title">Display name</h2>
       <hr>
+        <% if flash[:err_location] == :username %>
+            <%= erb :error %>
+            <%= erb :"common/success" %>
+        <% end %>
       <form method="post" action="/store-username">
         <input type="text" name="username" value="<%=h @user.display_name %>">
+        <button type="submit">Save</button>
+      </form>
+    </div>
+
+    <div class="name-container">
+      <h2 class="section-title">Date of Birth</h2>
+      <hr>
+        <% if flash[:err_location] == :dob %>
+            <%= erb :error %>
+            <%= erb :"common/success" %>
+        <% end %>
+      <form method="post" action="/store-dob">
+        <%# Date needs to be formatted in order to display in the HTML element correctly #%>
+        <%# If date is nil, use empty string so Date.parse doesn't fail #%>
+        <input type="date" name="dob" value="<%=h @user.dob ? Date.parse(@user.dob).strftime("%Y-%m-%d") : "" %>">
         <button type="submit">Save</button>
       </form>
     </div>
@@ -19,6 +38,10 @@
     <div class="profile-picture-container">
       <h2 class="section-title">Profile Picture</h2>
       <hr>
+        <% if flash[:err_location] == :profile_image %>
+            <%= erb :error %>
+            <%= erb :"common/success" %>
+        <% end %>
       <form method="post" action="/store-image" enctype="multipart/form-data">
         <img src="<%=h (@user.profile_image.presence || "/images/blank_pfp.png") %>" alt="Profile Picture" class="profile-picture">
         <input type="file" name="image" accept="image/png, image/jpeg" class="upload-btn">
@@ -28,9 +51,11 @@
 
     <div class="description-container">
       <h2 class="section-title">Description</h2>
-      <%= erb :error %>
-
       <hr>
+        <% if flash[:err_location] == :bio %>
+            <%= erb :error %>
+            <%= erb :"common/success" %>
+        <% end %>
       <form method="post" action="/store-bio">
         <textarea placeholder="Click to add text..." name="bio"><%=h @user.bio %></textarea>
         <button type="submit">Save</button>
@@ -41,19 +66,29 @@
       <div class="name-container">
         <h2 class="section-title">Number of mentees I want:</h2>
         <hr>
+        <% if flash[:err_location] == :mentee_cap %>
+            <%= erb :error %>
+            <%= erb :"common/success" %>
+        <% end %>
         <form method="post" action="/store-max-mentees">
           <input type="text" name="max_mentees" value="<%= h Mentor.from_user(@user)[:max_mentees] %>">
           <button type="submit">Save</button>
         </form>
       </div>
 
-      <h2 class="section-title">My Expertise</h2>
-      <%= erb :error %>
+      <div class="description-container">
+          <h2 class="section-title">My Expertise</h2>
+          <hr>
+          <% if flash[:err_location] == :expertise %>
+              <%= erb :error %>
+              <%= erb :"common/success" %>
+          <% end %>
+          <form method="post" action="/store-expertise">
+              <textarea placeholder="Click to add text..." name="expertise"><%=h Mentor.from_user(@user).expertise %></textarea>
+              <button type="submit">Save</button>
+          </form>
+      </div>
 
-      <form method="post" action="/store-expertise">
-          <textarea placeholder="Click to add text..." name="expertise"><%=h Mentor.from_user(@user).expertise %></textarea>
-          <button type="submit">Save</button>
-      </form>
 
       <% if !@flags.empty? || !@expmentor_since.nil? %>
         <div class="name-container">
@@ -68,13 +103,18 @@
         </div>
       <% end %>
     <% else # User is mentee %>
-        <h2 class="section-title">My Goals</h2>
-        <%= erb :error %>
-
-        <form method="post" action="/store-goals">
-            <textarea placeholder="Click to add text..." name="goals"><%=h Mentee.from_user(@user).goals %></textarea>
-            <button type="submit">Save</button>
-        </form>
+        <div class="description-container">
+          <h2 class="section-title">My Goals</h2>
+          <hr>
+            <% if flash[:err_location] == :goals %>
+                <%= erb :error %>
+                <%= erb :"common/success" %>
+            <% end %>
+          <form method="post" action="/store-goals">
+              <textarea placeholder="Click to add text..." name="goals"><%=h Mentee.from_user(@user).goals %></textarea>
+              <button type="submit">Save</button>
+          </form>
+        </div>
 
       <% if !@flags.empty? %>
         <div class="name-container">

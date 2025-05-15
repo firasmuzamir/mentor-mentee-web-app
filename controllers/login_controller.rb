@@ -15,8 +15,6 @@ post "/login" do
   rescue CredentialError => e
     logger.info "Invalid Credentials entered, caught: #{e.message}"
     flash[:error] = "Login error: #{e.message}"
-    # using erb causes problems with the flash storage
-    # TODO! can this be fixed still using erb? As it preserves data entered
     redirect "/login"
   end
 end

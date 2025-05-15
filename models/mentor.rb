@@ -1,7 +1,7 @@
 require 'date'
 require "time_difference"
 
-# A Mentor references a User but also stores the area of expertise and years of experience
+# A Mentor references a User but also stores the area of expertise, years of experience and if they are an experienced mentor
 class Mentor < Sequel::Model(:mentors)
   one_to_one :user, key: :id # Each one mentor is one user
   one_to_many :matching_requests, key: :id # One mentor can have many matching requests

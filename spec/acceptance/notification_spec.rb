@@ -1,11 +1,8 @@
 require "rspec"
 
-RSpec.describe "Notification Page" do
-  it "Contains the expected content" do
-    visit "/login"
-    fill_in "email", with: "mentee@test.com"
-    fill_in "password", with: "mentee1"
-    click_on "Submit"
+RSpec.feature "Notification Page" do
+  scenario "Contains the expected content" do
+    sign_in_mentee(1)
 
     visit "/notifications"
     expect(page).to have_content "Notifications" # Page header
@@ -14,11 +11,8 @@ RSpec.describe "Notification Page" do
     expect(page).to have_content "You've got a match!"
   end
 
-  it "Can delete a notification" do
-    visit "/login"
-    fill_in "email", with: "mentee@test.com"
-    fill_in "password", with: "mentee1"
-    click_on "Submit"
+  scenario "Can delete a notification" do
+    sign_in_mentee(1)
 
     visit "/notifications"
     within '#notify-container' do
@@ -30,11 +24,8 @@ RSpec.describe "Notification Page" do
     expect(page).to have_no_content "You have successfully signed up"
   end
 
-  it "Adding match shows notification" do
-    visit "/login"
-    fill_in "email", with: "mentee5@test.com"
-    fill_in "password", with: "mentee5"
-    click_on "Submit"
+  scenario "Adding match shows notification" do
+    sign_in_mentee(5)
 
     notif_count = 0
     visit "/notifications"
@@ -53,11 +44,8 @@ RSpec.describe "Notification Page" do
     expect(page).to have_content "You've got a match!"
   end
 
-  it "Adding match requuest shows notification to mentor" do
-    visit "/login"
-    fill_in "email", with: "mentor@test.com"
-    fill_in "password", with: "mentor1"
-    click_on "Submit"
+  scenario "Adding match requuest shows notification to mentor" do
+    sign_in_mentor
 
     notif_count = 0
     visit "/notifications"

@@ -1,9 +1,7 @@
-require "time_difference"
-
-class CredentialError < StandardError; end
-
+# A flag for a user, indicates that the user has been flagged by an admin, and is visible to mentees/mentors
 class Flag < Sequel::Model(:flags)
   include Validation
+  extend Validation
 
   many_to_one :user # Many flags can relate to one user
 

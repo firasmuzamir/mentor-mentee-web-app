@@ -1,8 +1,8 @@
 require "rspec"
 
-RSpec.describe "Signup Page" do
+RSpec.feature "Signup Page" do
   context "when valid details are entered" do
-    it "adds a new mentee user" do
+    scenario "adds a new mentee user" do
       visit "/signup"
       fill_in "email", with: "newuser@test.com"
       fill_in "username", with: "new_mentee123"
@@ -17,7 +17,7 @@ RSpec.describe "Signup Page" do
       expect(user.mentee?).to be true
     end
 
-    it "Adds a new mentor user" do
+    scenario "Adds a new mentor user" do
       visit "/signup"
       fill_in "email", with: "newuser1@test.com"
       fill_in "username", with: "new_mentor123"
@@ -35,7 +35,7 @@ RSpec.describe "Signup Page" do
   end
 
   context "when mismatched passwords are entered" do
-    it "displays an error" do
+    scenario "displays an error" do
       visit "/signup"
       fill_in "email", with: "newuser@test.com"
       fill_in "username", with: "new_user123"

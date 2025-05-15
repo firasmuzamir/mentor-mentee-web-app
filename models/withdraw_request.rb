@@ -1,3 +1,4 @@
+# A request filed by a user to withdraw from their match, will be shown to and can be confirmed by admins
 class WithdrawRequest < Sequel::Model(:withdraw_requests)
   # Use to query users:
   many_to_one :requested_user, class: :User, key: :requested_id # Many withdraw requests can be made by one user

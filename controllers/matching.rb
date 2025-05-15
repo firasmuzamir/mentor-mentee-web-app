@@ -57,13 +57,13 @@ def mentee_match_mentor
 
   if MatchingRequest.request_exists(@user_using.id, @current_mentor.id)
     @request_button_text = "Requested"
-    @request_button_modifiers = 'disabled class="disabled-button"'
+    @request_button_modifiers = 'disabled class="matching-action-button disabled-button"'
   elsif MatchedUser.match_exists(@user_using.id, @current_mentor.id)
     @request_button_text = "Matched"
-    @request_button_modifiers = 'disabled class="disabled-button"'
+    @request_button_modifiers = 'disabled class="matching-action-button disabled-button"'
   else
     @request_button_text = "Request"
-    @request_button_modifiers = ''
+    @request_button_modifiers = 'class="matching-action-button"'
   end
 
   @title = "Matching"
