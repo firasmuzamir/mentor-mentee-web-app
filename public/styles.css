@@ -756,11 +756,7 @@ footer {
         background: none;
         border: none;
         float: right;
-<<<<<<< HEAD
         color: var(--red);
-=======
-        color: var(--purple);
->>>>>>> origin/master
         font-weight: bold;
     }
 
@@ -769,10 +765,6 @@ footer {
     left: 10%;
     right: 10%;
     border: 1px solid black;
-
-    li {
-      color: var(--purple);
-    }
 }
 
 /* Media changes for a bigger screen */
