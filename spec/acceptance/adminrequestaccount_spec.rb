@@ -27,7 +27,7 @@ RSpec.describe "Admin Request Account" do
       fill_in "admin_email_request", with: "admin@test.com"
       click_on "Submit"
 
-      expect(page).to have_content "This email has been used"
+      expect(page).to have_content "This email is already in use as an admin"
     end
   end
 end

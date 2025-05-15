@@ -402,7 +402,7 @@ footer {
 }
 
 #matching-list {
-	overflow: auto;
+  overflow: auto;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -450,14 +450,19 @@ footer {
   display: flex;
   width: 90%;
 
-  div button {
+  form {
+      display: contents;
+  }
+
+  .matching-action-button {
     border-radius: 10px;
 		font-size: 1.5rem;
-    color: black;
+    color: var(--black);
 		background-color: var(--blue);
     padding: 0.5rem 2rem;
 		min-height: 3rem;
 		margin: 10px 20px;
+		width: min-content;
   }
 }
 

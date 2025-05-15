@@ -59,9 +59,9 @@
               <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
             </form>
 
-            <div id="matching-buttons">
-              <button popovertarget="withdraw-popover">Withdraw</button>
-              <button popovertarget="report-popover">Report</button>
+            <div>
+              <button popovertarget="withdraw-popover" class="matching-action-button">Withdraw</button>
+              <button popovertarget="report-popover" class="matching-action-button">Report</button>
             </div>
 
             <form action="/matching/next_mentee" method="POST">

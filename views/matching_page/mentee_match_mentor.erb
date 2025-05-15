@@ -7,66 +7,67 @@
     <h1 class="pageheader">Matching</h1>
 
     <div class="flex-container matching-container">
-      <div id="matching-list" class="glass-panel">
-          <% @users_to_display.each_with_index do |user, index| %>
-            <div class="list-item" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
-              <a href="/matching?number=<%= index %>">User <%= user.id %></a>
+        <div id="mentor-match-list", class="container">
+            <div id="matching-list" class="glass-panel">
+                <% @users_to_display.each_with_index do |user, index| %>
+                  <div class="list-item" <%= 'style="border: 2px solid black;"' if index == session[:user_index] %>>
+                    <a href="/matching?number=<%= index %>">User <%= user.id %></a>
+                  </div>
+                <% end %>
             </div>
-          <% end %>
         </div>
 
-        <% if @current_mentor.nil? %>
-          <h1>There are no mentors to match with.</h1>
-          <p>
-            Please wait until a mentor becomes available. 
-            It may be that there are no registered mentors on the app yet, so please be patient while new users sign up :)
-          </p>
-        <% else %>
-        <div style="margin-left: 10px;">
-          <div id="matching-preview">
-            <div>
-              <div class="flex-container">
-                <h1>User <%= @current_mentor_user.id %></h1>
-                <% if !@badge_date.nil? %>
-                  <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%= @badge_date %>">
-                <% end %>
-                <% @flags.each do |flag| %>
-                  <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%=h flag.reason %>&quot;">
-                <% end %>
-              </div>
+        <div id="matching-user-display" class="container glass-panel">
+            <% if @current_mentor.nil? %>
+              <h1>There are no mentors to match with.</h1>
               <p>
-                Years of study: <%= h @current_mentor.years_of_exp %>
-                <br>
-                Expertise: <%=h @current_mentor.expertise %>
-                <br>
-                Background: <%=h @current_mentor_user.bio %>
+                Please wait until a mentor becomes available.
+                It may be that there are no registered mentors on the app yet, so please be patient while new users sign up :)
               </p>
-            </div>
-          </div>
+            <% else %>
+                <div id="matching-preview">
+                <div>
+                    <div class="flex-container">
+                    <h1>User <%= @current_mentor_user.id %></h1>
+                    <% if !@badge_date.nil? %>
+                        <img src="/images/experienced_mentor_badge.png" class="flag-badge-image" title="Experienced mentor since <%= @badge_date %>">
+                    <% end %>
+                    <% @flags.each do |flag| %>
+                        <img src="/images/flag.png" class="flag-badge-image" title="Issued <%= flag.date_issued %>, &quot;<%=h flag.reason %>&quot;">
+                    <% end %>
+                    </div>
+                    <p>
+                    Years of study: <%= h @current_mentor.years_of_exp %>
+                    <br>
+                    Expertise: <%=h @current_mentor.expertise %>
+                    <br>
+                    Background: <%=h @current_mentor_user.bio %>
+                    </p>
+                </div>
+                </div>
 
-          <br>
+                <br>
 
-          <div id="matching-buttons">
-            <form action="/matching/prev" method="POST">
-              <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
-            </form>
+                <div id="matching-buttons">
+                <form action="/matching/prev" method="POST">
+                    <button type="submit" id="left-scroll-button" <%= @can_decrement ? '' : 'disabled class="hidden"' %>></button>
+                </form>
 
-            <div>
-              <button popovertarget="request-popover" <%= @request_button_modifiers %>>
-                <%= @request_button_text %>
-              </button>
-              <button popovertarget="report-popover">Report</button>
-            </div>
+                <div>
+                    <button popovertarget="request-popover" <%= @request_button_modifiers %>>
+                    <%= @request_button_text %>
+                    </button>
+                    <button popovertarget="report-popover" class="matching-action-button">Report</button>
+                </div>
 
-            <form action="/matching/next" method="POST">
-              <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
-            </form>
-          </div>
+                <form action="/matching/next" method="POST">
+                    <button type="submit" id="right-scroll-button" <%= @can_increment ? '' : 'disabled class="hidden"' %>></button>
+                </form>
+                </div>
 
-          <br>
-
+                <br>
+            <% end %>
         </div>
-        <% end %>
       </div>
     </div>
 

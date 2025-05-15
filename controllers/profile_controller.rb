@@ -70,11 +70,11 @@ post "/store-dob" do
   flash[:err_location] = :dob
 
   begin
-      dob = Date.strptime(date, "%Y-%m-%d")
-      formatted_date = dob.strftime("%d-%m-%Y")
-      session[:user].update(dob: formatted_date)
-      log_valid_user_update("dob", formatted_date)
-      flash[:success] = "Successfully updated DOB!"
+    dob = Date.strptime(date, "%Y-%m-%d")
+    formatted_date = dob.strftime("%d-%m-%Y")
+    session[:user].update(dob: formatted_date)
+    log_valid_user_update("dob", formatted_date)
+    flash[:success] = "Successfully updated DOB!"
   rescue ArgumentError => e
     flash[:error] = "Invalid DOB: #{e.message}"
     log_invalid_user_update("dob", dob, e.message)

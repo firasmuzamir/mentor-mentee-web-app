@@ -61,12 +61,12 @@
 
           <div>
             <form action="/matching/accept?mentee_id=<%= @current_mentee.id %>" method="POST">
-              <button type="submit">Accept</button>
+              <button class="matching-action-button" type="submit">Accept</button>
             </form>
             <form action="/matching/reject?mentee_id=<%= @current_mentee.id %>" method="POST">
-              <button>Reject</button>
+              <button class="matching-action-button" type="submit">Reject</button>
             </form>
-            <button popovertarget="report-popover">Report</button>
+            <button popovertarget="report-popover" class="matching-action-button">Report</button>
           </div>
 
           <form action="/matching/next" method="POST">
