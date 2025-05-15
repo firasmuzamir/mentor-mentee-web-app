@@ -5,7 +5,7 @@ RSpec.describe "Profile routes" do
     context 'when the new username is valid' do
       it 'modifies the user display name' do
         user = User.with_pk!(1)
-        post '/store-username?username=newUsername', {}, { 'rack.session' => { user: user } }
+        post '/store-username', { username: 'newUsername' }, { 'rack.session' => { user: user } }
         expect(user.display_name).to eq("newUsername")
       end
     end
@@ -14,7 +14,7 @@ RSpec.describe "Profile routes" do
       it 'does not modify the user display name' do
         user = User.with_pk!(1)
         assert_property_unchanged(user, :display_name) do
-          post '/store-username?username=new_username', {}, { 'rack.session' => { user: user } }
+          post '/store-username', { username: 'new_username' }, { 'rack.session' => { user: user } }
         end
       end
     end
@@ -23,7 +23,7 @@ RSpec.describe "Profile routes" do
       it 'does not modify the user display name' do
         user = User.with_pk!(1)
         assert_property_unchanged(user, :display_name) do
-          post '/store-username?username=', {}, { 'rack.session' => { user: user } }
+          post '/store-username', { username: '' }, { 'rack.session' => { user: user } }
         end
       end
     end
@@ -126,7 +126,7 @@ RSpec.describe "Profile routes" do
         user = User.with_pk!(7)
         mentor = Mentor.with_pk!(7)
         assert_property_unchanged(mentor, :max_mentees) do
-          post '/store-max-mentees?max_mentees=5', {}, { 'rack.session' => { user: user } }
+          post '/store-max-mentees', { max_mentees: 5 }, { 'rack.session' => { user: user } }
         end
       end
     end
@@ -136,7 +136,7 @@ RSpec.describe "Profile routes" do
         user = User.with_pk!(7)
         mentor = Mentor.with_pk!(7)
         assert_property_unchanged(mentor, :max_mentees) do
-          post '/store-max-mentees?max_mentees=0', {}, { 'rack.session' => { user: user } }
+          post '/store-max-mentees', { max_mentees: 0 }, { 'rack.session' => { user: user } }
         end
       end
     end

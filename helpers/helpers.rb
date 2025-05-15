@@ -21,6 +21,9 @@ helpers do
   # Generic helpers for common bits of code
   include Util
 
+  # Helpers for admin dashboard page
+  include AdminControllerHelper
+
   # Add your own helper modules to this file
   require_if_exist "helpers/local_helpers"
 end

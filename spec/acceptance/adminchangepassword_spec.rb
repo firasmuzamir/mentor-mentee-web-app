@@ -1,13 +1,13 @@
 require "rspec"
 
-RSpec.describe "Admin Change Password" do
+RSpec.feature "Admin Change Password" do
   before do
     # Login to admin account before each test
     sign_in_admin
   end
 
   context "When valid email is entered, but new password is the same as old password" do
-    it "Sends the request" do
+    scenario "Sends the request" do
       visit "/adminchangepassword"
       fill_in "new_password", with: "admin1"
       fill_in "confirm_new_password", with: "admin1"
@@ -18,18 +18,18 @@ RSpec.describe "Admin Change Password" do
   end
 
   context "When valid email is entered, and valid password entered" do
-    it "Sends the request" do
+    scenario "Sends the request" do
       visit "/adminchangepassword"
       fill_in "new_password", with: "Password123!"
       fill_in "confirm_new_password", with: "Password123!"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin_dashboard")
+      assert_capybara_redirect("/admin-dashboard")
     end
   end
 
   context "When valid email is entered, but passwords do not match" do
-    it "Sends the request" do
+    scenario "Sends the request" do
       visit "/adminchangepassword"
       fill_in "new_password", with: "newpassword"
       fill_in "confirm_new_password", with: "passwordnothesame"

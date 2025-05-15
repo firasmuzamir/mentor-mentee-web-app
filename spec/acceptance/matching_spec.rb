@@ -1,8 +1,8 @@
 require "rspec"
 
-RSpec.describe "Matching Page" do
+RSpec.feature "Matching Page" do
   context "when signed in as a mentor" do
-    it "displays the expected information for each page" do
+    scenario "displays the expected information for each page" do
       sign_in_mentor
 
       visit "/matching"
@@ -26,7 +26,7 @@ RSpec.describe "Matching Page" do
   end
 
   context "when signed in as a mentee with a mentor" do
-    it "displays the mentor" do
+    scenario "displays the mentor" do
       sign_in_mentee(1)
 
       visit "/matching"
@@ -36,7 +36,7 @@ RSpec.describe "Matching Page" do
   end
 
   context "when signed in as a mentee on waiting list" do
-    it "displays the mentor" do
+    scenario "displays the mentor" do
       sign_in_mentee(3)
 
       visit "/matching"
@@ -45,7 +45,7 @@ RSpec.describe "Matching Page" do
   end
 
   context "when signed in as a mentee with pending matches" do
-    it "displays the mentor" do
+    scenario "displays the mentor" do
       sign_in_mentee(6)
 
       visit "/matching"

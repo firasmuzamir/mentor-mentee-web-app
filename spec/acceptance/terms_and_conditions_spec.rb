@@ -1,7 +1,7 @@
 require "rspec"
 
-RSpec.describe "T&Cs Page" do
-  it "Contains the expected content" do
+RSpec.feature "T&Cs Page" do
+  scenario "Contains the expected content" do
     sign_in_mentee(1)
 
     visit "/termsandconditions"

@@ -1,7 +1,7 @@
 require "rspec"
 
-RSpec.describe "Notification Page" do
-  it "Contains the expected content" do
+RSpec.feature "Notification Page" do
+  scenario "Contains the expected content" do
     sign_in_mentee(1)
 
     visit "/notifications"
@@ -11,7 +11,7 @@ RSpec.describe "Notification Page" do
     expect(page).to have_content "You've got a match!"
   end
 
-  it "Can delete a notification" do
+  scenario "Can delete a notification" do
     sign_in_mentee(1)
 
     visit "/notifications"
@@ -24,7 +24,7 @@ RSpec.describe "Notification Page" do
     expect(page).to have_no_content "You have successfully signed up"
   end
 
-  it "Adding match shows notification" do
+  scenario "Adding match shows notification" do
     sign_in_mentee(5)
 
     notif_count = 0
@@ -44,7 +44,7 @@ RSpec.describe "Notification Page" do
     expect(page).to have_content "You've got a match!"
   end
 
-  it "Adding match requuest shows notification to mentor" do
+  scenario "Adding match requuest shows notification to mentor" do
     sign_in_mentor
 
     notif_count = 0

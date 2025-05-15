@@ -4,7 +4,7 @@ class CredentialError < StandardError; end
 
 require 'date'
 
-# Reports made to a user
+# A report filed against a user, will be shown to admins, who can review it and decide whether to flag the user.
 class ReportedUser < Sequel::Model(:reported_users)
   many_to_one :user # Many reports can relate to one user
 

@@ -1,22 +1,22 @@
 require "rspec"
 
-RSpec.describe "Login Page" do
+RSpec.feature "Login Page" do
   context "when valid mentee details are entered" do
-    it "Authenticates the user" do
+    scenario "Authenticates the user" do
       sign_in_mentee(1)
       expect(page).to have_content "mentee1" # user display name
     end
   end
 
   context "when valid mentor details are entered" do
-    it "Authenticates the user" do
+    scenario "Authenticates the user" do
       sign_in_mentor
       expect(page).to have_content "mentor1" # Mock user display name
     end
   end
 
   context "when invalid email is entered" do
-    it "Displays an error" do
+    scenario "Displays an error" do
       visit "/login"
       fill_in "email", with: "unknown@mystery.com"
       fill_in "password", with: "Irrelevant"
@@ -27,7 +27,7 @@ RSpec.describe "Login Page" do
   end
 
   context "when invalid password is entered" do
-    it "Displays an error" do
+    scenario "Displays an error" do
       visit "/login"
       fill_in "email", with: "mentee@test.com"
       fill_in "password", with: "WrongPass"

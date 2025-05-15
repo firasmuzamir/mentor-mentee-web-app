@@ -1,4 +1,6 @@
+# Helper methods for creating and modifying admin accounts
 module AdminControllerHelper
+  # Creates a new admin, raising errors if the data provided is invalid
   def handle_admin_creation(params)
     email_entered = params['email'].strip
     password_entered = params['password']
@@ -32,6 +34,7 @@ module AdminControllerHelper
     redirect '/admincreation'
   end
 
+  # Handles the updating of an admins password, indicating errors if the updated password is invalid
   def handle_admin_password_change(params)
     new_password = params.fetch("new_password", "")
     confirm_new_password = params.fetch("confirm_new_password", "")
@@ -63,7 +66,7 @@ module AdminControllerHelper
     user.password = hash_password(new_password)
     user.save_changes
 
-    # Update login_first_time flag here
+    # Update login_first_time flag here, so that subsequent logins don't require password changes
     if admin.login_first_time == 1
       admin.login_first_time = 0
       admin.save_changes
@@ -72,7 +75,7 @@ module AdminControllerHelper
     flash[:success] = "Password updated successfully!"
     logger.info "Password changed for admin ID #{admin.id}"
 
-    redirect '/admin_dashboard'
+    redirect '/admin-dashboard'
   rescue StandardError => e
     logger.error "Password change error: #{e.message}"
     flash[:error] = "An error occurred. Please try again."

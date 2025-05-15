@@ -58,14 +58,14 @@ def sign_in_admin
   click_on "Submit"
 
   # Ensure login was successful
-  assert_capybara_redirect("/admin_dashboard")
+  assert_capybara_redirect("/admin-dashboard")
 end
 
-def sign_in_mentee(n)
-  email = n == 1 ? "mentee@test.com" : "mentee#{n}@test.com"
+def sign_in_mentee(mentee_id)
+  email = mentee_id == 1 ? "mentee@test.com" : "mentee#{mentee_id}@test.com"
   visit "/login"
   fill_in "email", with: email
-  fill_in "password", with: "mentee#{n}"
+  fill_in "password", with: "mentee#{mentee_id}"
   click_on "Submit"
 
   # Ensure login was successful
@@ -93,7 +93,7 @@ def populate_db
   end
 end
 
-# Finds all models and clears their data
+# Finds all models and clears any data they still have
 def clear_db
   Sequel::Model.descendants.each do |model|
     model.dataset.delete

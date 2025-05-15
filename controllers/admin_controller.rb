@@ -1,6 +1,5 @@
 require_relative '../helpers/admin_controller_helper'
 require "securerandom"
-include AdminControllerHelper
 
 # This is a route for request create account // does not require session: anyone can get the link
 get '/adminrequestaccount' do
@@ -66,7 +65,7 @@ post "/adminlogin" do
     if admin.login_first_time == 1
       redirect '/adminchangepassword'
     else
-      redirect '/admin_dashboard'
+      redirect '/admin-dashboard'
     end
   rescue CredentialError => e
     logger.info "Invalid Credentials entered, caught: #{e.message}"

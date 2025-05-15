@@ -12,6 +12,7 @@ module Auth
     OpenSSL::Digest.new('SHA256').hexdigest(password)
   end
 
+  # Used by logging methods to display who the log pertains to
   def current_user_id
     defined?(session[:user]) ? current_user_id : nil
   end

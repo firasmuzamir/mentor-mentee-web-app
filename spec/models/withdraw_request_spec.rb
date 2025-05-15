@@ -31,11 +31,13 @@ RSpec.describe WithdrawRequest do
   describe 'checking a request exists' do
     context 'when calling the method with a request that exists' do
       it 'returns true' do
+        expect(described_class.request_exists(1, 7)).to be true
       end
     end
 
     context 'when calling the method with a request that does not exists' do
-      it 'returns true' do
+      it 'returns false' do
+        expect(described_class.request_exists(1, 5)).to be false
       end
     end
   end

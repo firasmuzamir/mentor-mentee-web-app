@@ -1,7 +1,10 @@
 require "time_difference"
-include Validation
 
+# A notification visible to a user in the notification page, includes successful sign up, matching, etc...
 class Notification < Sequel::Model(:notifications)
+  include Validation
+  extend Validation
+
   def self.send_notif(user_id, notif_type)
     raise NotFoundError if User.where(id: user_id).empty?
     raise NotFoundError if NotificationType.where(notify_type: notif_type).empty?
