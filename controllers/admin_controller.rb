@@ -58,7 +58,7 @@ post "/adminlogin" do
     flash[:success] = "Logged in!"
     logger.info "Successfully logged in admin with id #{current_user_id}"
     session[:admin] = admin
-    redirect '/admin_dashboard'
+    redirect '/admin-dashboard'
   rescue CredentialError => e
     logger.info "Invalid Credentials entered, caught: #{e.message}"
     flash[:error] = "Login error: #{e.message}"
@@ -78,23 +78,4 @@ end
 
 post '/adminchangepassword' do
   handle_admin_password_change(params)
-end
-
-get "/admin_dashboard" do
-  check_admin_login
-  @admin_name = "Admin User"
-  @admin_email = "admin@example.com"
-
-  @user = User.from_admin(session[:admin])
-
-  @total_users = defined?(User) ? User.count : "N/A"
-  @total_mentors = defined?(Mentor) ? Mentor.count : "N/A"
-  @total_mentees = defined?(Mentee) ? Mentee.count : "N/A"
-
-  setting = defined?(Setting) ? Setting.find_by(name: "mentee_limit") : nil
-  @current_mentee_limit = setting&.value.to_i.positive? ? setting.value.to_i : 5
-
-  @student_reports = defined?(StudentReport) ? StudentReport.all : []
-
-  erb :admin_dashboard
 end

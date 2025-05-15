@@ -108,6 +108,10 @@ INSERT INTO notifications VALUES(17, 7, 5, '01-01-2025');
 
 -- TODO! should notifications for admins exist? or should withdrawal notifs go to mentor
 
+-- Reported users (2)
+INSERT INTO reported_users VALUES(1, 1, 'inappropriate behavior', '03-12-2025');
+INSERT INTO reported_users VALUES(2, 2, 'Graduating', '04-04-2025');
+
 --Flags
 
 -- mentor 1 is flagged once

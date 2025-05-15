@@ -1,5 +1,10 @@
+require "time_difference"
+
+class CredentialError < StandardError; end
+
 require 'date'
 
+# Reports made to a user
 class ReportedUser < Sequel::Model(:reported_users)
   many_to_one :user # Many reports can relate to one user
 

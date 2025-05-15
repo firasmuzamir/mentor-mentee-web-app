@@ -3,6 +3,7 @@ require "time_difference"
 
 class CredentialError < StandardError; end
 
+# A user in the database
 class User < Sequel::Model
   include Validation
   extend Validation
@@ -31,7 +32,6 @@ class User < Sequel::Model
     user.profile_image = nil
     user.user_type = 1
     user.bio = "bio goes here"
-
     user
   end
 

@@ -1,0 +1,86 @@
+<%= erb :"common/html_header" %>
+
+<body class="admin-body container">
+  <!-- Sidebar -->
+  <nav class="admin-sidebar">
+    <div class="app-branding">
+      <h1>Uni Connect</h1>
+    </div>
+
+    <div class="admin-profile">
+      <img src="images/blank_pfp.png" alt="Admin Profile Picture" class="admin-avatar">
+      <div class="admin-details">
+        <p>Name: <%=h @user.display_name %></p>
+        <p>Email: <%=h @user.email %></p>
+      </div>
+    </div>
+
+    <ul class="admin-menu container">
+      <li class="menu-item"><a href="/Request">Request</a></li>
+      <li class="menu-item"><a href="/flagged-account">Flagged</a></li>
+      <li class="menu-item"><a href="/Manage">Manage</a></li>
+      <li class="menu-item"><a href="/adminchangepassword">Change Password</a></li>
+      <li class="menu-item"><a href="/admincreation">Approve Admin</a></li>
+    </ul>
+
+    <div class="logout-container">
+      <form action="/logout" method="post">
+        <button type="submit" id="logout-btn">Logout</button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="admin-main container glass-panel">
+
+  <!-- Flags -->
+  <div class="flag-body">
+    <label for="report" class ="flag-label">Flagged accounts</label>
+
+    <% if flash[:error] %>
+      <div class="flag-error">
+        <%= flash[:error] %>
+      </div>
+    <% end %>
+
+    <% if @flagged_flags %>
+      <table class = "flag-table">
+        <tr class ="flag-header">
+          <th>Email</th>
+          <th>Name</th>
+          <th>User Type</th>
+          <th>Flagged Reason</th>
+          <th>Date issued</th>
+          <th>Unflag / Delete</th>
+        </tr>
+        <% @flagged_flags.each do |user| %>
+          <tr class ="flagged-user">
+            <td><%= h user[:email] %></td>
+              <td><%= h user[:display_name] %></td>
+              <td><%= h user[:user_type] %></td>
+              <td><%= h user[:reason] %></td>
+              <td><%= h user[:date_issued] %></td>
+            <td>
+              <form class ="unflag-form" method="post" action="/unflag-account">
+                <input type="hidden" name="user_id" value="<%= user[:id] %>">
+                <input class ="unflag-button" type="submit" value="Unflag User" />
+              </form>
+
+              <form class ="delete-form" method="post" action="/delete-account">
+                <input class ="delete-textbox" type="text" name="delete_reason" placeholder="Enter reason for deletion" />
+                <input type="hidden" name="user_id" value="<%= user[:id] %>">
+                <input class ="delete-button" type="submit" value="Delete User"
+                        onclick="return confirm('Are you sure? This action cannot be undone.');" />
+              </form>
+            </td>
+          </tr>
+        <% end %>
+      </table>
+    <% else %>
+      <p>No flagged accounts</p>
+    <% end %>
+  </div>
+
+</body>
+
+</html>
