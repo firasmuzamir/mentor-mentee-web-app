@@ -30,21 +30,23 @@ time, mark, audio, video {
 
 /* Universal styles */
 :root {
+    color-scheme: light dark;
   /* Colours */
 	--purple: #4B296B;
+	--dark-purple: #3D0035;
   --purple-white: #F8DDF1;
-	--white: #F7F0F5;
-  --white2: #FCFDF5;
+	--white: light-dark(#F7F0F5, #110b11);
+  --white2: light-dark(#FCFDF5, #C5C3C6);
   --green: #7DCFB6;
   --dark-green: #11A770;
   --red: #E54B4B;
   --dark-red: #92140C;
   --light-red: #fbe5e5;
   --orange: #BA5C12;
-	--black: #110B11;
+	--black: light-dark(#110B11, #F7F0F5);
   --grey: #C5C3C6;
 	--blue: #00B2CA;
-  --dark-blue: #1D4E89;
+  --dark-blue: light-dark(#1D4E89, #F8DDF1);
   /* Transparent colours for glass effect */
   --dark-glass: #110b1127;
   --glass: #C5C3C627;
@@ -1008,6 +1010,17 @@ footer {
   .team-profile {
     width: 100%;
   }
+}
+
+/* Dark mode bg changes */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-image: url(layered-waves-dark.svg);
+    }
+
+    #login-page {
+        background-image: url(blob-scene-dark.svg);
+    }
 }
 
 .purple-logo {
