@@ -15,7 +15,7 @@ module AdminControllerHelper
       admin.login_first_time = 1
       admin.save_changes
       admin_email_request.delete
-      flash[:error] = "Admin account successfully created for #{email_entered} with password of #{password_entered}"
+      flash[:success] = "Admin account successfully created"
     else
       error_message =
         if password_entered != confirm_password
@@ -45,7 +45,13 @@ module AdminControllerHelper
 
     if admin.nil?
       flash[:error] = "Admin not found."
-      redirect '/adminchangepassword'
+    elsif admin.password_same?(new_password)
+      flash[:error] = "New password must be different from the current password."
+    else
+      admin.password = hash_password(new_password)
+      admin.save_changes
+      flash[:success] = "Password updated successfully!"
+      logger.info "Successfully changed password for admin with id #{session[:admin].id}"
     end
 
     user = User[admin.id] # Fetch user by ID (shared with admin)

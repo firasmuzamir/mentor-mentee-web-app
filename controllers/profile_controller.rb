@@ -23,7 +23,7 @@ post "/store-username" do
     flash[:error] = "Invalid Username: #{e.message}"
     log_invalid_user_update("display_name", display_name, e.message)
   end
-  redirect "/profile"
+  redirect back
 end
 
 post "/store-image" do
@@ -46,7 +46,7 @@ post "/store-image" do
     flash[:error] = "Invalid image: #{e.message}"
     log_invalid_user_update("profile_image", profile_image, e.message)
   end
-  redirect "/profile"
+  redirect back
 end
 
 post "/store-bio" do
@@ -62,7 +62,7 @@ post "/store-bio" do
     flash[:error] = "Invalid Bio: #{e.message}"
     log_invalid_user_update("bio", bio, e.message)
   end
-  redirect "/profile"
+  redirect back
 end
 
 post "/store-dob" do
@@ -79,7 +79,7 @@ post "/store-dob" do
     flash[:error] = "Invalid DOB: #{e.message}"
     log_invalid_user_update("dob", dob, e.message)
   end
-  redirect "/profile"
+  redirect back
 end
 
 post "/store-goals" do
@@ -97,7 +97,7 @@ post "/store-goals" do
     flash[:error] = "Invalid Goals: #{e.message}"
     log_invalid_user_update("goals", goals, e.message)
   end
-  redirect "/profile"
+  redirect back
 end
 
 post "/store-expertise" do
@@ -114,7 +114,7 @@ post "/store-expertise" do
     flash[:error] = "Invalid Expertise: #{e.message}"
     log_invalid_user_update("expertise", expertise, e.message)
   end
-  redirect "/profile"
+  redirect back
 end
 
 post "/store-max-mentees" do
@@ -131,5 +131,5 @@ post "/store-max-mentees" do
     logger.info "Invalid max mentees entered: #{e.message}"
     flash[:error] = "Invalid Max: #{e.message}"
   end
-  redirect "/profile"
+  redirect back
 end

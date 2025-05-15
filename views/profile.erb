@@ -29,7 +29,8 @@
         <% end %>
       <form method="post" action="/store-dob">
         <%# Date needs to be formatted in order to display in the HTML element correctly #%>
-        <input type="date" name="dob" value="<%=h Date.parse(@user.dob).strftime("%Y-%m-%d") %>">
+        <%# If date is nil, use empty string so Date.parse doesn't fail #%>
+        <input type="date" name="dob" value="<%=h @user.dob ? Date.parse(@user.dob).strftime("%Y-%m-%d") : "" %>">
         <button type="submit">Save</button>
       </form>
     </div>
@@ -37,7 +38,7 @@
     <div class="profile-picture-container">
       <h2 class="section-title">Profile Picture</h2>
       <hr>
-        <% if flash[:err_location] == :profile_pic %>
+        <% if flash[:err_location] == :profile_image %>
             <%= erb :error %>
             <%= erb :"common/success" %>
         <% end %>
