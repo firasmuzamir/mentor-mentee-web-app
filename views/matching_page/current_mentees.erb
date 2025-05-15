@@ -31,7 +31,7 @@
             <div>
               <div class="flex-container">
                 <figure>
-                  <img src="/images/blank_pfp.png">
+                  <img src="<%=h (@current_mentee.profile_image.presence || "/images/blank_pfp.png") %>">
                   <figcaption><%=h @current_mentee.display_name %></figcaption>
                 </figure>
                 <% @flags.each do |flag| %>

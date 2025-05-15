@@ -71,7 +71,7 @@ post "/adminlogin" do
   rescue CredentialError => e
     logger.info "Invalid Credentials entered, caught: #{e.message}"
     flash[:error] = "Login error: #{e.message}"
-    redirect "/admin_dashboard"
+    redirect "/admin-dashboard"
   end
 end
 

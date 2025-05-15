@@ -10,7 +10,7 @@
       <div>
         <div class="flex-container">
           <figure>
-            <img src="/images/blank_pfp.png">
+            <img src="<%=h (@mentor.profile_image.presence || "/images/blank_pfp.png") %>">
             <figcaption><%=h @mentor.display_name %></figcaption>
           </figure>
           <% if !@badge_date.nil? %>

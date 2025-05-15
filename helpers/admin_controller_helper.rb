@@ -15,7 +15,7 @@ module AdminControllerHelper
       admin.login_first_time = 1
       admin.save_changes
       admin_email_request.delete
-      flash[:success] = "Admin account successfully created"
+      flash[:success] = "Admin account successfully created for #{email_entered} with password of #{password_entered}"
     else
       error_message =
         if password_entered != confirm_password
