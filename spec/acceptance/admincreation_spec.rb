@@ -15,7 +15,7 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin_dashboard")
+      assert_capybara_redirect("/admin-dashboard")
 
       visit "/admincreation"
       fill_in "email", with: "adminrequestfail@test.com"
@@ -35,7 +35,7 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin_dashboard")
+      assert_capybara_redirect("/admin-dashboard")
 
       visit "/admincreation"
       fill_in "email", with: "admin2@test.com"
@@ -54,7 +54,7 @@ RSpec.describe "Admin Create Account" do
       fill_in "password", with: "admin1"
       click_on "Submit"
 
-      assert_capybara_redirect("/admin_dashboard")
+      assert_capybara_redirect("/admin-dashboard")
 
       visit "/admincreation"
       fill_in "email", with: "adminnotonthelist@test.com"

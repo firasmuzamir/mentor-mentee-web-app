@@ -105,6 +105,95 @@ RSpec.describe Validation do
     end
   end
 
+  describe "#valid_name?" do
+    context "when string is valid" do
+      it "returns true" do
+        expect(valid_name?("name")).to be(true)
+      end
+    end
+
+    context "when string is null/empty" do
+      it "raises error" do
+        expect { valid_name?(nil) }.to raise_error(NameError, "cannot be empty.")
+        expect { valid_name?("") }.to raise_error(NameError, "cannot be empty.")
+      end
+    end
+
+    context "when string contains integer or symbols" do
+      it "raises error" do
+        expect { valid_name?("name!123") }.to raise_error(NameError, "cannot enter numbers or symbols.")
+      end
+    end
+  end
+
+  describe "#valid_image?" do
+    context "when valid image uploaded" do
+      let(:image) { { tempfile: Tempfile.new("image.jpg"), size: 4.megabytes } }
+
+      it "returns true" do
+        expect(valid_image?(image)).to be(true)
+      end
+    end
+
+    context "when image is null" do
+      let(:image) { nil }
+
+      it "raises error" do
+        expect { valid_image?(image) }.to raise_error(ImageError, "no image uploaded.")
+      end
+    end
+
+    context "when image is larger than 5 megabytes" do
+      let(:image) { { tempfile: Tempfile.new("image.jpg"), size: 6.megabytes } }
+
+      it "raises error" do
+        expect { valid_image?(image) }.to raise_error(ImageError, "file size too large.")
+      end
+    end
+  end
+
+  describe "valid_bio?" do
+    context "when string is valid" do
+      it "returns true" do
+        expect(valid_bio?("This is a valid bio.")).to be(true)
+      end
+    end
+
+    context "when string is null" do
+      it "raises error" do
+        expect { valid_bio?(nil) }.to raise_error(BioError, "cannot be empty.")
+        expect { valid_bio?("") }.to raise_error(BioError, "cannot be empty.")
+      end
+    end
+
+    context "when string is not the given length" do
+      it "raises error" do
+        expect { valid_bio?("My bio") }.to raise_error(BioError, "must be at least 10 characters long.")
+      end
+    end
+  end
+
+  describe "#valid_reason?" do
+    context "when the string is the given length" do
+      it "return true" do
+        expect(valid_reason?("reason")).to be(true)
+      end
+    end
+
+    context "when the string is not the given length" do
+      it "raises error" do
+        expect { valid_reason?("bad") }.to raise_error(ReasonError, "reason must be at least 5 characters long.")
+      end
+    end
+
+    context "when the string is null" do
+      it "raises error" do
+        expect { valid_reason?(nil) }.to raise_error(ReasonError, "reason cannot be empty.")
+        expect { valid_reason?("") }.to raise_error(ReasonError, "reason cannot be empty.")
+      end
+    end
+  end
+
   describe "#valid_max_mentees?" do
     context "when max_mentees is a valid maximum amount" do
       it "To return true" do
