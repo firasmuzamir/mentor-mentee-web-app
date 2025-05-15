@@ -3,10 +3,7 @@ require "rspec"
 RSpec.describe "Matching Page" do
   context "when signed in as a mentor" do
     it "displays the expected information for each page" do
-      visit "/login"
-      fill_in "email", with: "mentor@test.com"
-      fill_in "password", with: "mentor1"
-      click_on "Submit"
+      sign_in_mentor
 
       visit "/matching"
       expect(page).to have_content "User 6" # Left table and main display
@@ -30,10 +27,7 @@ RSpec.describe "Matching Page" do
 
   context "when signed in as a mentee with a mentor" do
     it "displays the mentor" do
-      visit "/login"
-      fill_in "email", with: "mentee@test.com"
-      fill_in "password", with: "mentee1"
-      click_on "Submit"
+      sign_in_mentee(1)
 
       visit "/matching"
       expect(page).to have_content "mentor1"
@@ -43,10 +37,7 @@ RSpec.describe "Matching Page" do
 
   context "when signed in as a mentee on waiting list" do
     it "displays the mentor" do
-      visit "/login"
-      fill_in "email", with: "mentee3@test.com"
-      fill_in "password", with: "mentee3"
-      click_on "Submit"
+      sign_in_mentee(3)
 
       visit "/matching"
       expect(page).to have_content "You are on the waiting list"
@@ -55,10 +46,7 @@ RSpec.describe "Matching Page" do
 
   context "when signed in as a mentee with pending matches" do
     it "displays the mentor" do
-      visit "/login"
-      fill_in "email", with: "mentee6@test.com"
-      fill_in "password", with: "mentee6"
-      click_on "Submit"
+      sign_in_mentee(6)
 
       visit "/matching"
       expect(page).to have_content "User 7"

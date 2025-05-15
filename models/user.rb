@@ -3,7 +3,8 @@ require "time_difference"
 
 class CredentialError < StandardError; end
 
-# A user in the database
+# Represents a user of the system, including admins, mentors and mentees
+# It encapsulates data shared between all 3 types, for specific fieds to each type, tables with foreign keys to user exist.
 class User < Sequel::Model
   include Validation
   extend Validation
@@ -18,22 +19,6 @@ class User < Sequel::Model
   one_to_one :mentor # One user can be one mentor
   one_to_many :flags # One user can be flagged multiple times
   one_to_many :reported_users # One user can be reported multiple times
-
-  # User model
-  # TODO! Other models might benefit from mocking?
-  # TODO! Otherwise, remove this and use real records in tests instead
-  def self.mock
-    user = User.new
-    user.id = 1
-    user.email = "test@sheffield.ac.uk"
-    user.display_name = "Test"
-    user.password = hash_password("Sinatra")
-    user.dob = "01-01-2000"
-    user.profile_image = nil
-    user.user_type = 1
-    user.bio = "bio goes here"
-    user
-  end
 
   def self.email_exists?(email)
     return false if email.nil?

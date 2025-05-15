@@ -1,27 +1,13 @@
 require "rspec"
 
 RSpec.describe "Admin Create Account" do
-  context "When trying directly to access create admin page" do
-    it "Types the URL" do
-      visit "/admincreation"
-      assert_capybara_redirect("/adminlogin")
-    end
+  before do
+    # Login to admin account before each test
+    sign_in_admin
   end
 
   context "When valid email is matches the requested email and password matches" do
     it "Sends the request" do
-      visit "/adminlogin"
-      fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "admin1"
-      click_on "Submit"
-
-      visit "/adminchangepassword"
-      fill_in "new_password", with: "Password123!"
-      fill_in "confirm_new_password", with: "Password123!"
-      click_on "Submit"
-
-      assert_capybara_redirect("/admin_dashboard")
-
       visit "/admincreation"
       fill_in "email", with: "adminrequestfail@test.com"
       fill_in "username", with: "admin2"
@@ -58,18 +44,6 @@ RSpec.describe "Admin Create Account" do
 
   context "When passwords do not match" do
     it "Sends the request" do
-      visit "/adminlogin"
-      fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "admin1"
-      click_on "Submit"
-
-      visit "/adminchangepassword"
-      fill_in "new_password", with: "Password123!"
-      fill_in "confirm_new_password", with: "Password123!"
-      click_on "Submit"
-
-      assert_capybara_redirect("/admin_dashboard")
-
       visit "/admincreation"
       fill_in "email", with: "admin2@test.com"
       fill_in "password", with: "password"
@@ -82,18 +56,6 @@ RSpec.describe "Admin Create Account" do
 
   context "When email entered not in the list" do
     it "Sends the request" do
-      visit "/adminlogin"
-      fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "admin1"
-      click_on "Submit"
-
-      visit "/adminchangepassword"
-      fill_in "new_password", with: "Password123!"
-      fill_in "confirm_new_password", with: "Password123!"
-      click_on "Submit"
-
-      assert_capybara_redirect("/admin_dashboard")
-
       visit "/admincreation"
       fill_in "email", with: "adminnotonthelist@test.com"
       fill_in "password", with: "password"

@@ -27,9 +27,9 @@ post "/store-username" do
 end
 
 post "/store-image" do
+  flash[:err_location] = :profile_image
   profile_image = params["image"]
   save_img = "./public/images/user_pfp"
-  flash[:err_location] = :profile_image
 
   begin
     valid_image?(profile_image)
@@ -38,10 +38,10 @@ post "/store-image" do
 
     File.binwrite(save_path, profile_image[:tempfile].read)
 
-    log_valid_user_update("profile_image", profile_image)
     image = "/images/user_pfp/#{filename}"
     session[:user].update(profile_image: image)
     flash[:success] = "Successfully updated profile picture!"
+    log_valid_user_update("profile_image", profile_image)
   rescue ImageError => e
     flash[:error] = "Invalid image: #{e.message}"
     log_invalid_user_update("profile_image", profile_image, e.message)
@@ -103,8 +103,6 @@ end
 post "/store-expertise" do
   expertise = params["expertise"]
   flash[:err_location] = :expertise
-  # Writing to database
-  # TODO! Do we need separate expertise validation
   begin valid_bio?(expertise)
         log_valid_user_update("expertise", expertise)
         mentor = Mentor.from_user(session[:user])
@@ -128,8 +126,8 @@ post "/store-max-mentees" do
     logger.info "Updating max mentees for mentor with id #{mentor_using.id} to #{max_mentees} mentees"
     flash[:success] = "Successfully updated max mentee cap!"
   rescue MaxMenteeError => e
-    logger.info "Invalid max mentees entered: #{e.message}"
     flash[:error] = "Invalid Max: #{e.message}"
+    log_invalid_user_update("max_mentees", max_mentees, e.message)
   end
   redirect back
 end

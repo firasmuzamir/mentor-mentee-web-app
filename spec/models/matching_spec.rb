@@ -4,9 +4,9 @@ RSpec.describe MatchedUser do
   describe 'match creation' do
     context 'when valid mentee and mentor IDs are provided' do
       it 'creates a new match between the 2 users' do
-        start_length = described_class.all.length
-        described_class.create_match(3, 7)
-        expect(described_class.all.length).to eq(start_length + 1)
+        assert_record_created(described_class) do
+          described_class.create_match(3, 7)
+        end
       end
     end
 
@@ -45,9 +45,9 @@ RSpec.describe MatchingRequest do
   describe 'request creation' do
     context 'when valid mentee and mentor IDs are provided' do
       it 'creates a new match request between the 2 users' do
-        start_length = described_class.all.length
-        described_class.create_match_request(3, 7, 'Please Match with me :)')
-        expect(described_class.all.length).to eq(start_length + 1)
+        assert_record_created(described_class) do
+          described_class.create_match_request(3, 7, 'Please Match with me :)')
+        end
       end
     end
 
@@ -80,13 +80,16 @@ RSpec.describe MatchingRequest do
 
   describe 'request confirmation' do
     context 'when the request exists' do
-      it 'promotes the request to a confirmed match' do
-        start_request_length = described_class.all.length
-        start_match_length = MatchedUser.all.length
+      it 'deletes the request record' do
+        assert_record_deleted(described_class) do
+          described_class.confirm_request(5, 8)
+        end
+      end
 
-        described_class.confirm_request(5, 8)
-        expect(described_class.all.length).to eq(start_request_length - 1)
-        expect(MatchedUser.all.length).to eq(start_match_length + 1)
+      it 'creates a match record' do
+        assert_record_created(MatchedUser) do
+          described_class.confirm_request(5, 8)
+        end
       end
     end
 

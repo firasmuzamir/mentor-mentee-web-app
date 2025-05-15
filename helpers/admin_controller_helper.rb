@@ -45,13 +45,7 @@ module AdminControllerHelper
 
     if admin.nil?
       flash[:error] = "Admin not found."
-    elsif admin.password_same?(new_password)
-      flash[:error] = "New password must be different from the current password."
-    else
-      admin.password = hash_password(new_password)
-      admin.save_changes
-      flash[:success] = "Password updated successfully!"
-      logger.info "Successfully changed password for admin with id #{session[:admin].id}"
+      redirect '/adminchangepassword'
     end
 
     user = User[admin.id] # Fetch user by ID (shared with admin)

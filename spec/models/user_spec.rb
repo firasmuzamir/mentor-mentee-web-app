@@ -3,11 +3,11 @@ require "rspec"
 RSpec.describe User do
   describe 'age' do
     it "returns the correct age in years" do
-      expect(described_class.mock.age).to eq(25)
+      expect(described_class.with_pk!(1).age).to eq(19)
     end
 
     it "returns nil if dob is nil" do
-      user = described_class.mock
+      user = described_class.with_pk!(1)
       user.dob = nil
       expect(user.age).to be_nil
     end
@@ -15,8 +15,8 @@ RSpec.describe User do
 
   describe 'mentee?' do
     it "is a mentee" do
-      expect(described_class.mock.mentee?).to be true
-      expect(described_class.mock.mentor?).to be false
+      expect(described_class.with_pk!(1).mentee?).to be true
+      expect(described_class.with_pk!(1).mentor?).to be false
     end
   end
 

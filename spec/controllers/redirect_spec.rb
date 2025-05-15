@@ -5,7 +5,7 @@ RSpec.describe "Redirection" do
     context 'when user is logged in' do
       it 'redirects to profile page' do
         # Mock a logged in user
-        get '/', {}, { 'rack.session' => { user: User.mock } }
+        get '/', {}, { 'rack.session' => { user: User.with_pk!(1) } }
         assert_redirect("profile")
       end
     end

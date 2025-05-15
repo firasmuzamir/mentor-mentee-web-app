@@ -13,20 +13,18 @@ RSpec.describe "Profile routes" do
     context 'when the new username is an invalid string' do
       it 'does not modify the user display name' do
         user = User.with_pk!(1)
-        old_name = user.display_name
-        # Usernames with symbols are not allowed
-        post '/store-username?username=new_username', {}, { 'rack.session' => { user: user } }
-        expect(user.display_name).to eq(old_name)
+        assert_property_unchanged(user, :display_name) do
+          post '/store-username?username=new_username', {}, { 'rack.session' => { user: user } }
+        end
       end
     end
 
     context 'when the new username is empty' do
       it 'does not modify the user display name' do
         user = User.with_pk!(1)
-        old_name = user.display_name
-        # Empty usernames are not allowed
-        post '/store-username?username=', {}, { 'rack.session' => { user: user } }
-        expect(user.display_name).to eq(old_name)
+        assert_property_unchanged(user, :display_name) do
+          post '/store-username?username=', {}, { 'rack.session' => { user: user } }
+        end
       end
     end
   end
@@ -43,9 +41,9 @@ RSpec.describe "Profile routes" do
     context 'when the new bio is too short' do
       it 'does not modify the user bio' do
         user = User.with_pk!(1)
-        old_bio = user.bio
-        post '/store-bio', { bio: "tooshort" }, { 'rack.session' => { user: user } }
-        expect(user.bio).to eq(old_bio)
+        assert_property_unchanged(user, :bio) do
+          post '/store-bio', { bio: "tooshort" }, { 'rack.session' => { user: user } }
+        end
       end
     end
 
@@ -53,9 +51,9 @@ RSpec.describe "Profile routes" do
       it 'does not modify the user bio' do
         # Empty bio is invalid
         user = User.with_pk!(1)
-        old_bio = user.bio
-        post '/store-bio', { bio: "" }, { 'rack.session' => { user: user } }
-        expect(user.bio).to eq(old_bio)
+        assert_property_unchanged(user, :bio) do
+          post '/store-bio', { bio: "" }, { 'rack.session' => { user: user } }
+        end
       end
     end
   end
@@ -73,20 +71,20 @@ RSpec.describe "Profile routes" do
     context 'when the new bio is too short' do
       it 'does not modify the mentor expertise' do
         user = User.with_pk!(7)
-        mentor = Mentor.from_user(user)
-        old_expertise = mentor.expertise
-        post '/store-expertise', { expertise: "tooshort" }, { 'rack.session' => { user: user } }
-        expect(mentor.expertise).to eq(old_expertise)
+        mentor = Mentor.with_pk!(7)
+        assert_property_unchanged(mentor, :expertise) do
+          post '/store-expertise', { expertise: "tooshort" }, { 'rack.session' => { user: user } }
+        end
       end
     end
 
     context 'when the new bio is empty' do
       it 'does not modify the mentor expertise' do
         user = User.with_pk!(7)
-        mentor = Mentor.from_user(user)
-        old_expertise = mentor.expertise
-        post '/store-expertise', { expertise: "" }, { 'rack.session' => { user: user } }
-        expect(mentor.expertise).to eq(old_expertise)
+        mentor = Mentor.with_pk!(7)
+        assert_property_unchanged(mentor, :expertise) do
+          post '/store-expertise', { expertise: "" }, { 'rack.session' => { user: user } }
+        end
       end
     end
   end
@@ -104,20 +102,20 @@ RSpec.describe "Profile routes" do
     context 'when the new bio is too short' do
       it 'does not modify the mentee goals' do
         user = User.with_pk!(1)
-        mentee = Mentee.from_user(user)
-        old_goals = mentee.goals
-        post '/store-goals', { goals: "tooshort" }, { 'rack.session' => { user: user } }
-        expect(mentee.goals).to eq(old_goals)
+        mentee = Mentee.with_pk!(1)
+        assert_property_unchanged(mentee, :goals) do
+          post '/store-goals', { goals: "tooshort" }, { 'rack.session' => { user: user } }
+        end
       end
     end
 
     context 'when the new bio is empty' do
       it 'does not modify the mentee goals' do
         user = User.with_pk!(1)
-        mentee = Mentee.from_user(user)
-        old_goals = mentee.goals
-        post '/store-goals', { goals: "" }, { 'rack.session' => { user: user } }
-        expect(mentee.goals).to eq(old_goals)
+        mentee = Mentee.with_pk!(1)
+        assert_property_unchanged(mentee, :goals) do
+          post '/store-goals', { goals: "" }, { 'rack.session' => { user: user } }
+        end
       end
     end
   end
@@ -126,17 +124,20 @@ RSpec.describe "Profile routes" do
     context 'when the count is valid' do
       it 'modifies the count' do
         user = User.with_pk!(7)
-        post '/store-max-mentees?max_mentees=5', {}, { 'rack.session' => { user: user } }
-        expect(Mentor.with_pk!(7).max_mentees).to eq(5)
+        mentor = Mentor.with_pk!(7)
+        assert_property_unchanged(mentor, :max_mentees) do
+          post '/store-max-mentees?max_mentees=5', {}, { 'rack.session' => { user: user } }
+        end
       end
     end
 
     context 'when the count is invalid' do
       it 'does not modify the user display name' do
         user = User.with_pk!(7)
-        old_count = Mentor.with_pk!(7).max_mentees
-        post '/store-max-mentees?max_mentees=0', {}, { 'rack.session' => { user: user } }
-        expect(Mentor.with_pk!(7).max_mentees).to eq(old_count)
+        mentor = Mentor.with_pk!(7)
+        assert_property_unchanged(mentor, :max_mentees) do
+          post '/store-max-mentees?max_mentees=0', {}, { 'rack.session' => { user: user } }
+        end
       end
     end
   end

@@ -2,10 +2,7 @@ require "rspec"
 
 RSpec.describe "Notification Page" do
   it "Contains the expected content" do
-    visit "/login"
-    fill_in "email", with: "mentee@test.com"
-    fill_in "password", with: "mentee1"
-    click_on "Submit"
+    sign_in_mentee(1)
 
     visit "/notifications"
     expect(page).to have_content "Notifications" # Page header
@@ -15,10 +12,7 @@ RSpec.describe "Notification Page" do
   end
 
   it "Can delete a notification" do
-    visit "/login"
-    fill_in "email", with: "mentee@test.com"
-    fill_in "password", with: "mentee1"
-    click_on "Submit"
+    sign_in_mentee(1)
 
     visit "/notifications"
     within '#notify-container' do
@@ -31,10 +25,7 @@ RSpec.describe "Notification Page" do
   end
 
   it "Adding match shows notification" do
-    visit "/login"
-    fill_in "email", with: "mentee5@test.com"
-    fill_in "password", with: "mentee5"
-    click_on "Submit"
+    sign_in_mentee(5)
 
     notif_count = 0
     visit "/notifications"
@@ -54,10 +45,7 @@ RSpec.describe "Notification Page" do
   end
 
   it "Adding match requuest shows notification to mentor" do
-    visit "/login"
-    fill_in "email", with: "mentor@test.com"
-    fill_in "password", with: "mentor1"
-    click_on "Submit"
+    sign_in_mentor
 
     notif_count = 0
     visit "/notifications"

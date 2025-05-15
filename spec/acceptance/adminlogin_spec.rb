@@ -3,6 +3,10 @@ require "rspec"
 RSpec.describe "Admin Login Page" do
   context "When valid admin details are entered for the first time" do
     it "Authenticates the user" do
+      admin = Admin.with_pk!(9)
+      admin.login_first_time = 1
+      admin.save_changes
+
       visit "/adminlogin"
       fill_in "email", with: "admin@test.com"
       fill_in "password", with: "admin1"
@@ -34,29 +38,17 @@ RSpec.describe "Admin Login Page" do
     end
   end
 
-  context "When valid admin details are entered for the second time" do
-    it "Authenticates the user" do
-      visit "/adminlogin"
-      fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "admin1"
-      click_on "Submit"
-
-      assert_capybara_redirect("/adminchangepassword")
-
+  context "When trying directly to access admin changepassword page but logged out" do
+    it "redirects to adminlogin" do
       visit "/adminchangepassword"
-      fill_in "new_password", with: "Password123!"
-      fill_in "confirm_new_password", with: "Password123!"
-      click_on "Submit"
+      assert_capybara_redirect("/adminlogin")
+    end
+  end
 
-      assert_capybara_redirect("/admin_dashboard")
-
-      click_on "logout-btn"
-      visit "/adminlogin"
-      fill_in "email", with: "admin@test.com"
-      fill_in "password", with: "Password123!"
-      click_on "Submit"
-
-      assert_capybara_redirect("/admin_dashboard")
+  context "When trying directly to access create admin page but logged out" do
+    it "redirects to adminlogin" do
+      visit "/admincreation"
+      assert_capybara_redirect("/adminlogin")
     end
   end
 end
