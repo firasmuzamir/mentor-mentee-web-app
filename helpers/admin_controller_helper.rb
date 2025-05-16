@@ -76,9 +76,5 @@ module AdminControllerHelper
     logger.info "Password changed for admin ID #{admin.id}"
 
     redirect '/admin-dashboard'
-  rescue StandardError => e
-    logger.error "Password change error: #{e.message}"
-    flash[:error] = "An error occurred. Please try again."
-    redirect '/adminchangepassword'
   end
 end

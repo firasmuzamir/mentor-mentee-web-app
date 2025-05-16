@@ -28,7 +28,8 @@ get "/matching" do
   elsif @user_using.mentor?
     mentor_match_mentees
   else
-    raise NotFoundError, "The user is not a valid user type"
+    check_admin_login
+    redirect "/admin-dashboard"
   end
 end
 

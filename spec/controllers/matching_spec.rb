@@ -2,7 +2,7 @@ require "rspec"
 
 RSpec.describe "Matching" do
   describe 'GET /matching' do
-    context 'when a mentee who is not on the waiting list but needs moving to it' do
+    context 'when signed in as a mentee who is not on the waiting list but needs moving to it' do
       it 'adds them to the waiting list and redirects them to matching' do
         user_to_move = User.with_pk!(6)
         user_to_move.mentee.unmatched_since = (Date.today - 14).strftime('%d-%m-%Y') # Two weeks ago
@@ -11,6 +11,15 @@ RSpec.describe "Matching" do
         get '/matching', {}, { 'rack.session' => { user: user_to_move } }
         assert_redirect("matching")
         expect(user_to_move.mentee.on_wl?).to be true
+      end
+    end
+
+    context 'when authenticated as an admin (they cannot access)' do
+      it 'redirects them to admin dashboard' do
+        user = User.with_pk!(9)
+        admin = Admin.with_pk!(9)
+        get '/matching', {}, { 'rack.session' => { user: user, admin: admin } }
+        assert_redirect("admin-dashboard")
       end
     end
   end

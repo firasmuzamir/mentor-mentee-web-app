@@ -3,7 +3,11 @@ require "rspec"
 RSpec.describe Admin do
   describe 'authenticate' do
     it 'returns an authorised user if correct credentials are provided' do
-      expect(described_class.authenticate("admin@test.com", "admin1")).to eq(described_class.with_pk!(9))
+      admin = described_class.authenticate("admin@test.com", "admin1")
+      expect(admin).to eq(described_class.with_pk!(9))
+
+      user = User.with_pk!(admin.id)
+      expect(user.admin?).to be true
     end
   end
 

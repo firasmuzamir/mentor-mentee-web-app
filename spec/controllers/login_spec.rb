@@ -9,6 +9,13 @@ RSpec.describe "POST /login" do
     end
   end
 
+  context 'when user enters admin details' do
+    it 'does not set session' do
+      post '/login', { email: "admin@test.com", password: "admin1" }
+      expect(session[:user]).to be_nil
+    end
+  end
+
   context 'when user enters invalid email' do
     it 'does not set session' do
       post '/login', { email: "invalidemail@test.com", password: "irrelevant" }

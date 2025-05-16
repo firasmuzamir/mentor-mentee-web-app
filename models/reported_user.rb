@@ -1,7 +1,3 @@
-require "time_difference"
-
-class CredentialError < StandardError; end
-
 require 'date'
 
 # A report filed against a user, will be shown to admins, who can review it and decide whether to flag the user.

@@ -18,7 +18,7 @@ post '/signup' do
         redirect "/signup"
       end
       begin
-        user.display_name = params['username']
+        user.display_name = params['username'] if valid_name?(params['username'])
       rescue NameError
         flash[:error] = "Invalid display name, make sure you don't enter symbols or numbers, and that it isn't empty"
         logger.info "Display name was either empty, or contained numbers or symbols"
@@ -33,7 +33,6 @@ post '/signup' do
         logger.info "Created a new #{user_type} account with id: #{user.id}, email: #{user.email} and username: #{user.display_name}"
         Notification.send_signup_notif(user.id)
 
-        # TODO! make this require admin confirmation
         if params["mentor"]
           mentor = Mentor.new
           mentor.id = user.id

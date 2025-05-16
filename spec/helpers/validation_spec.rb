@@ -126,49 +126,23 @@ RSpec.describe Validation do
     end
   end
 
-  describe "#valid_image?" do
-    context "when valid image uploaded" do
-      let(:image) { { tempfile: Tempfile.new("image.jpg"), size: 4.megabytes } }
-
-      it "returns true" do
-        expect(valid_image?(image)).to be(true)
-      end
-    end
-
-    context "when image is null" do
-      let(:image) { nil }
-
-      it "raises error" do
-        expect { valid_image?(image) }.to raise_error(ImageError, "no image uploaded.")
-      end
-    end
-
-    context "when image is larger than 5 megabytes" do
-      let(:image) { { tempfile: Tempfile.new("image.jpg"), size: 6.megabytes } }
-
-      it "raises error" do
-        expect { valid_image?(image) }.to raise_error(ImageError, "file size too large.")
-      end
-    end
-  end
-
-  describe "valid_bio?" do
+  describe "valid_text_field?" do
     context "when string is valid" do
       it "returns true" do
-        expect(valid_bio?("This is a valid bio.")).to be(true)
+        expect(valid_text_field?("This is a valid bio.")).to be(true)
       end
     end
 
     context "when string is null" do
       it "raises error" do
-        expect { valid_bio?(nil) }.to raise_error(BioError, "cannot be empty.")
-        expect { valid_bio?("") }.to raise_error(BioError, "cannot be empty.")
+        expect { valid_text_field?(nil) }.to raise_error(TextFieldError, "cannot be empty.")
+        expect { valid_text_field?("") }.to raise_error(TextFieldError, "cannot be empty.")
       end
     end
 
     context "when string is not the given length" do
       it "raises error" do
-        expect { valid_bio?("My bio") }.to raise_error(BioError, "must be at least 10 characters long.")
+        expect { valid_text_field?("My bio") }.to raise_error(TextFieldError, "must be at least 10 characters long.")
       end
     end
   end

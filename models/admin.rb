@@ -1,7 +1,3 @@
-require "time_difference"
-
-class CredentialError < StandardError; end
-
 # An Admin references a User, and currently doesn't contain any other fields
 class Admin < Sequel::Model(:admins)
   include Validation
@@ -24,12 +20,6 @@ class Admin < Sequel::Model(:admins)
   def self.authenticate(email, password)
     user = User.authenticate(email, password) # Will error if inauthenticated
     Admin.with_pk(user.id)
-  end
-
-  def password_same?(new_password)
-    return true if hash_password(new_password) == user.password
-
-    false
   end
 
   # new method just to avoid chaos
