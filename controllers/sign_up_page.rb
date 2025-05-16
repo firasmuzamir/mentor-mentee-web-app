@@ -18,7 +18,7 @@ post '/signup' do
         redirect "/signup"
       end
       begin
-        user.display_name = params['username']
+        user.display_name = params['username'] if valid_name?(params['username'])
       rescue NameError
         flash[:error] = "Invalid display name, make sure you don't enter symbols or numbers, and that it isn't empty"
         logger.info "Display name was either empty, or contained numbers or symbols"

@@ -14,6 +14,7 @@ class Mentee < Sequel::Model(:mentees)
   def self.from_user(user)
     mentee = Mentee.where(id: user.id).first
     raise NotFoundError, "Mentee not found for user with id #{user.id}" if mentee.nil?
+
     mentee
   end
 

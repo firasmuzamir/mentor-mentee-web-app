@@ -58,6 +58,35 @@ RSpec.describe "Profile routes" do
     end
   end
 
+  describe 'POST /store-dob' do
+    context 'when the new dob is a valid date in the format yyyy-mm-dd' do
+      it 'modifies the user dob' do
+        user = User.with_pk!(1)
+        post '/store-dob', { dob: "2001-01-01" }, { 'rack.session' => { user: user } }
+        # Date HTML element has different default specified format, so it is converted in db
+        expect(user.dob).to eq("01-01-2001")
+      end
+    end
+
+    context 'when the new dob is not a date' do
+      it 'does not modify the user bio' do
+        user = User.with_pk!(1)
+        assert_property_unchanged(user, :dob) do
+          post '/store-dob', { dob: "not a date" }, { 'rack.session' => { user: user } }
+        end
+      end
+    end
+
+    context 'when the new dob is not in the expected format' do
+      it 'does not modify the user bio' do
+        user = User.with_pk!(1)
+        assert_property_unchanged(user, :dob) do
+          post '/store-dob', { dob: "01 01 2001" }, { 'rack.session' => { user: user } }
+        end
+      end
+    end
+  end
+
   describe 'POST /store-image' do
     # The image upload tests could not be completed in time,
     # since creating a mock file upload proved time consuming and other issues were more important

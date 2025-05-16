@@ -22,12 +22,6 @@ class Admin < Sequel::Model(:admins)
     Admin.with_pk(user.id)
   end
 
-  def password_same?(new_password)
-    return true if hash_password(new_password) == user.password
-
-    false
-  end
-
   # new method just to avoid chaos
   def self.email_exists2?(email)
     return false if email.nil? || email.strip.empty?
