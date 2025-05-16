@@ -58,6 +58,48 @@ RSpec.describe "Profile routes" do
     end
   end
 
+  describe 'POST /store-image' do
+    # The image upload tests could not be completed in time,
+    # since creating a mock file upload proved time consuming and other issues were more important
+    # I have left the attempt here for proof of an attempt at testing it,
+    # and justification on why we did not manage to test this
+
+    # context 'when the new image is valid' do
+    #   it 'modifies the user pfp' do
+    #     user = User.with_pk!(1)
+    #     path = File.expand_path("../valid_image.png", __FILE__)
+    #     File.open(path) do |file|
+    #       pfp = file.read
+    #       assert_property_changed(user, :profile_image) do
+    #         post '/store-image', { image: pfp }, { 'rack.session' => { user: user } }
+    #       end
+    #     end
+    #   end
+    # end
+
+    context 'when the new image is nil' do
+      it 'does not modify the user pfp' do
+        user = User.with_pk!(1)
+        assert_property_unchanged(user, :profile_image) do
+          post '/store-image', { image: nil }, { 'rack.session' => { user: user } }
+        end
+      end
+    end
+
+    # context 'when the new image is too large' do
+    #   it 'does not modify the user pfp' do
+    #     user = User.with_pk!(1)
+    #     path = File.expand_path("../invalid_image.jpg", __FILE__)
+    #     File.open(path) do |file|
+    #       pfp = file.read
+    #       assert_property_unchanged(user, :profile_image) do
+    #         post '/store-image', { image: pfp }, { 'rack.session' => { user: user } }
+    #       end
+    #     end
+    #   end
+    # end
+  end
+
   describe 'POST /store-expertise' do
     context 'when the new expertise is a valid length' do
       it 'modifies the mentors expertise' do

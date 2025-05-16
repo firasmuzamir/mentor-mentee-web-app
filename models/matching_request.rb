@@ -30,7 +30,6 @@ class MatchingRequest < Sequel::Model(:matching_requests)
     Notification.send_notif(mentor_id, 5)
   end
 
-  # TODO! helper for record existing
   def self.request_exists(mentee_id, mentor_id)
     record_exists(MatchingRequest, { mentee_id: mentee_id, mentor_id: mentor_id })
   end

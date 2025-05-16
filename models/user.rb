@@ -36,8 +36,6 @@ class User < Sequel::Model
     true # all requirements are met so password allowed
   end
 
-  # These are hardcoded to pass tests, would need to be a foreign key lookup
-  # This makes me wonder if having a user_types table to simply store 2 strings is worth it?
   def mentee?
     UserType.with_pk!(user_type).type_name == 'Mentee'
   end

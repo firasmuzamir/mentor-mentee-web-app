@@ -1,7 +1,3 @@
-require "time_difference"
-
-class CredentialError < StandardError; end
-
 # An Admin references a User, and currently doesn't contain any other fields
 class Admin < Sequel::Model(:admins)
   include Validation

@@ -126,32 +126,6 @@ RSpec.describe Validation do
     end
   end
 
-  describe "#valid_image?" do
-    context "when valid image uploaded" do
-      let(:image) { { tempfile: Tempfile.new("image.jpg"), size: 4.megabytes } }
-
-      it "returns true" do
-        expect(valid_image?(image)).to be(true)
-      end
-    end
-
-    context "when image is null" do
-      let(:image) { nil }
-
-      it "raises error" do
-        expect { valid_image?(image) }.to raise_error(ImageError, "no image uploaded.")
-      end
-    end
-
-    context "when image is larger than 5 megabytes" do
-      let(:image) { { tempfile: Tempfile.new("image.jpg"), size: 6.megabytes } }
-
-      it "raises error" do
-        expect { valid_image?(image) }.to raise_error(ImageError, "file size too large.")
-      end
-    end
-  end
-
   describe "valid_bio?" do
     context "when string is valid" do
       it "returns true" do

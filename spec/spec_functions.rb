@@ -47,7 +47,26 @@ def assert_property_unchanged(obj, accessor, &block)
   initial_value = obj.public_send(method_symbol)
   block.call
   # Assert that after the block, value hasn't changed
-  expect(obj.public_send(method_symbol)).to eq(initial_value)
+  if initial_value.nil?
+    expect(obj.public_send(method_symbol)).to be_nil
+  else
+    expect(obj.public_send(method_symbol)).to eq(initial_value)
+  end
+end
+
+def assert_property_changed(obj, accessor, &block)
+  method_symbol = accessor.to_s.to_sym
+
+  raise ArgumentError, "Object #{obj} does not respond to #{method_symbol}!" unless obj.respond_to?(method_symbol)
+
+  initial_value = obj.public_send(method_symbol)
+  block.call
+  # Assert that after the block, value has changed
+  if initial_value.nil?
+    expect(obj.public_send(method_symbol)).not_to be_nil
+  else
+    expect(obj.public_send(method_symbol)).not_to eq(initial_value)
+  end
 end
 
 # Used in acceptance tests only to authenticate various user types

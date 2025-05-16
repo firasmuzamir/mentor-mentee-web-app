@@ -67,11 +67,11 @@ module Validation
   end
 
   def valid_image?(profile_image)
-    raise ImageError, "no image uploaded." if profile_image.nil? || profile_image[:tempfile].nil?
-
-    file_size = profile_image[:size]
-    tempFile_size = profile_image[:tempfile].size
-    raise ImageError, "file size too large." if file_size > 5.megabytes || tempFile_size > 5.megabytes
+    if profile_image.nil? || profile_image[:tempfile].nil?
+      raise ImageError, "No image uploaded."
+    elsif profile_image[:tempfile].size > 5.megabytes
+      raise ImageError, "File size too large."
+    end
 
     true
   end

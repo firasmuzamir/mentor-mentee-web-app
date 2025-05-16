@@ -8,6 +8,12 @@ post "/login" do
 
   begin
     user = User.authenticate(@email, @password)
+    unless user.mentee? || user.mentor?
+      logger.info "Invalid Credentials entered, tried signing in with an admin email in the regular login page"
+      flash[:error] = "Login error: The email provided is an admin account, try the 'adminlogin' page"
+      redirect "/login"
+    end
+
     flash[:success] = "Logged in!"
     logger.info "Successfuly logged in user with id: #{current_user_id}"
     session[:user] = user
