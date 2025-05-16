@@ -3,7 +3,6 @@
 NotifData = Struct.new('NotifData', :id, :text, :second_text, :link, :image_url, :date)
 
 # Depends on setup.sql, so may need updating
-# TODO! should we add a field to notification type to categorise them?
 NOTIF_IMAGES = {
   [1, 2] => "profile_outline.png",
   [3, 4] => "flag_outline.png",
@@ -19,7 +18,6 @@ get "/notifications" do
   check_login
   @title = "Notifications"
   # Build the list of data
-  # TODO! Create a constructor for this notif struct
   @notifications = session[:user].notifications.map do |notif|
     notif_type = NotificationType.with_pk!(notif.notification_type)
     NotifData.new(notif.id, notif_type.notify_description, notif_type.secondary_text,

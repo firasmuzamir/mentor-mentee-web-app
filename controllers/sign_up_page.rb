@@ -33,7 +33,6 @@ post '/signup' do
         logger.info "Created a new #{user_type} account with id: #{user.id}, email: #{user.email} and username: #{user.display_name}"
         Notification.send_signup_notif(user.id)
 
-        # TODO! make this require admin confirmation
         if params["mentor"]
           mentor = Mentor.new
           mentor.id = user.id

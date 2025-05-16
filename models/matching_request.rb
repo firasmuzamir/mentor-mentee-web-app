@@ -20,7 +20,6 @@ class MatchingRequest < Sequel::Model(:matching_requests)
             "A match request already exists for the mentee with id: #{mentee_id}, and mentor with id: #{mentor_id}"
     end
 
-    # TODO! should this throw a NotFound error instead of just a Sequel error
     request = MatchingRequest.new
     request.mentee_id = mentee_id
     request.mentor_id = mentor_id

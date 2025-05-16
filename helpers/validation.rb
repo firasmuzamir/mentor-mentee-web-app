@@ -1,7 +1,7 @@
 # Provide various functions for validating data
 class NameError < StandardError; end
 class ImageError < StandardError; end
-class BioError < StandardError; end
+class TextFieldError < StandardError; end
 class MaxMenteeError < StandardError; end
 class NotFoundError < StandardError; end
 class DuplicateError < StandardError; end
@@ -76,11 +76,12 @@ module Validation
     true
   end
 
-  def valid_bio?(bio)
+  # Used to validate Bio, Goals, Expertise
+  def valid_text_field?(bio)
     if bio.nil? || bio.empty?
-      raise BioError, "cannot be empty."
+      raise TextFieldError, "cannot be empty."
     elsif bio.length < 10
-      raise BioError, "must be at least 10 characters long."
+      raise TextFieldError, "must be at least 10 characters long."
     end
 
     true

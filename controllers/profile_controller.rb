@@ -54,11 +54,11 @@ post "/store-bio" do
   flash[:err_location] = :bio
 
   # Writing to database
-  begin valid_bio?(bio)
+  begin valid_text_field?(bio)
         log_valid_user_update("bio", bio)
         session[:user].update(bio: bio)
         flash[:success] = "Successfully updated bio!"
-  rescue BioError => e
+  rescue TextFieldError => e
     flash[:error] = "Invalid Bio: #{e.message}"
     log_invalid_user_update("bio", bio, e.message)
   end
@@ -87,13 +87,12 @@ post "/store-goals" do
   flash[:err_location] = :goals
 
   # Writing to database
-  # TODO! Do we need separate goal validation
-  begin valid_bio?(goals)
+  begin valid_text_field?(goals)
         log_valid_user_update("goals", goals)
         mentee = Mentee.from_user(session[:user])
         mentee.update(goals: goals)
         flash[:success] = "Successfully updated goals!"
-  rescue BioError => e
+  rescue TextFieldError => e
     flash[:error] = "Invalid Goals: #{e.message}"
     log_invalid_user_update("goals", goals, e.message)
   end
@@ -103,12 +102,12 @@ end
 post "/store-expertise" do
   expertise = params["expertise"]
   flash[:err_location] = :expertise
-  begin valid_bio?(expertise)
+  begin valid_text_field?(expertise)
         log_valid_user_update("expertise", expertise)
         mentor = Mentor.from_user(session[:user])
         mentor.update(expertise: expertise)
         flash[:success] = "Successfully updated expertise!"
-  rescue BioError => e
+  rescue TextFieldError => e
     flash[:error] = "Invalid Expertise: #{e.message}"
     log_invalid_user_update("expertise", expertise, e.message)
   end

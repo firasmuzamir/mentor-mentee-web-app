@@ -126,23 +126,23 @@ RSpec.describe Validation do
     end
   end
 
-  describe "valid_bio?" do
+  describe "valid_text_field?" do
     context "when string is valid" do
       it "returns true" do
-        expect(valid_bio?("This is a valid bio.")).to be(true)
+        expect(valid_text_field?("This is a valid bio.")).to be(true)
       end
     end
 
     context "when string is null" do
       it "raises error" do
-        expect { valid_bio?(nil) }.to raise_error(BioError, "cannot be empty.")
-        expect { valid_bio?("") }.to raise_error(BioError, "cannot be empty.")
+        expect { valid_text_field?(nil) }.to raise_error(TextFieldError, "cannot be empty.")
+        expect { valid_text_field?("") }.to raise_error(TextFieldError, "cannot be empty.")
       end
     end
 
     context "when string is not the given length" do
       it "raises error" do
-        expect { valid_bio?("My bio") }.to raise_error(BioError, "must be at least 10 characters long.")
+        expect { valid_text_field?("My bio") }.to raise_error(TextFieldError, "must be at least 10 characters long.")
       end
     end
   end
